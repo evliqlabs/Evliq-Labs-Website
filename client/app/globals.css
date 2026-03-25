@@ -1,3 +1,11 @@
 @import "tailwindcss";
 
 
+@theme {
+    --font-display: "Satoshi", "sans-serif";
+   
+    --color-evliqMain: #3CB44A;
+    --color-evliqWhite: #E6E6E6;
+  
+ 
+  }
