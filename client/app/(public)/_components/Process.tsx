@@ -1,6 +1,6 @@
 export default function Process() {
   return (
-    <section id="process" className="py-20 bg-[#111815] text-center text-white">
+    <section id="process" className="py-20  text-center text-white">
       <h2 className="text-3xl font-mono mb-10">How we work</h2>
 
       <div className="grid md:grid-cols-4 gap-6 px-6">

@@ -1,9 +1,9 @@
 export default function Navbar() {
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-4 backdrop-blur-lg bg-[#090D0B]/80 border-b border-white/10">
+    <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-4 backdrop-blur-lg  border-b border-white/10">
       
       {/* Logo */}
-      <div className="font-mono text-lg font-semibold">
+      <div className="font-mono text-lg font-semibold text-evliqWhite">
         <span className="text-evliqMain">ev</span>liq_labs
       </div>
 

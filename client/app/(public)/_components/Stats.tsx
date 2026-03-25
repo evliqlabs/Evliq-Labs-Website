@@ -7,7 +7,7 @@ const stats = [
 
 export default function Stats() {
   return (
-    <section className="grid md:grid-cols-4 text-center border-y border-white/10 bg-[#111815]">
+    <section className="grid md:grid-cols-4 text-center border-y border-white/10 ">
       {stats.map((s, i) => (
         <div key={i} className="py-10 border-r last:border-none border-white/10">
           <h2 className="text-3xl font-mono text-evliqMain">{s.num}</h2>

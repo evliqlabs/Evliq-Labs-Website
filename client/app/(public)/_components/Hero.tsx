@@ -1,6 +1,6 @@
 export default function Hero() {
   return (
-    <section className="min-h-screen flex flex-col items-center justify-center text-center px-6 pt-28 bg-[#090D0B] text-white relative">
+    <section className="min-h-screen flex flex-col items-center justify-center text-center px-6 pt-28  text-white relative">
       
       <div className="text-xs border border-green-500/20 px-4 py-1 rounded-full text-evliqMain mb-6 font-mono">
         $ Fork the future — v2.0 now live

@@ -1,11 +1,15 @@
 @import "tailwindcss";
 
-
 @theme {
-    --font-display: "Satoshi", "sans-serif";
-   
-    --color-evliqMain: #3CB44A;
-    --color-evliqWhite: #E6E6E6;
-  
- 
-  }
+  --font-display: "Satoshi", "sans-serif";
+
+  --color-evliqMain: #3dbe6c;
+  --color-evliqMainHover: #2fa85a;
+  --color-evliqBackground: #0a0f0d;
+  --color-evliqSurface: #141a16;
+  --color-evliqSurface2: #1c2420;
+  --color-evliqTextPrimary: #e8eae9;
+  --color-evliqTextSecondary: #8a9690;
+  --color-evliqAccentGlow: #3dbe6c22;
+  --color-evliqTerminalGray: #5c6a64;
+}

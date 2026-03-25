@@ -2,9 +2,9 @@ import Navbar from "./_components/Navbar";
 
 export default function LayoutPublic({children}: {children: React.ReactNode}) {
     return (
-        <div>
+        <div className="bg-evliqBackground">
             <Navbar />
-           <main className="container mx-auto px-4 md:px-6 lg:px-8 mb-32">
+           <main className=" mb-32">
            {children}  
            </main>
         </div>
