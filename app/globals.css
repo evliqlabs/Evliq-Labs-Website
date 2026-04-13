@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand */
+  --color-evliqMain: #3dbe6c;
+  --color-evliqMainHover: #2fa85a;
+
+  /* Dark sections — Hero, Navbar, Footer, CTA */
+  --color-evliqBackground: #0a0f0d;
+  --color-evliqSurface: #141a16;
+  --color-evliqSurface2: #1c2420;
+  --color-evliqTextPrimary: #e8eae9;
+  --color-evliqTextSecondary: #8a9690;
+  --color-evliqAccentGlow: #3dbe6c22;
+  --color-evliqTerminalGray: #5c6a64;
+
+  /* Light sections — Stats, Services, Process, Portfolio, Why, Testimonials, Pricing */
+  --color-evliqLight: #ffffff;
+  --color-evliqLightSurface: #f7f9f8;
+  --color-evliqLightSurface2: #eef2f0;
+  --color-evliqLightBorder: #e2e8e5;
+  --color-evliqLightText: #0f1a14;
+  --color-evliqLightTextSecondary: #4a6358;
+}
