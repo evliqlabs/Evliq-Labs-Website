@@ -1,24 +1,135 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme {
-  /* Brand */
-  --color-evliqMain: #3dbe6c;
-  --color-evliqMainHover: #2fa85a;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-  /* Dark sections — Hero, Navbar, Footer, CTA */
-  --color-evliqBackground: #0a0f0d;
-  --color-evliqSurface: #141a16;
-  --color-evliqSurface2: #1c2420;
-  --color-evliqTextPrimary: #e8eae9;
-  --color-evliqTextSecondary: #8a9690;
-  --color-evliqAccentGlow: #3dbe6c22;
-  --color-evliqTerminalGray: #5c6a64;
+html {
+  scroll-behavior: smooth;
+}
 
-  /* Light sections — Stats, Services, Process, Portfolio, Why, Testimonials, Pricing */
-  --color-evliqLight: #ffffff;
-  --color-evliqLightSurface: #f7f9f8;
-  --color-evliqLightSurface2: #eef2f0;
-  --color-evliqLightBorder: #e2e8e5;
-  --color-evliqLightText: #0f1a14;
-  --color-evliqLightTextSecondary: #4a6358;
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #0a0f0d;
+  color: #e8eae9;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #3dbe6c;
+  color: #0a0f0d;
+}
+
+/* Stagger children animations */
+.stagger-hidden > * {
+  opacity: 0;
+  transform: translateY(25px);
+}
+
+.stagger-visible > * {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.stagger-visible > *:nth-child(1) { transition-delay: 0s; }
+.stagger-visible > *:nth-child(2) { transition-delay: 0.08s; }
+.stagger-visible > *:nth-child(3) { transition-delay: 0.16s; }
+.stagger-visible > *:nth-child(4) { transition-delay: 0.24s; }
+.stagger-visible > *:nth-child(5) { transition-delay: 0.32s; }
+.stagger-visible > *:nth-child(6) { transition-delay: 0.4s; }
+.stagger-visible > *:nth-child(7) { transition-delay: 0.48s; }
+.stagger-visible > *:nth-child(8) { transition-delay: 0.56s; }
+.stagger-visible > *:nth-child(9) { transition-delay: 0.64s; }
+.stagger-visible > *:nth-child(10) { transition-delay: 0.72s; }
+.stagger-visible > *:nth-child(11) { transition-delay: 0.8s; }
+.stagger-visible > *:nth-child(12) { transition-delay: 0.88s; }
+
+/* ── Hero keyframes ── */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Dark → Light section entrance ── */
+@keyframes section-rise {
+  0%   { opacity: 0; transform: translateY(48px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.section-enter {
+  animation: section-rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 0.1s;
+}
+
+/* ── Premium junction animations ── */
+
+/* Glowing seam line — slow shimmer breathe */
+@keyframes seam-shimmer {
+  0%   { opacity: 0.45; }
+  50%  { opacity: 1; }
+  100% { opacity: 0.45; }
+}
+.junction-seam {
+  animation: seam-shimmer 5s ease-in-out infinite;
+}
+
+/* ── Portfolio Slider animations ── */
+@keyframes slider-fade {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slider-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes thumb-progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.slider-fade-in {
+  animation: slider-fade 0.65s cubic-bezier(0.22,1,0.36,1) both;
+}
+.slider-slide-up {
+  animation: slider-up 0.7s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+/* ── Infinite marquee ── */
+@keyframes marquee-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee-scroll 30s linear infinite;
+  will-change: transform;
+}
+.marquee-track:hover { animation-play-state: paused; }
+
+/* ── Aurora mesh bg for testimonials ── */
+.aurora-bg {
+  background:
+    radial-gradient(ellipse 70% 55% at 15% 45%, rgba(61,190,108,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 45% at 82% 18%, rgba(99,102,241,0.10) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 55% at 58% 82%, rgba(20,184,166,0.08) 0%, transparent 55%),
+    #f4f6f4;
+}
+
+/* ── Subtle grain texture overlay ── */
+.grain-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
 }
