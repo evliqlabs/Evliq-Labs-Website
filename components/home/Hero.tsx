@@ -1,32 +1,18 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowRight, ChevronDown } from 'lucide-react'
 
 const words = ['Web Apps', 'Mobile Apps', 'AI Systems', 'Digital Products']
 
-const techBadges = [
-  { label: 'Next.js' },
-  { label: 'React Native' },
-  { label: 'TypeScript' },
-  { label: 'Python / AI' },
-  { label: 'Flutter' },
-  { label: 'AWS / GCP' },
-]
-
 export default function Hero() {
   const [wordIdx, setWordIdx] = useState(0)
-  const [fade, setFade] = useState(true)
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setFade(false)
-      setTimeout(() => {
-        setWordIdx((i) => (i + 1) % words.length)
-        setFade(true)
-      }, 350)
-    }, 2800)
+      setWordIdx((i) => (i + 1) % words.length)
+    }, 3000)
     return () => clearInterval(interval)
   }, [])
 
@@ -43,39 +29,31 @@ export default function Hero() {
         }}
       />
 
-      <div className="container-custom relative z-10 text-center pt-24 pb-12">
-        {/* Eyebrow */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
-          className="mb-8"
-        >
-          <span className="badge-brand">
-            <span className="w-1.5 h-1.5 rounded-full bg-brand inline-block" />
-            Premium Digital Studio · Sri Lanka
-          </span>
-        </motion.div>
+      <div className="container-custom relative z-10 text-center pt-32 pb-12">
+       
 
         {/* Headline */}
         <motion.h1
-          className="headline-xl text-apple-black mb-6"
+          className="headline-xl text-apple-black mb-4 leading-tight"
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
         >
           We Build
           <br />
-          <span
-            className="gradient-text"
-            style={{
-              display: 'inline-block',
-              opacity: fade ? 1 : 0,
-              transform: fade ? 'translateY(0)' : 'translateY(10px)',
-              transition: 'opacity 0.35s ease, transform 0.35s ease',
-            }}
-          >
-            {words[wordIdx]}
+          <span className="relative inline-block h-[1.15em] overflow-hidden min-w-[280px] sm:min-w-[400px] md:min-w-[600px] align-bottom">
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={wordIdx}
+                className="gradient-text absolute left-0 right-0 text-center"
+                initial={{ y: '100%', opacity: 0 }}
+                animate={{ y: '0%', opacity: 1 }}
+                exit={{ y: '-100%', opacity: 0 }}
+                transition={{ duration: 0.45, ease: [0.25, 0.46, 0.45, 0.94] }}
+              >
+                {words[wordIdx]}
+              </motion.span>
+            </AnimatePresence>
           </span>
           <br />
           That Matter
@@ -83,7 +61,7 @@ export default function Hero() {
 
         {/* Subheadline */}
         <motion.p
-          className="subheadline max-w-2xl mx-auto mb-10"
+          className="subheadline max-w-2xl mx-auto mb-6"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.22, ease: [0.25, 0.46, 0.45, 0.94] }}
@@ -93,7 +71,7 @@ export default function Hero() {
 
         {/* CTA Buttons */}
         <motion.div
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14"
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.34, ease: [0.25, 0.46, 0.45, 0.94] }}
@@ -109,7 +87,7 @@ export default function Hero() {
 
         {/* Stats */}
         <motion.div
-          className="grid grid-cols-3 gap-8 max-w-md mx-auto mb-14"
+          className="grid grid-cols-3 gap-8 sm:gap-12 max-w-md mx-auto"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.44, ease: [0.25, 0.46, 0.45, 0.94] }}
@@ -125,23 +103,6 @@ export default function Hero() {
             </div>
           ))}
         </motion.div>
-
-        {/* Tech badges ticker */}
-        <motion.div
-          className="relative overflow-hidden max-w-lg mx-auto"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.7, delay: 0.55 }}
-        >
-          <div className="flex gap-3 animate-ticker whitespace-nowrap">
-            {[...techBadges, ...techBadges].map((badge, i) => (
-              <span key={i} className="badge-neutral flex-shrink-0">{badge.label}</span>
-            ))}
-          </div>
-          {/* Fade edges */}
-          <div className="absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-white to-transparent pointer-events-none" />
-          <div className="absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-white to-transparent pointer-events-none" />
-        </motion.div>
       </div>
 
       {/* Scroll cue */}
@@ -150,8 +111,9 @@ export default function Hero() {
         animate={{ y: [0, 6, 0] }}
         transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
       >
-        <ChevronDown className="w-5 h-5 text-apple-gray2" />
+        <ChevronDown className="w-5 h-5 text-apple-gray" />
       </motion.div>
     </section>
   )
 }
+

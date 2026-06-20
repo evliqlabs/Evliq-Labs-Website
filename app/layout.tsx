@@ -25,7 +25,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-dark-bg text-evliqTextPrimary" suppressHydrationWarning>
+      <body className="min-h-full flex flex-col bg-white text-apple-black" suppressHydrationWarning>
         <Navbar />
         <main className="flex-grow">
           {children}
