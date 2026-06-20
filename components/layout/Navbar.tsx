@@ -117,7 +117,15 @@ export default function Navbar() {
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 30, stiffness: 300 }}
             >
-              <div className="p-6 pt-20">
+              <div className="p-6 pt-20 relative h-full">
+                {/* Close Button inside Sidebar */}
+                <button
+                  onClick={() => setMobileOpen(false)}
+                  className="absolute top-5 right-5 p-2 rounded-full text-apple-gray hover:bg-apple-white transition-all duration-200"
+                  aria-label="Close menu"
+                >
+                  <X className="w-5 h-5" />
+                </button>
                 <ul className="space-y-1">
                   {navLinks.map((link) => {
                     const isActive = pathname === link.href
