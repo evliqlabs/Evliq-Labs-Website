@@ -42,7 +42,7 @@ export default function MissionValues() {
             eyebrow="Who We Are"
             title="Driven by purpose,"
             titleHighlight="grounded in craft"
-            description="We're not just building software — we're building futures. Here's what guides everything we do."
+            description="We're not just building software  we're building futures. Here's what guides everything we do."
           />
         </AnimatedSection>
 

@@ -5,7 +5,7 @@ import AnimatedSection from '@/components/ui/AnimatedSection'
 
 export const metadata: Metadata = {
   title: 'Our Work',
-  description: "Explore Evliq Labs' portfolio — web apps, mobile apps, AI solutions, and design projects delivered for clients across multiple industries.",
+  description: "Explore Evliq Labs' portfolio  web apps, mobile apps, AI solutions, and design projects delivered for clients across multiple industries.",
 }
 
 export default function WorkPage() {

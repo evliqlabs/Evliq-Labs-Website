@@ -1,6 +1,7 @@
 import React from 'react'
 import Link from 'next/link'
-import { Zap, Twitter, Linkedin, Github, Mail, MapPin } from 'lucide-react'
+import { Zap, Mail, MapPin,Instagram } from 'lucide-react'
+import { FaTiktok } from "react-icons/fa6";
 
 const footerLinks = {
   Company: [
@@ -26,10 +27,22 @@ const footerLinks = {
 }
 
 const socials = [
-  { icon: Twitter, href: '#', label: 'Twitter' },
-  { icon: Linkedin, href: '#', label: 'LinkedIn' },
-  { icon: Github, href: '#', label: 'GitHub' },
-]
+  {
+    icon: Instagram,
+    href: "https://www.instagram.com/evliqlabs/?hl=en",
+    label: "Instagram",
+  },
+  {
+    icon: FaTiktok,
+    href: "https://www.tiktok.com/@evliqlabs",
+    label: "TikTok",
+  },
+  {
+    icon: Mail,
+    href: "mailto:evliqlabs@gmail.com",
+    label: "Email",
+  },
+];
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -54,16 +67,18 @@ export default function Footer() {
             </p>
             <div className="flex items-center gap-2.5">
               {socials.map(({ icon: Icon, href, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  id={`footer-social-${label.toLowerCase()}`}
-                  className="w-9 h-9 rounded-xl bg-white border border-apple-border flex items-center justify-center text-apple-gray hover:text-brand hover:border-brand/30 transition-all duration-200 shadow-apple-sm"
-                >
-                  <Icon className="w-4 h-4" />
-                </a>
-              ))}
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    id={`footer-social-${label.toLowerCase()}`}
+                    className="w-9 h-9 rounded-xl bg-white border border-apple-border flex items-center justify-center text-apple-gray hover:text-brand hover:border-brand/30 transition-all duration-200 shadow-apple-sm"
+                  >
+                    <Icon className="w-4 h-4" />
+                  </a>
+                ))}
             </div>
           </div>
 
@@ -121,7 +136,7 @@ export default function Footer() {
             </div>
           </div>
           <div className="text-xs text-apple-gray">
-            Crafted with <span className="text-brand">♥</span> in Sri Lanka
+           
           </div>
         </div>
       </div>

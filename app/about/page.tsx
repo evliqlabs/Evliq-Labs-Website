@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import AboutHero from '@/components/about/AboutHero'
 import MissionValues from '@/components/about/MissionValues'
-import TeamGrid from '@/components/about/TeamGrid'
+//import TeamGrid from '@/components/about/TeamGrid'
 import CTABanner from '@/components/home/CTABanner'
 
 export const metadata: Metadata = {
@@ -15,7 +15,7 @@ export default function AboutPage() {
     <>
       <AboutHero />
       <MissionValues />
-      <TeamGrid />
+      
       <CTABanner />
     </>
   )

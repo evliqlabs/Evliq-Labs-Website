@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowRight, ChevronDown } from 'lucide-react'
 
-const words = ['Web Apps', 'Mobile Apps', 'AI Systems', 'Digital Products']
+const words = ['Web Apps', 'Mobile Apps', 'AI Systems', 'Cloud Platforms', 'SaaS Products']
 
 export default function Hero() {
   const [wordIdx, setWordIdx] = useState(0)
@@ -41,15 +41,18 @@ export default function Hero() {
         >
           We Build
           <br />
-          <span className="relative inline-block h-[1.15em] overflow-hidden min-w-[280px] sm:min-w-[400px] md:min-w-[600px] align-bottom">
+           <span className="relative inline-block h-[1.5em] align-bottom min-w-[1ch]" style={{ overflow: 'clip', clipPath: 'inset(0 -100% 0 0)' }}>
             <AnimatePresence mode="wait">
               <motion.span
                 key={wordIdx}
-                className="gradient-text absolute left-0 right-0 text-center"
-                initial={{ y: '100%', opacity: 0 }}
-                animate={{ y: '0%', opacity: 1 }}
-                exit={{ y: '-100%', opacity: 0 }}
-                transition={{ duration: 0.45, ease: [0.25, 0.46, 0.45, 0.94] }}
+                className="block whitespace-nowrap leading-[1.5em] gradient-text"
+                initial={{ y: "100%", opacity: 0 }}
+                animate={{ y: "0%", opacity: 1 }}
+                exit={{ y: "-100%", opacity: 0 }}
+                transition={{
+                  duration: 0.45,
+                  ease: [0.25, 0.46, 0.45, 0.94],
+                }}
               >
                 {words[wordIdx]}
               </motion.span>
@@ -93,9 +96,9 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.44, ease: [0.25, 0.46, 0.45, 0.94] }}
         >
           {[
-            { value: '50+', label: 'Projects' },
-            { value: '30+', label: 'Clients' },
-            { value: '4+', label: 'Years' },
+            { value: '10+', label: 'Projects' },
+            { value: '10+', label: 'Clients' },
+            { value: '1+', label: 'Years' },
           ].map(({ value, label }) => (
             <div key={label} className="text-center">
               <div className="stat-number gradient-text">{value}</div>
@@ -108,7 +111,7 @@ export default function Hero() {
       {/* Scroll cue */}
       <motion.div
         className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5"
-        animate={{ y: [0, 6, 0] }}
+        animate={{ y: [0, 10, 0] }}
         transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
       >
         <ChevronDown className="w-5 h-5 text-apple-gray" />
