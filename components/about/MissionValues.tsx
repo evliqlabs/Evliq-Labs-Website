@@ -2,7 +2,7 @@ import React from 'react'
 import { Target, Heart, Eye, Rocket } from 'lucide-react'
 import SectionHeader from '@/components/ui/SectionHeader'
 import AnimatedSection, { StaggerContainer, StaggerItem } from '@/components/ui/AnimatedSection'
-import { div } from 'framer-motion/client';
+
 
 const values = [
   {
