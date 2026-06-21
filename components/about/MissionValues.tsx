@@ -91,7 +91,3 @@ export default function MissionValues() {
     </section>
   )
 }
-
-<div>
-  
-</div>
