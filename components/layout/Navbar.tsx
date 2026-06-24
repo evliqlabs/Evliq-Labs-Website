@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { clsx } from 'clsx'
-import { Menu, X, Zap } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 
 const navLinks = [
@@ -41,15 +41,18 @@ export default function Navbar() {
       >
         <nav className="container-custom flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 group" id="navbar-logo">
-            <div className="relative w-9 h-9 rounded-xl bg-brand flex items-center justify-center shadow-brand transition-all duration-300 group-hover:shadow-brand-lg group-hover:scale-105">
-              <Zap className="w-5 h-5 text-white" strokeWidth={2.5} fill="currentColor" />
-            </div>
-            <span className="text-xl font-bold tracking-tight text-apple-black">
-              Evliq <span className="gradient-text">Labs</span>
-            </span>
-          </Link>
-
+    <Link href="/" className="flex items-center group" id="navbar-logo">
+  <img 
+    src="/logo-icon-nobg.png" 
+    alt="EvliqLabs Icon" 
+    className="w-10 h-10 object-contain transition-all duration-300 group-hover:scale-105 mr-[-6px]" 
+  />
+  <span className="text-3xl font-bold tracking-tight">
+    <span className="text-gray-900">vliq</span>
+    <span className="text-[#22C55E]">Labs</span>
+  </span>
+</Link>
+   
           {/* Desktop Links */}
           <ul className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => {
