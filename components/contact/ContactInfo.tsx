@@ -1,17 +1,17 @@
 import React from 'react'
-import { Mail, MapPin, Clock, Linkedin, Twitter, Github, MessageSquare } from 'lucide-react'
+import { Mail, Clock, MessageSquare, Instagram } from 'lucide-react'
+import { FaTiktok } from 'react-icons/fa6'
 
 const contactDetails = [
   { icon: Mail, label: 'Email Us', value: 'evliqlabs@gmail.com', href: 'mailto:evliqlabs@gmail.com', sub: 'We reply within 24 hours' },
-  { icon: MapPin, label: 'Located In', value: 'Colombo, Sri Lanka', href: null, sub: 'Serving clients globally' },
   { icon: Clock, label: 'Working Hours', value: 'Mon – Fri, 9am – 6pm IST', href: null, sub: 'Available for urgent matters' },
   { icon: MessageSquare, label: 'WhatsApp', value: '+94 757303823', href: 'https://wa.me/757303823', sub: 'Quick response on WhatsApp' },
 ]
 
 const socials = [
-  { icon: Linkedin, href: '#', label: 'LinkedIn' },
-  { icon: Twitter, href: '#', label: 'Twitter' },
-  { icon: Github, href: '#', label: 'GitHub' },
+  { icon: Instagram, href: 'https://www.instagram.com/evliqlabs/?hl=en', label: 'Instagram' },
+  { icon: FaTiktok,  href: 'https://www.tiktok.com/@evliqlabs',           label: 'TikTok'    },
+  { icon: Mail,      href: 'mailto:evliqlabs@gmail.com',                  label: 'Email'     },
 ]
 
 export default function ContactInfo() {
@@ -56,9 +56,12 @@ export default function ContactInfo() {
         <div className="text-xs text-apple-gray2 uppercase tracking-widest font-medium mb-3">Follow Us</div>
         <div className="flex gap-2">
           {socials.map(({ icon: Icon, href, label }) => (
-            <a key={label} href={href} aria-label={label}
+            <a key={label} href={href}
+              target={label !== 'Email' ? '_blank' : undefined}
+              rel={label !== 'Email' ? 'noopener noreferrer' : undefined}
+              aria-label={label}
               id={`contact-social-${label.toLowerCase()}`}
-              className="w-10 h-10 rounded-xl bg-apple-white border border-apple-border flex items-center justify-center text-apple-gray hover:text-apple-black hover:border-apple-border shadow-apple-sm transition-all duration-200">
+              className="w-10 h-10 rounded-xl bg-apple-white border border-apple-border flex items-center justify-center text-apple-gray hover:text-brand hover:border-brand/30 shadow-apple-sm transition-all duration-200">
               <Icon className="w-4 h-4" />
             </a>
           ))}

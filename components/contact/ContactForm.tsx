@@ -1,14 +1,35 @@
 'use client'
 
 import React, { useState } from 'react'
-import { Send, CheckCircle } from 'lucide-react'
+import { Send, CheckCircle, ChevronDown } from 'lucide-react'
+import emailjs from '@emailjs/browser'
 
-type FormState = 'idle' | 'loading' | 'success'
+// ─── EmailJS config ───────────────────────────────────────────────
+// 1. Go to https://www.emailjs.com and create a free account
+// 2. Add a service (Gmail) → copy the Service ID
+// 3. Create an email template → copy the Template ID
+//    Template variables to use: {{from_name}}, {{from_email}}, {{company}}, {{service}}, {{message}}
+// 4. Copy your Public Key from Account → API Keys
+// Then replace the three values below (or put them in .env.local):
+const EMAILJS_SERVICE_ID  = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID  ?? 'YOUR_SERVICE_ID'
+const EMAILJS_TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID ?? 'YOUR_TEMPLATE_ID'
+const EMAILJS_PUBLIC_KEY  = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY  ?? 'YOUR_PUBLIC_KEY'
+// ─────────────────────────────────────────────────────────────────
 
-const services = ['Web Development', 'Mobile App', 'UI/UX Design', 'AI & Automation', 'Cloud & DevOps', 'Tech Consulting', 'Other']
+type FormState = 'idle' | 'loading' | 'success' | 'error'
+
+const services = [
+  'Web Development',
+  'Mobile App',
+  'UI/UX Design',
+  'AI & Automation',
+  'Cloud & DevOps',
+  'Tech Consulting',
+  'Other',
+]
 
 export default function ContactForm() {
-  const [form, setForm] = useState({ name: '', email: '', company: '', service: '', budget: '', message: '' })
+  const [form, setForm] = useState({ name: '', email: '', company: '', service: '', message: '' })
   const [status, setStatus] = useState<FormState>('idle')
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -18,8 +39,26 @@ export default function ContactForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setStatus('loading')
-    await new Promise(r => setTimeout(r, 1500))
-    setStatus('success')
+
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          from_name: form.name,
+          from_email: form.email,
+          company:    form.company  || 'N/A',
+          service:    form.service  || 'Not specified',
+          message:    form.message,
+          reply_to:   form.email,
+        },
+        EMAILJS_PUBLIC_KEY
+      )
+      setStatus('success')
+    } catch (err) {
+      console.error('EmailJS error:', err)
+      setStatus('error')
+    }
   }
 
   if (status === 'success') {
@@ -30,10 +69,14 @@ export default function ContactForm() {
         </div>
         <h3 className="text-2xl font-bold text-apple-black mb-3">Message sent!</h3>
         <p className="text-apple-gray max-w-xs leading-relaxed text-sm">
-          Thanks for reaching out. We&apos;ll get back to you within 24 hours.
+          Thanks for reaching out. We'll get back to you within 24 hours at{' '}
+          <span className="font-medium text-apple-black">{form.email}</span>.
         </p>
         <button
-          onClick={() => { setStatus('idle'); setForm({ name: '', email: '', company: '', service: '', budget: '', message: '' }) }}
+          onClick={() => {
+            setStatus('idle')
+            setForm({ name: '', email: '', company: '', service: '', message: '' })
+          }}
           className="mt-8 text-sm text-apple-gray hover:text-apple-black transition-colors underline underline-offset-2"
         >
           Send another message
@@ -44,65 +87,85 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5" id="contact-form" noValidate>
+
+      {/* Name + Email */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
           <label htmlFor="contact-name" className="block text-sm font-medium text-apple-black mb-2">
             Full Name <span className="text-brand">*</span>
           </label>
-          <input id="contact-name" name="name" type="text" required value={form.name} onChange={handleChange}
+          <input id="contact-name" name="name" type="text" required
+            value={form.name} onChange={handleChange}
             placeholder="Your name" className="input-apple" />
         </div>
         <div>
           <label htmlFor="contact-email" className="block text-sm font-medium text-apple-black mb-2">
             Email Address <span className="text-brand">*</span>
           </label>
-          <input id="contact-email" name="email" type="email" required value={form.email} onChange={handleChange}
+          <input id="contact-email" name="email" type="email" required
+            value={form.email} onChange={handleChange}
             placeholder="you@company.com" className="input-apple" />
         </div>
       </div>
 
+      {/* Company */}
       <div>
         <label htmlFor="contact-company" className="block text-sm font-medium text-apple-black mb-2">
           Company <span className="text-apple-gray2 font-normal">(optional)</span>
         </label>
-        <input id="contact-company" name="company" type="text" value={form.company} onChange={handleChange}
+        <input id="contact-company" name="company" type="text"
+          value={form.company} onChange={handleChange}
           placeholder="Your company name" className="input-apple" />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <div>
-          <label htmlFor="contact-service" className="block text-sm font-medium text-apple-black mb-2">
-            Service
-          </label>
-          <select id="contact-service" name="service" value={form.service} onChange={handleChange} className="input-apple">
-            <option value="">Select a service</option>
+      {/* Service */}
+      <div>
+        <label htmlFor="contact-service" className="block text-sm font-medium text-apple-black mb-2">
+          Service <span className="text-apple-gray2 font-normal">(optional)</span>
+        </label>
+        <div className="relative">
+          <select
+            id="contact-service"
+            name="service"
+            value={form.service}
+            onChange={handleChange}
+            className={[
+              'input-apple w-full appearance-none pr-10 cursor-pointer transition-all duration-200',
+              'focus:ring-2 focus:ring-brand/30 focus:border-brand',
+              form.service ? 'text-apple-black font-medium' : 'text-apple-gray',
+            ].join(' ')}
+            style={{
+              background: form.service ? 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)' : undefined,
+              borderColor: form.service ? 'rgb(34 197 94 / 0.4)' : undefined,
+            }}
+          >
+            <option value="">Select a service…</option>
             {services.map(s => <option key={s} value={s}>{s}</option>)}
           </select>
-        </div>
-        <div>
-          <label htmlFor="contact-budget" className="block text-sm font-medium text-apple-black mb-2">
-            Budget (USD)
-          </label>
-          <select id="contact-budget" name="budget" value={form.budget} onChange={handleChange} className="input-apple">
-            <option value="">Select budget</option>
-            <option>$1k – $5k</option>
-            <option>$5k – $15k</option>
-            <option>$15k – $50k</option>
-            <option>$50k+</option>
-            <option>Not sure yet</option>
-          </select>
+          <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-apple-gray2" />
         </div>
       </div>
 
+      {/* Message */}
       <div>
         <label htmlFor="contact-message" className="block text-sm font-medium text-apple-black mb-2">
           Tell us about your project <span className="text-brand">*</span>
         </label>
-        <textarea id="contact-message" name="message" required rows={5} value={form.message} onChange={handleChange}
+        <textarea id="contact-message" name="message" required rows={5}
+          value={form.message} onChange={handleChange}
           placeholder="Describe what you're trying to build, your goals, and any relevant details..."
           className="input-apple resize-none" />
       </div>
 
+      {/* Error state */}
+      {status === 'error' && (
+        <p className="text-sm text-red-500 text-center">
+          Something went wrong. Please try again or email us directly at{' '}
+          <a href="mailto:evliqlabs@gmail.com" className="underline">evliqlabs@gmail.com</a>.
+        </p>
+      )}
+
+      {/* Submit */}
       <button
         type="submit"
         id="contact-submit"
@@ -112,7 +175,7 @@ export default function ContactForm() {
         {status === 'loading' ? (
           <>
             <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-            Sending...
+            Sending…
           </>
         ) : (
           <>
