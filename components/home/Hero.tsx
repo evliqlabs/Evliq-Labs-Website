@@ -19,7 +19,7 @@ export default function Hero() {
   return (
     <section
   id="hero"
-  className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-white pt-20"
+  className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-white pt-24"
 >
       {/* Subtle radial gradient bg */}
       <div
