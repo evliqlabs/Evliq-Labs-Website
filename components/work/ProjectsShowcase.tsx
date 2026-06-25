@@ -3,7 +3,7 @@
 import React, { useState, useRef } from 'react'
 import Link from 'next/link'
 import { ArrowRight, ExternalLink, Trophy } from 'lucide-react'
-import { motion, AnimatePresence, useInView } from 'framer-motion'
+import { motion,  useInView } from 'framer-motion'
 
 export interface Project {
   title: string
