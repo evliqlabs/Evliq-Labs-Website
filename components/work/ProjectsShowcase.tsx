@@ -2,7 +2,7 @@
 
 import React, { useState, useRef } from 'react'
 import Link from 'next/link'
-import { ArrowRight, ExternalLink, Trophy, Star } from 'lucide-react'
+import { ArrowRight, ExternalLink, Trophy } from 'lucide-react'
 import { motion, AnimatePresence, useInView } from 'framer-motion'
 
 export interface Project {
@@ -16,7 +16,7 @@ export interface Project {
   link?: string
   badge?: string       // e.g. 'Guest Favorite'
   nights?: number      // e.g. 3
-  rating?: number      // e.g. 4.5
+
 }
 
 export const projectsData: Project[] = [
@@ -29,7 +29,6 @@ export const projectsData: Project[] = [
     image: '/kitculture.jpeg',
     mockupType: 'browser',
     link: 'https://kitculture.lk',
-    rating: 4.8,
   },
   {
     title: 'Gem Town',
@@ -51,7 +50,6 @@ export const projectsData: Project[] = [
     image: '/mazagems.jpeg',
     mockupType: 'browser',
     link: 'https://mazagems.com',
-    rating: 4.9,
   },
   {
     title: 'MN Collections',
@@ -72,7 +70,6 @@ export const projectsData: Project[] = [
     image: '/mazagemlab.jpeg',
     mockupType: 'browser',
     link: 'https://mazagemlab.com',
-    rating: 4.7,
   },
   {
     title: 'Gem Town Administration',
@@ -105,31 +102,6 @@ export const projectsData: Project[] = [
     badge: 'Internal Tool',
   },
 ]
-
-/* ─── Star Rating ──────────────────────────────────────────────── */
-function StarRating({ rating }: { rating: number }) {
-  const full = Math.floor(rating)
-  const half = rating % 1 >= 0.5
-  return (
-    <span className="inline-flex items-center gap-0.5">
-      {Array.from({ length: 5 }).map((_, i) => {
-        const filled = i < full
-        const isHalf = !filled && half && i === full
-        return (
-          <Star
-            key={i}
-            className="w-3 h-3"
-            style={{
-              fill: filled || isHalf ? '#f5b942' : 'transparent',
-              color: filled || isHalf ? '#f5b942' : 'rgba(255,255,255,0.3)',
-              clipPath: isHalf ? 'inset(0 50% 0 0)' : undefined,
-            }}
-          />
-        )
-      })}
-    </span>
-  )
-}
 
 /* ─── Single Project Card ──────────────────────────────────────── */
 interface ProjectCardProps {
@@ -206,18 +178,6 @@ function ProjectCard({ project, index, idPrefix }: ProjectCardProps) {
 
         {/* Badges row */}
         <div className="flex flex-wrap gap-2 mt-auto pt-1">
-          {project.rating && (
-            <span
-              className="inline-flex items-center gap-1.5 text-[11px] font-medium px-3 py-1.5 rounded-full"
-              style={{
-                backgroundColor: 'rgba(255,255,255,0.10)',
-                color: 'rgba(255,255,255,0.80)',
-              }}
-            >
-              <span style={{ color: '#fff', fontWeight: 600 }}>{project.rating}</span>
-              <StarRating rating={project.rating} />
-            </span>
-          )}
           {project.badge && (
             <span
               className="inline-flex items-center gap-1.5 text-[11px] font-medium px-3 py-1.5 rounded-full"

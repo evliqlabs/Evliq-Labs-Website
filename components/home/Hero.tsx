@@ -18,9 +18,9 @@ export default function Hero() {
 
   return (
     <section
-      id="hero"
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-white"
-    >
+  id="hero"
+  className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-white pt-20"
+>
       {/* Subtle radial gradient bg */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -29,7 +29,7 @@ export default function Hero() {
         }}
       />
 
-      <div className="container-custom relative z-10 text-center pt-32 pb-12">
+      <div className="container-custom relative z-10 text-center pt-8 pb-12">
        
 
         {/* Headline */}

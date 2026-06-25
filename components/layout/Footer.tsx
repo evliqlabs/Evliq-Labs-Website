@@ -112,12 +112,12 @@ export default function Footer() {
         <div className="border-t border-apple-border-subtle py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex flex-col sm:flex-row sm:items-center gap-6">
             <a
-              href="mailto:hello@evliqlabs.com"
+              href="mailto:evliqlabs@gmail.com"
               className="flex items-center gap-2.5 text-sm text-apple-gray hover:text-brand transition-colors duration-200 font-medium"
               id="footer-email"
             >
               <Mail className="w-4 h-4 text-brand flex-shrink-0" />
-              hello@evliqlabs.com
+                evliqlabs@gmail.com
             </a>
             <div className="flex items-center gap-2.5 text-sm text-apple-gray font-medium">
               <MapPin className="w-4 h-4 text-brand flex-shrink-0" />

@@ -2,7 +2,7 @@ import React from 'react'
 import { Mail, MapPin, Clock, Linkedin, Twitter, Github, MessageSquare } from 'lucide-react'
 
 const contactDetails = [
-  { icon: Mail, label: 'Email Us', value: 'hello@evliqlabs.com', href: 'mailto:hello@evliqlabs.com', sub: 'We reply within 24 hours' },
+  { icon: Mail, label: 'Email Us', value: 'evliqlabs@gmail.com', href: 'mailto:evliqlabs@gmail.com', sub: 'We reply within 24 hours' },
   { icon: MapPin, label: 'Located In', value: 'Colombo, Sri Lanka', href: null, sub: 'Serving clients globally' },
   { icon: Clock, label: 'Working Hours', value: 'Mon – Fri, 9am – 6pm IST', href: null, sub: 'Available for urgent matters' },
   { icon: MessageSquare, label: 'WhatsApp', value: '+94 757303823', href: 'https://wa.me/757303823', sub: 'Quick response on WhatsApp' },
