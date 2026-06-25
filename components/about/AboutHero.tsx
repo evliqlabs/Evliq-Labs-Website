@@ -28,9 +28,9 @@ export default function AboutHero() {
           <AnimatedSection delay={150}>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
               {[
-                { value: '2020', label: 'Founded' },
-                { value: '50+', label: 'Projects' },
-                { value: '30+', label: 'Clients' },
+                { value: '2025', label: 'Founded' },
+                { value: '10+', label: 'Projects' },
+                { value: '10+', label: 'Clients' },
                 { value: '12+', label: 'Team Members' },
               ].map(({ value, label }) => (
                 <div key={label} className="rounded-apple-xl bg-apple-white border border-apple-border-subtle p-6 text-center">

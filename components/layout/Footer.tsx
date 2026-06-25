@@ -54,17 +54,18 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10 mb-16">
           {/* Brand/About */}
           <div className="col-span-2 pr-0 lg:pr-8">
-            <Link href="/" className="flex items-center group mb-5" id="footer-logo">
-              <img 
-                src="/logo-icon-nobg.png" 
-                alt="EvliqLabs Icon" 
-                className="w-10 h-10 object-contain transition-all duration-300 group-hover:scale-105 mr-[-6px]" 
-              />
-              <span className="text-3xl font-bold tracking-tight">
-                <span className="text-gray-900">vliq</span>
-                <span className="text-[#22C55E]">Labs</span>
-              </span>
-            </Link>
+           <Link href="/" className="flex items-center group relative mb-5" id="navbar-logo">
+  <img 
+    src="/logo-icon-nobg.png" 
+    alt="EvliqLabs Icon" 
+    className="w-10 h-10 object-contain transition-all duration-300 group-hover:scale-105" 
+  />
+  <span className="text-3xl font-bold tracking-[0.01em] absolute left-8">
+    <span className="text-gray-900">vliq</span>
+    <span className="text-[#22C55E] ml-2">Labs</span>
+  </span>
+</Link>
+   
             <p className="text-apple-gray leading-relaxed mb-6 text-sm max-w-sm">
               We design and build premium, high-performance web applications, mobile apps, and custom AI systems tailored to elevate your business.
             </p>

@@ -41,15 +41,15 @@ export default function Navbar() {
       >
         <nav className="container-custom flex items-center justify-between">
           {/* Logo */}
-    <Link href="/" className="flex items-center group" id="navbar-logo">
+    <Link href="/" className="flex items-center group relative" id="navbar-logo">
   <img 
     src="/logo-icon-nobg.png" 
     alt="EvliqLabs Icon" 
-    className="w-10 h-10 object-contain transition-all duration-300 group-hover:scale-105 mr-[-6px]" 
+    className="w-10 h-10 object-contain transition-all duration-300 group-hover:scale-105" 
   />
-  <span className="text-3xl font-bold tracking-tight">
+  <span className="text-3xl font-bold tracking-[0.01em] absolute left-8">
     <span className="text-gray-900">vliq</span>
-    <span className="text-[#22C55E]">Labs</span>
+    <span className="text-[#22C55E] ml-1">Labs</span>
   </span>
 </Link>
    
