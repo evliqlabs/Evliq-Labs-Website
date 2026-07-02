@@ -1,6 +1,5 @@
 import React from 'react'
 import AnimatedSection from '@/components/ui/AnimatedSection'
-import { div } from 'framer-motion/client';
 
 export default function ServicesHero() {
   return (
