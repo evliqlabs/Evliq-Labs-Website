@@ -5,7 +5,7 @@ import { FaTiktok } from 'react-icons/fa6'
 const contactDetails = [
   { icon: Mail, label: 'Email Us', value: 'evliqlabs@gmail.com', href: 'mailto:evliqlabs@gmail.com', sub: 'We reply within 24 hours' },
   { icon: Clock, label: 'Working Hours', value: 'Mon – Fri, 9am – 6pm IST', href: null, sub: 'Available for urgent matters' },
-  { icon: MessageSquare, label: 'WhatsApp', value: '+94 757303823', href: 'https://wa.me/757303823', sub: 'Quick response on WhatsApp' },
+  { icon: MessageSquare, label: 'WhatsApp', value: '+1 954 203 8226', href: 'https://wa.me/19542038226', sub: 'Quick response on WhatsApp' },
 ]
 
 const socials = [

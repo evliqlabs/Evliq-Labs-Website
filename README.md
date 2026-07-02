@@ -7,7 +7,7 @@ Sri Lanka's #1 Business Website Studio built with Next.js, React, and Tailwind C
 - ✅ Perspective Marquee Animation (3D rotating services)
 - ✅ Logo Timeline Animation (scrolling tech stack)
 - ✅ SVG Icons (no emojis)
-- ✅ WhatsApp Integration (+94 75 730 3821)
+- ✅ WhatsApp Integration (+1 954 203 8226)
 - ✅ Email Integration (evliqlabs@gmail.com)
 - ✅ Responsive Design
 - ✅ Dark Mode Support
@@ -41,7 +41,7 @@ npm run start
 
 ## Contact
 
-- **WhatsApp**: +94 75 730 3821
+- **WhatsApp**: +1 954 203 8226
 - **Email**: evliqlabs@gmail.com
 - **Website**: evliqlabs.com
 
