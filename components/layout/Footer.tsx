@@ -1,6 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
-import { Mail, MapPin,Instagram } from 'lucide-react'
+import { Mail, Instagram } from 'lucide-react'
 import { FaTiktok } from "react-icons/fa6";
 
 const footerLinks = {
@@ -119,10 +119,6 @@ export default function Footer() {
               <Mail className="w-4 h-4 text-brand flex-shrink-0" />
                 evliqlabs@gmail.com
             </a>
-            <div className="flex items-center gap-2.5 text-sm text-apple-gray font-medium">
-              <MapPin className="w-4 h-4 text-brand flex-shrink-0" />
-              Colombo, Sri Lanka
-            </div>
           </div>
           <div className="text-xs text-apple-gray">
             Premium Digital Studio · Empowering businesses worldwide.

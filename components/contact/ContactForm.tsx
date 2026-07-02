@@ -52,7 +52,9 @@ export default function ContactForm() {
           message:    form.message,
           reply_to:   form.email,
         },
-        EMAILJS_PUBLIC_KEY
+        {
+          publicKey: EMAILJS_PUBLIC_KEY,
+        }
       )
       setStatus('success')
     } catch (err) {
@@ -86,7 +88,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5" id="contact-form" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-5" id="contact-form">
 
       {/* Name + Email */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">

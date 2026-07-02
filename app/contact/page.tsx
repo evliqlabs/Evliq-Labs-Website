@@ -48,24 +48,6 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-
-      {/* Location strip */}
-      <section className="py-12 bg-white border-t border-apple-border-subtle">
-        <div className="container-custom">
-          <div className="rounded-apple-2xl bg-apple-white border border-apple-border-subtle overflow-hidden relative h-44 flex items-center justify-center">
-            {/* Dot grid */}
-            <div className="absolute inset-0 opacity-30"
-              style={{
-                backgroundImage: 'radial-gradient(#d2d2d7 1px, transparent 1px)',
-                backgroundSize: '24px 24px',
-              }} />
-            <div className="relative flex flex-col items-center gap-2">
-              <div className="w-4 h-4 rounded-full bg-brand shadow-brand" style={{ boxShadow: '0 0 0 6px rgba(61,190,108,0.15)' }} />
-              <div className="text-sm text-apple-gray font-medium">Colombo, Sri Lanka 🇱🇰</div>
-            </div>
-          </div>
-        </div>
-      </section>
     </>
   )
 }
