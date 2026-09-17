@@ -56,7 +56,7 @@ const services = [
 
 export default function ServicesList() {
   return (
-    <section id="services-list" className="section-padding section-alt">
+    <section id="services-list" className="section-padding bg-[#18181a]">
       <div className="container-custom">
         <AnimatedSection>
           <SectionHeader
@@ -72,21 +72,21 @@ export default function ServicesList() {
             const Icon = service.icon
             return (
               <StaggerItem key={service.title}>
-                <div className="group bg-white rounded-apple-xl border border-apple-border-subtle shadow-apple hover:shadow-apple-xl hover:-translate-y-1 transition-all duration-350 p-8 h-full">
+                <div className="group bg-[#252528] rounded-apple-xl border border-white/10 shadow-md hover:border-brand/40 hover:shadow-apple-xl hover:-translate-y-1 transition-all duration-350 p-8 h-full">
                   <div className="flex items-start gap-5 mb-6">
-                    <div className={`flex-shrink-0 w-14 h-14 rounded-2xl ${service.bg} flex items-center justify-center`}>
-                      <Icon className={`w-7 h-7 ${service.color}`} />
+                    <div className="flex-shrink-0 w-14 h-14 rounded-2xl bg-brand/10 border border-brand/20 flex items-center justify-center">
+                      <Icon className="w-7 h-7 text-brand" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-semibold text-apple-black mb-2">{service.title}</h3>
-                      <p className="text-sm text-apple-gray leading-relaxed">{service.description}</p>
+                      <h3 className="text-xl font-semibold text-white mb-2">{service.title}</h3>
+                      <p className="text-sm text-zinc-400 leading-relaxed">{service.description}</p>
                     </div>
                   </div>
 
-                  <div className="border-t border-apple-border-subtle pt-6">
+                  <div className="border-t border-white/10 pt-6">
                     <div className="grid grid-cols-2 gap-2.5">
                       {service.features.map((feature) => (
-                        <div key={feature} className="flex items-center gap-2 text-sm text-apple-gray">
+                        <div key={feature} className="flex items-center gap-2 text-sm text-zinc-400">
                           <CheckCircle className="w-4 h-4 text-brand flex-shrink-0" />
                           {feature}
                         </div>

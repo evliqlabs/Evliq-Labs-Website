@@ -19,11 +19,11 @@ export default function ContactInfo() {
     <div className="space-y-8">
       <div>
         <div className="eyebrow mb-4">Get In Touch</div>
-        <h2 className="headline-md text-apple-black mb-4">
+        <h2 className="headline-md text-white mb-4">
           Let&apos;s build something{' '}
           <span className="gradient-text">together</span>
         </h2>
-        <p className="text-apple-gray leading-relaxed text-sm">
+        <p className="text-zinc-400 leading-relaxed text-sm">
           Have a project in mind or just want to explore what&apos;s possible? Reach out — we&apos;re always happy to chat about ideas, big or small.
         </p>
       </div>
@@ -33,19 +33,19 @@ export default function ContactInfo() {
         {contactDetails.map(({ icon: Icon, label, value, href, sub }) => (
           <div
             key={label}
-            className="flex items-start gap-4 p-5 rounded-apple-xl bg-apple-white border border-apple-border-subtle hover:border-brand/30 hover:shadow-apple-sm transition-all duration-200"
+            className="flex items-start gap-4 p-5 rounded-apple-xl bg-[#252528] border border-white/10 hover:border-brand/40 hover:shadow-md transition-all duration-200"
           >
-            <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-brand-light flex items-center justify-center">
+            <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-brand/10 border border-brand/20 flex items-center justify-center">
               <Icon className="w-5 h-5 text-brand" />
             </div>
             <div>
-              <div className="text-xs text-apple-gray2 font-medium uppercase tracking-wider mb-0.5">{label}</div>
+              <div className="text-xs text-zinc-500 font-medium uppercase tracking-wider mb-0.5">{label}</div>
               {href ? (
-                <a href={href} className="font-medium text-apple-black hover:text-brand transition-colors text-sm">{value}</a>
+                <a href={href} className="font-medium text-white hover:text-brand transition-colors text-sm">{value}</a>
               ) : (
-                <div className="font-medium text-apple-black text-sm">{value}</div>
+                <div className="font-medium text-white text-sm">{value}</div>
               )}
-              <div className="text-xs text-apple-gray mt-0.5">{sub}</div>
+              <div className="text-xs text-zinc-400 mt-0.5">{sub}</div>
             </div>
           </div>
         ))}
@@ -53,7 +53,7 @@ export default function ContactInfo() {
 
       {/* Socials */}
       <div>
-        <div className="text-xs text-apple-gray2 uppercase tracking-widest font-medium mb-3">Follow Us</div>
+        <div className="text-xs text-zinc-500 uppercase tracking-widest font-medium mb-3">Follow Us</div>
         <div className="flex gap-2">
           {socials.map(({ icon: Icon, href, label }) => (
             <a key={label} href={href}
@@ -61,7 +61,7 @@ export default function ContactInfo() {
               rel={label !== 'Email' ? 'noopener noreferrer' : undefined}
               aria-label={label}
               id={`contact-social-${label.toLowerCase()}`}
-              className="w-10 h-10 rounded-xl bg-apple-white border border-apple-border flex items-center justify-center text-apple-gray hover:text-brand hover:border-brand/30 shadow-apple-sm transition-all duration-200">
+              className="w-10 h-10 rounded-xl bg-[#252528] border border-white/10 flex items-center justify-center text-zinc-400 hover:text-brand hover:border-brand/40 shadow-sm transition-all duration-200">
               <Icon className="w-4 h-4" />
             </a>
           ))}
@@ -69,9 +69,9 @@ export default function ContactInfo() {
       </div>
 
       {/* Availability indicator */}
-      <div className="flex items-center gap-3 p-4 rounded-xl bg-brand-light border border-brand/15">
+      <div className="flex items-center gap-3 p-4 rounded-xl bg-brand/10 border border-brand/20">
         <div className="w-2.5 h-2.5 rounded-full bg-brand flex-shrink-0 animate-pulse" />
-        <p className="text-sm text-apple-black">
+        <p className="text-sm text-white">
           <span className="font-semibold text-brand">Currently accepting new projects</span>
           {' '}— usually respond under 24h.
         </p>

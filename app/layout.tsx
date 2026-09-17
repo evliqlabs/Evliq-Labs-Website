@@ -24,8 +24,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-white text-apple-black" suppressHydrationWarning>
+    <html lang="en" className="h-full antialiased dark">
+      <body className="min-h-full flex flex-col bg-[#1e1e1e] text-[#f8fafc]" suppressHydrationWarning>
         <Navbar />
         <main className="flex-grow">
           {children}

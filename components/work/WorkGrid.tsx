@@ -5,7 +5,7 @@ import ProjectsShowcase from '@/components/work/ProjectsShowcase'
 
 export default function WorkGrid() {
   return (
-    <section id="work-grid" className="section-padding section-alt">
+    <section id="work-grid" className="section-padding bg-[#18181a]">
       <div className="container-custom">
         <AnimatedSection>
           <SectionHeader

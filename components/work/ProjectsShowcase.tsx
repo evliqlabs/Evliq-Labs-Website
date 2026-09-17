@@ -166,11 +166,11 @@ export default function ProjectsShowcase({
     >
       {/* ── Carousel Outer Container ── */}
       <div 
-        className="relative overflow-hidden w-full min-h-[500px] md:min-h-[460px] rounded-[28px] shadow-lg flex flex-col md:flex-row items-stretch"
+        className="relative overflow-hidden w-full min-h-[500px] md:min-h-[460px] rounded-[28px] flex flex-col md:flex-row items-stretch"
         style={{ 
-          background: '#ffffff', 
-          border: '1px solid rgba(0, 0, 0, 0.08)',
-          boxShadow: '0 8px 30px rgba(0, 0, 0, 0.04)'
+          background: '#252528', 
+          border: '1px solid rgba(255, 255, 255, 0.1)',
+          boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)'
         }}
       >
         <AnimatePresence initial={false} custom={direction} mode="wait">
@@ -195,9 +195,9 @@ export default function ProjectsShowcase({
                   <span
                     className="text-[10px] font-semibold px-3 py-1 rounded-full uppercase tracking-wider"
                     style={{
-                      backgroundColor: 'rgba(61,190,108,0.1)',
-                      color: '#2fa85a',
-                      border: '1px solid rgba(61,190,108,0.2)',
+                      backgroundColor: 'rgba(34,197,94,0.12)',
+                      color: '#4ade80',
+                      border: '1px solid rgba(34,197,94,0.25)',
                     }}
                   >
                     {project.category}
@@ -206,24 +206,24 @@ export default function ProjectsShowcase({
                     <span
                       className="inline-flex items-center gap-1 text-[10px] font-semibold px-3 py-1 rounded-full uppercase tracking-wider"
                       style={{
-                        backgroundColor: 'rgba(0,0,0,0.04)',
-                        color: '#1d1d1f',
-                        border: '1px solid rgba(0,0,0,0.08)',
+                        backgroundColor: 'rgba(255,255,255,0.06)',
+                        color: '#f8fafc',
+                        border: '1px solid rgba(255,255,255,0.12)',
                       }}
                     >
-                      <Trophy className="w-3 h-3 text-[#2fa85a]" />
+                      <Trophy className="w-3 h-3 text-[#4ade80]" />
                       {project.badge}
                     </span>
                   )}
                 </div>
 
                 {/* Project Title */}
-                <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-[#1d1d1f] mb-4 leading-tight">
+                <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4 leading-tight">
                   {project.title}
                 </h3>
 
                 {/* Project Description */}
-                <p className="text-sm md:text-base text-[#6e6e73] leading-relaxed mb-8 max-w-md">
+                <p className="text-sm md:text-base text-zinc-400 leading-relaxed mb-8 max-w-md">
                   {project.description}
                 </p>
               </div>
@@ -236,7 +236,7 @@ export default function ProjectsShowcase({
                     target="_blank"
                     rel="noopener noreferrer"
                     id={`${idPrefix}-card-link-${currentIndex}`}
-                    className="inline-flex items-center gap-2 rounded-full px-8 py-3 text-sm font-semibold transition-all duration-200 bg-[#1d1d1f] text-[#ffffff] hover:bg-[#3a3a3c] hover:scale-[1.02] active:scale-[0.98]"
+                    className="inline-flex items-center gap-2 rounded-full px-8 py-3 text-sm font-semibold transition-all duration-200 bg-white text-[#1e1e1e] hover:bg-zinc-200 hover:scale-[1.02] active:scale-[0.98]"
                   >
                     Visit Website
                     <ExternalLink className="w-4 h-4" />
@@ -245,7 +245,7 @@ export default function ProjectsShowcase({
                   <Link
                     href="/contact"
                     id={`${idPrefix}-card-contact-${currentIndex}`}
-                    className="inline-flex items-center gap-2 rounded-full px-8 py-3 text-sm font-semibold transition-all duration-200 bg-[#1d1d1f] text-[#ffffff] hover:bg-[#3a3a3c] hover:scale-[1.02] active:scale-[0.98]"
+                    className="inline-flex items-center gap-2 rounded-full px-8 py-3 text-sm font-semibold transition-all duration-200 bg-white text-[#1e1e1e] hover:bg-zinc-200 hover:scale-[1.02] active:scale-[0.98]"
                   >
                     Inquire Project
                     <ArrowRight className="w-4 h-4" />
@@ -255,21 +255,21 @@ export default function ProjectsShowcase({
             </div>
 
             {/* Right Mockup/Image Column */}
-            <div className="w-full md:w-[55%] relative overflow-hidden bg-[#f5f5f7] flex items-center justify-center p-6 md:p-10 border-t md:border-t-0 md:border-l border-black/5">
-              {/* Apple browser mockup casing (Safari light mode) */}
-              <div className="relative w-full max-w-lg rounded-xl overflow-hidden shadow-2xl bg-[#ffffff] border border-gray-200 aspect-[16/10]">
+            <div className="w-full md:w-[55%] relative overflow-hidden bg-[#18181a] flex items-center justify-center p-6 md:p-10 border-t md:border-t-0 md:border-l border-white/10">
+              {/* Apple browser mockup casing */}
+              <div className="relative w-full max-w-lg rounded-xl overflow-hidden shadow-2xl bg-[#252528] border border-white/10 aspect-[16/10]">
                 {/* Browser top header */}
-                <div className="flex items-center gap-1.5 px-4 py-3 bg-[#f0f0f2] border-b border-gray-200/80">
+                <div className="flex items-center gap-1.5 px-4 py-3 bg-[#1f1f22] border-b border-white/10">
                   <div className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
                   <div className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
                   <div className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
                   {/* Address bar */}
-                  <div className="ml-4 flex-1 max-w-[200px] md:max-w-[300px] h-5 rounded-md bg-[#ffffff] border border-gray-200 flex items-center justify-center text-[10px] text-gray-400 font-medium">
+                  <div className="ml-4 flex-1 max-w-[200px] md:max-w-[300px] h-5 rounded-md bg-[#18181a] border border-white/10 flex items-center justify-center text-[10px] text-zinc-400 font-medium">
                     {project.link ? project.link.replace('https://', '') : `${project.title.toLowerCase().replace(/\s+/g, '')}.evliq.com`}
                   </div>
                 </div>
                 {/* Image */}
-                <div className="relative w-full h-[calc(100%-44px)] overflow-hidden bg-[#ffffff]">
+                <div className="relative w-full h-[calc(100%-44px)] overflow-hidden bg-[#18181a]">
                   <img
                     src={project.image}
                     alt={project.title}
@@ -279,7 +279,7 @@ export default function ProjectsShowcase({
                     className="absolute inset-0 pointer-events-none"
                     style={{
                       background:
-                        'linear-gradient(to top, rgba(0,0,0,0.05) 0%, transparent 60%)',
+                        'linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 60%)',
                     }}
                   />
                 </div>
@@ -289,11 +289,11 @@ export default function ProjectsShowcase({
         </AnimatePresence>
       </div>
 
-      {/* ── Left / Right Navigation Chevrons (Positioned outside the card container) ── */}
+      {/* ── Left / Right Navigation Chevrons ── */}
       <div className="absolute top-1/2 -translate-y-1/2 left-0 z-20">
         <button
           onClick={handlePrev}
-          className="w-9 h-9 md:w-11 md:h-11 rounded-full flex items-center justify-center bg-white text-[#1d1d1f] hover:bg-[#f5f5f7] transition-all border border-gray-200/80 shadow-md active:scale-90"
+          className="w-9 h-9 md:w-11 md:h-11 rounded-full flex items-center justify-center bg-[#252528] text-white hover:bg-[#2f2f34] transition-all border border-white/15 shadow-xl active:scale-90"
           aria-label="Previous Project"
         >
           <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
@@ -302,14 +302,14 @@ export default function ProjectsShowcase({
       <div className="absolute top-1/2 -translate-y-1/2 right-0 z-20">
         <button
           onClick={handleNext}
-          className="w-9 h-9 md:w-11 md:h-11 rounded-full flex items-center justify-center bg-white text-[#1d1d1f] hover:bg-[#f5f5f7] transition-all border border-gray-200/80 shadow-md active:scale-90"
+          className="w-9 h-9 md:w-11 md:h-11 rounded-full flex items-center justify-center bg-[#252528] text-white hover:bg-[#2f2f34] transition-all border border-white/15 shadow-xl active:scale-90"
           aria-label="Next Project"
         >
           <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
         </button>
       </div>
 
-      {/* ── Bottom Navigation Dots with Progress Visual ── */}
+      {/* ── Bottom Navigation Dots ── */}
       <div className="flex justify-center items-center gap-2.5 mt-6 z-20">
         {displayProjects.map((proj, idx) => {
           const isActive = idx === currentIndex
@@ -323,8 +323,8 @@ export default function ProjectsShowcase({
               <div 
                 className={`h-2 rounded-full transition-all duration-300 ${
                   isActive 
-                    ? 'w-8 bg-[#3dbe6c]' 
-                    : 'w-2 bg-gray-300 dark:bg-neutral-700 hover:bg-gray-400 dark:hover:bg-neutral-600'
+                    ? 'w-8 bg-[#22c55e]' 
+                    : 'w-2 bg-zinc-700 hover:bg-zinc-600'
                 }`}
               />
             </button>

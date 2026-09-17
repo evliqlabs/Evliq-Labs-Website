@@ -21,8 +21,8 @@ export default function Card({ children, className, hover = true, padding = 'md'
     <div
       onClick={onClick}
       className={clsx(
-        'bg-white rounded-apple-xl border border-apple-border-subtle shadow-apple transition-all duration-350',
-        hover && 'hover:shadow-apple-xl hover:-translate-y-1',
+        'bg-[#252528] rounded-apple-xl border border-white/10 shadow-md transition-all duration-350',
+        hover && 'hover:border-brand/40 hover:shadow-apple-xl hover:-translate-y-1',
         onClick && 'cursor-pointer',
         paddingClasses[padding],
         className

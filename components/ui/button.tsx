@@ -11,23 +11,21 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses = {
   primary: [
-    'bg-brand text-dark-bg font-semibold',
-    'hover:bg-brand-hover hover:shadow-brand',
-    'focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-dark-bg',
-    'btn-shimmer',
+    'bg-brand text-[#042f1a] font-bold shadow-brand',
+    'hover:bg-brand-dark hover:shadow-brand-lg',
+    'focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-[#1e1e1e]',
   ].join(' '),
   secondary: [
-    'bg-dark-surface2 text-evliqTextPrimary font-medium border border-dark-border',
-    'hover:border-brand hover:text-brand hover:bg-dark-surface3',
+    'bg-[#252528] text-white font-medium border border-white/10',
+    'hover:border-brand hover:text-brand hover:bg-[#2f2f34]',
   ].join(' '),
   ghost: [
-    'text-evliqTextSecondary font-medium',
-    'hover:text-brand hover:bg-dark-surface2',
+    'text-zinc-300 font-medium',
+    'hover:text-brand hover:bg-white/5',
   ].join(' '),
   outline: [
     'border border-brand text-brand font-semibold bg-transparent',
-    'hover:bg-brand hover:text-dark-bg',
-    'btn-shimmer',
+    'hover:bg-brand hover:text-[#042f1a]',
   ].join(' '),
 }
 

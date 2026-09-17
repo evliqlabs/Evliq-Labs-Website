@@ -18,14 +18,14 @@ export default function Hero() {
 
   return (
     <section
-  id="hero"
-  className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-white pt-24"
->
+      id="hero"
+      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[#1e1e1e] pt-24"
+    >
       {/* Subtle radial gradient bg */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: 'radial-gradient(ellipse 80% 60% at 50% -10%, rgba(61,190,108,0.07) 0%, transparent 70%)',
+          background: 'radial-gradient(ellipse 80% 60% at 50% -10%, rgba(34, 197, 94, 0.15) 0%, rgba(56, 189, 248, 0.06) 50%, transparent 75%)',
         }}
       />
 
@@ -34,7 +34,7 @@ export default function Hero() {
 
         {/* Headline */}
         <motion.h1
-          className="headline-xl text-apple-black mb-4 leading-tight"
+          className="headline-xl text-white mb-4 leading-tight"
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
@@ -64,7 +64,7 @@ export default function Hero() {
 
         {/* Subheadline */}
         <motion.p
-          className="subheadline max-w-2xl mx-auto mb-6"
+          className="subheadline max-w-2xl mx-auto mb-6 text-zinc-400"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.22, ease: [0.25, 0.46, 0.45, 0.94] }}
@@ -102,7 +102,7 @@ export default function Hero() {
           ].map(({ value, label }) => (
             <div key={label} className="text-center">
               <div className="stat-number gradient-text">{value}</div>
-              <div className="text-sm text-apple-gray mt-1">{label}</div>
+              <div className="text-sm text-zinc-400 mt-1">{label}</div>
             </div>
           ))}
         </motion.div>
@@ -114,7 +114,7 @@ export default function Hero() {
         animate={{ y: [0, 10, 0] }}
         transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
       >
-        <ChevronDown className="w-5 h-5 text-apple-gray" />
+        <ChevronDown className="w-5 h-5 text-zinc-500" />
       </motion.div>
     </section>
   )

@@ -48,7 +48,7 @@ export default function Navbar() {
     className="w-10 h-10 object-contain transition-all duration-300 group-hover:scale-105" 
   />
   <span className="text-3xl font-bold tracking-[0.01em] absolute left-8">
-    <span className="text-gray-900">vliq</span>
+    <span className="text-white">vliq</span>
     <span className="text-[#22C55E] ml-1">Labs</span>
   </span>
 </Link>
@@ -65,8 +65,8 @@ export default function Navbar() {
                     className={clsx(
                       'relative px-4 py-2 rounded-full text-sm font-medium transition-all duration-200',
                       isActive
-                        ? 'text-apple-black bg-apple-border/40'
-                        : 'text-apple-gray hover:text-apple-black hover:bg-apple-white'
+                        ? 'text-white bg-white/10'
+                        : 'text-zinc-400 hover:text-white hover:bg-white/5'
                     )}
                   >
                     {link.label}
@@ -91,7 +91,7 @@ export default function Navbar() {
           <button
             id="navbar-mobile-toggle"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden p-2 rounded-full text-apple-gray hover:bg-apple-white transition-all duration-200"
+            className="md:hidden p-2 rounded-full text-zinc-300 hover:bg-white/10 transition-all duration-200"
             aria-label="Toggle menu"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -105,7 +105,7 @@ export default function Navbar() {
           <>
             {/* Backdrop */}
             <motion.div
-              className="fixed inset-0 z-40 bg-black/20 backdrop-blur-sm md:hidden"
+              className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm md:hidden"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -114,7 +114,7 @@ export default function Navbar() {
 
             {/* Panel */}
             <motion.div
-              className="fixed top-0 right-0 h-full w-72 z-50 md:hidden bg-white/95 backdrop-blur-xl shadow-apple-xl"
+              className="fixed top-0 right-0 h-full w-72 z-50 md:hidden bg-[#1e1e1e]/95 border-l border-white/10 backdrop-blur-xl shadow-2xl"
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
@@ -124,7 +124,7 @@ export default function Navbar() {
                 {/* Close Button inside Sidebar */}
                 <button
                   onClick={() => setMobileOpen(false)}
-                  className="absolute top-5 right-5 p-2 rounded-full text-apple-gray hover:bg-apple-white transition-all duration-200"
+                  className="absolute top-5 right-5 p-2 rounded-full text-zinc-300 hover:bg-white/10 transition-all duration-200"
                   aria-label="Close menu"
                 >
                   <X className="w-5 h-5" />
@@ -139,8 +139,8 @@ export default function Navbar() {
                           className={clsx(
                             'flex items-center px-4 py-3.5 rounded-2xl text-base font-medium transition-all duration-200',
                             isActive
-                              ? 'text-apple-black bg-apple-white font-semibold'
-                              : 'text-apple-gray hover:text-apple-black hover:bg-apple-white'
+                              ? 'text-white bg-white/10 font-semibold'
+                              : 'text-zinc-400 hover:text-white hover:bg-white/5'
                           )}
                         >
                           {link.label}
@@ -149,7 +149,7 @@ export default function Navbar() {
                     )
                   })}
                 </ul>
-                <div className="mt-6 pt-6 border-t border-apple-border-subtle">
+                <div className="mt-6 pt-6 border-t border-white/10">
                   <Link
                     href="/contact"
                     className="btn-apple-primary w-full justify-center"

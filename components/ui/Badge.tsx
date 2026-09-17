@@ -9,10 +9,10 @@ interface BadgeProps {
 }
 
 const variantClasses = {
-  brand: 'bg-brand text-dark-bg font-semibold',
-  subtle: 'bg-brand/10 text-brand border border-brand/20 font-medium',
-  outline: 'border border-brand/40 text-brand bg-transparent font-medium',
-  dark: 'bg-dark-surface2 text-evliqTextSecondary border border-dark-border font-medium',
+  brand: 'bg-[#22c55e] text-[#042f1a] font-bold',
+  subtle: 'bg-[#22c55e]/10 text-[#4ade80] border border-[#22c55e]/25 font-medium',
+  outline: 'border border-[#22c55e]/40 text-[#4ade80] bg-transparent font-medium',
+  dark: 'bg-[#252528] text-zinc-300 border border-white/10 font-medium',
 }
 
 const sizeClasses = {

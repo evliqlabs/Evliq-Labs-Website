@@ -26,7 +26,7 @@ export default function SectionHeader({
         <div className="eyebrow mb-4">{eyebrow}</div>
       )}
 
-      <h2 className="headline-lg text-apple-black mb-5">
+      <h2 className="headline-lg text-white mb-5">
         {titleHighlight ? (
           <>
             {title}{' '}
@@ -38,7 +38,7 @@ export default function SectionHeader({
       </h2>
 
       {description && (
-        <p className="subheadline">
+        <p className="subheadline text-zinc-400">
           {description}
         </p>
       )}

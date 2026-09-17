@@ -51,7 +51,7 @@ const services = [
 
 export default function ServicesPreview() {
   return (
-    <section id="services-preview" className="section-padding section-alt">
+    <section id="services-preview" className="section-padding bg-[#18181a]">
       <div className="container-custom">
         <AnimatedSection>
           <SectionHeader
@@ -67,15 +67,15 @@ export default function ServicesPreview() {
             const Icon = service.icon
             return (
               <StaggerItem key={service.title}>
-                <div className="group bg-white rounded-apple-xl p-7 border border-apple-border-subtle shadow-apple hover:shadow-apple-xl hover:-translate-y-1 transition-all duration-350 h-full">
+                <div className="group bg-[#252528] rounded-apple-xl p-7 border border-white/10 shadow-md hover:border-brand/40 hover:shadow-apple-xl hover:-translate-y-1 transition-all duration-350 h-full">
                   {/* Icon */}
-                  <div className={`w-12 h-12 rounded-2xl ${service.iconBg} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300`}>
-                    <Icon className={`w-6 h-6 ${service.color}`} />
+                  <div className="w-12 h-12 rounded-2xl bg-brand/10 border border-brand/20 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+                    <Icon className="w-6 h-6 text-brand" />
                   </div>
-                  <h3 className="text-lg font-semibold text-apple-black mb-2.5">
+                  <h3 className="text-lg font-semibold text-white mb-2.5">
                     {service.title}
                   </h3>
-                  <p className="text-sm text-apple-gray leading-relaxed">
+                  <p className="text-sm text-zinc-400 leading-relaxed">
                     {service.description}
                   </p>
                 </div>

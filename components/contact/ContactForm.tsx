@@ -93,7 +93,7 @@ export default function ContactForm() {
       {/* Name + Email */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label htmlFor="contact-name" className="block text-sm font-medium text-apple-black mb-2">
+          <label htmlFor="contact-name" className="block text-sm font-medium text-white mb-2">
             Full Name <span className="text-brand">*</span>
           </label>
           <input id="contact-name" name="name" type="text" required
@@ -101,7 +101,7 @@ export default function ContactForm() {
             placeholder="Your name" className="input-apple" />
         </div>
         <div>
-          <label htmlFor="contact-email" className="block text-sm font-medium text-apple-black mb-2">
+          <label htmlFor="contact-email" className="block text-sm font-medium text-white mb-2">
             Email Address <span className="text-brand">*</span>
           </label>
           <input id="contact-email" name="email" type="email" required
@@ -112,8 +112,8 @@ export default function ContactForm() {
 
       {/* Company */}
       <div>
-        <label htmlFor="contact-company" className="block text-sm font-medium text-apple-black mb-2">
-          Company <span className="text-apple-gray2 font-normal">(optional)</span>
+        <label htmlFor="contact-company" className="block text-sm font-medium text-white mb-2">
+          Company <span className="text-zinc-500 font-normal">(optional)</span>
         </label>
         <input id="contact-company" name="company" type="text"
           value={form.company} onChange={handleChange}
@@ -122,8 +122,8 @@ export default function ContactForm() {
 
       {/* Service */}
       <div>
-        <label htmlFor="contact-service" className="block text-sm font-medium text-apple-black mb-2">
-          Service <span className="text-apple-gray2 font-normal">(optional)</span>
+        <label htmlFor="contact-service" className="block text-sm font-medium text-white mb-2">
+          Service <span className="text-zinc-500 font-normal">(optional)</span>
         </label>
         <div className="relative">
           <select
@@ -134,23 +134,23 @@ export default function ContactForm() {
             className={[
               'input-apple w-full appearance-none pr-10 cursor-pointer transition-all duration-200',
               'focus:ring-2 focus:ring-brand/30 focus:border-brand',
-              form.service ? 'text-apple-black font-medium' : 'text-apple-gray',
+              form.service ? 'text-white font-medium' : 'text-zinc-400',
             ].join(' ')}
             style={{
-              background: form.service ? 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)' : undefined,
-              borderColor: form.service ? 'rgb(34 197 94 / 0.4)' : undefined,
+              background: form.service ? 'rgba(34, 197, 94, 0.15)' : '#18181a',
+              borderColor: form.service ? 'rgba(34, 197, 94, 0.4)' : undefined,
             }}
           >
-            <option value="">Select a service…</option>
-            {services.map(s => <option key={s} value={s}>{s}</option>)}
+            <option value="" className="bg-[#18181a] text-zinc-400">Select a service…</option>
+            {services.map(s => <option key={s} value={s} className="bg-[#18181a] text-white">{s}</option>)}
           </select>
-          <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-apple-gray2" />
+          <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
         </div>
       </div>
 
       {/* Message */}
       <div>
-        <label htmlFor="contact-message" className="block text-sm font-medium text-apple-black mb-2">
+        <label htmlFor="contact-message" className="block text-sm font-medium text-white mb-2">
           Tell us about your project <span className="text-brand">*</span>
         </label>
         <textarea id="contact-message" name="message" required rows={5}
@@ -161,7 +161,7 @@ export default function ContactForm() {
 
       {/* Error state */}
       {status === 'error' && (
-        <p className="text-sm text-red-500 text-center">
+        <p className="text-sm text-red-400 text-center">
           Something went wrong. Please try again or email us directly at{' '}
           <a href="mailto:evliqlabs@gmail.com" className="underline">evliqlabs@gmail.com</a>.
         </p>
@@ -176,7 +176,7 @@ export default function ContactForm() {
       >
         {status === 'loading' ? (
           <>
-            <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+            <div className="w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin" />
             Sending…
           </>
         ) : (

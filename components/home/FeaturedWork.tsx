@@ -7,7 +7,7 @@ import ProjectsShowcase from '@/components/work/ProjectsShowcase'
 
 export default function FeaturedWork() {
   return (
-    <section id="featured-work" className="section-padding bg-white">
+    <section id="featured-work" className="section-padding bg-[#1e1e1e]">
       <div className="container-custom">
         <AnimatedSection className="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 mb-14">
           <SectionHeader
