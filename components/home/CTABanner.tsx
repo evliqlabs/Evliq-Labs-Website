@@ -20,7 +20,7 @@ export default function CTABanner() {
 
               <h2 className="headline-lg text-white mb-5">
                 Ready to build something{' '}
-                <span className="text-zinc-300">extraordinary?</span>
+                <span className="gradient-text">extraordinary?</span>
               </h2>
 
               <p className="text-zinc-400 text-lg max-w-xl mx-auto mb-10 leading-relaxed">
