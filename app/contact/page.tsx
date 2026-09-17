@@ -6,8 +6,14 @@ import { MapPin } from 'lucide-react'
 import { FaWhatsapp } from 'react-icons/fa6'
 
 export const metadata: Metadata = {
-  title: 'Contact',
-  description: "Get in touch with Evliq Labs. Tell us about your project and we'll get back to you within 24 hours.",
+  title: 'Contact Us | Start a Project with Evliq Labs',
+  description:
+    'Get in touch with Evliq Labs\' global team in Chicago, USA and Sri Lanka. Tell us about your project vision and get a response within 24 hours.',
+  openGraph: {
+    title: 'Contact Us | Start a Project with Evliq Labs',
+    description: 'Connect with Evliq Labs in Chicago, USA and Sri Lanka. Let us turn your vision into a world-class digital product.',
+    type: 'website',
+  },
 }
 
 export default function ContactPage() {

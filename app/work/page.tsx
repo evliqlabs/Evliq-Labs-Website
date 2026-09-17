@@ -2,11 +2,17 @@ import type { Metadata } from 'next'
 import WorkGrid from '@/components/work/WorkGrid'
 import CTABanner from '@/components/home/CTABanner'
 import AnimatedSection from '@/components/ui/AnimatedSection'
-import {  Square } from 'lucide-react'
+import { Square } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Our Work',
-  description: "Explore Evliq Labs' portfolio of web apps, mobile apps, AI solutions, and design projects delivered for clients across multiple industries worldwide.",
+  title: 'Our Work | Digital Product Portfolio & Case Studies',
+  description:
+    "Explore Evliq Labs' portfolio of web apps, mobile apps, ERP systems, and AI solutions delivered for clients across North America, Asia, and Europe.",
+  openGraph: {
+    title: 'Our Work | Digital Product Portfolio & Case Studies — Evliq Labs',
+    description: 'A curated selection of world-class digital products built by Evliq Labs for ambitious businesses worldwide.',
+    type: 'website',
+  },
 }
 
 export default function WorkPage() {
