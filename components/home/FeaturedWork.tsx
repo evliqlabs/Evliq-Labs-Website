@@ -7,7 +7,7 @@ import ProjectsShowcase from '@/components/work/ProjectsShowcase'
 
 export default function FeaturedWork() {
   return (
-    <section id="featured-work" className="section-padding bg-[#1e1e1e]">
+    <section id="featured-work" className="section-padding bg-[#ffffff]">
       <div className="container-custom">
         <AnimatedSection className="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 mb-14">
           <SectionHeader
@@ -20,7 +20,7 @@ export default function FeaturedWork() {
           <Link
             href="/work"
             id="featured-work-view-all"
-            className="flex-shrink-0 inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline"
+            className="flex-shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1e1e1e] hover:underline"
           >
             View all <ArrowRight className="w-4 h-4" />
           </Link>
@@ -33,4 +33,3 @@ export default function FeaturedWork() {
     </section>
   )
 }
-

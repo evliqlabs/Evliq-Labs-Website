@@ -14,8 +14,8 @@ export interface Project {
   image: string
   mockupType: 'browser' | 'phone'
   link?: string
-  badge?: string       // e.g. 'Guest Favorite'
-  nights?: number      // e.g. 3
+  badge?: string
+  nights?: number
 }
 
 export const projectsData: Project[] = [
@@ -23,8 +23,8 @@ export const projectsData: Project[] = [
     title: 'KitCulture',
     description: 'An online jersey selling platform powered by Essentials & Co. featuring an attractive design and full mobile responsiveness.',
     category: 'E-Commerce',
-    accent: '#3dbe6c',
-    accentLight: '#e8f8ee',
+    accent: '#1e1e1e',
+    accentLight: '#f5f5f7',
     image: '/kitculture.jpeg',
     mockupType: 'browser',
     link: 'https://kitculture.lk',
@@ -33,8 +33,8 @@ export const projectsData: Project[] = [
     title: 'Gem Town',
     description: 'A premium gemstone e-commerce showcase for a Sri Lankan gem enterprise with showroom branches in Thailand.',
     category: 'E-Commerce',
-    accent: '#3dbe6c',
-    accentLight: '#eff6ff',
+    accent: '#1e1e1e',
+    accentLight: '#f5f5f7',
     image: '/gemtown.jpeg',
     mockupType: 'browser',
     link: 'https://gemtown.lk',
@@ -44,8 +44,8 @@ export const projectsData: Project[] = [
     title: 'Maza Gems',
     description: 'A luxury e-commerce website for Maza Gems and Jewellery, displaying and selling fine gemstones and jewellery items.',
     category: 'E-Commerce',
-    accent: '#3dbe6c',
-    accentLight: '#f5f3ff',
+    accent: '#1e1e1e',
+    accentLight: '#f5f5f7',
     image: '/mazagems.jpeg',
     mockupType: 'browser',
     link: 'https://mazagems.com',
@@ -54,8 +54,8 @@ export const projectsData: Project[] = [
     title: 'MN Collections',
     description: 'A comprehensive, enterprise-level ERP administration system designed for retail clothing store management.',
     category: 'ERP System',
-    accent: '#3dbe6c',
-    accentLight: '#fdf2f8',
+    accent: '#1e1e1e',
+    accentLight: '#f5f5f7',
     image: '/mn-collection-erp.jpeg',
     mockupType: 'browser',
     badge: 'Enterprise',
@@ -64,8 +64,8 @@ export const projectsData: Project[] = [
     title: 'Maza Gem Lab',
     description: 'A specialized laboratory website for gemstone certificate creation and secure QR-code report verification.',
     category: 'Lab Portal',
-    accent: '#3dbe6c',
-    accentLight: '#f0fdfa',
+    accent: '#1e1e1e',
+    accentLight: '#f5f5f7',
     image: '/mazagemlab.jpeg',
     mockupType: 'browser',
     link: 'https://mazagemlab.com',
@@ -74,8 +74,8 @@ export const projectsData: Project[] = [
     title: 'Gem Town Administration',
     description: 'The internal administration portal and system to manage, monitor, and coordinate the Gem Town online store.',
     category: 'Admin Portal',
-    accent: '#3dbe6c',
-    accentLight: '#fff7ed',
+    accent: '#1e1e1e',
+    accentLight: '#f5f5f7',
     image: '/gemtown-admin.jpeg',
     mockupType: 'browser',
     badge: 'Internal Tool',
@@ -84,8 +84,8 @@ export const projectsData: Project[] = [
     title: 'M Classic Shoes',
     description: 'An advanced enterprise planning ERP system built specifically for shoe manufacturing factories and assembly lines.',
     category: 'ERP System',
-    accent: '#3dbe6c',
-    accentLight: '#eef2ff',
+    accent: '#1e1e1e',
+    accentLight: '#f5f5f7',
     image: '/m-classic-shoes-erp.jpeg',
     mockupType: 'browser',
     badge: 'Enterprise',
@@ -94,11 +94,10 @@ export const projectsData: Project[] = [
     title: 'Maza Gems Administration',
     description: 'A secure admin portal and management dashboard built to control the Maza Gems e-commerce storefront.',
     category: 'Admin Portal',
-    accent: '#3dbe6c',
-    accentLight: '#ecfdf5',
+    accent: '#1e1e1e',
+    accentLight: '#f5f5f7',
     image: '/mazagems-admin.jpeg',
     mockupType: 'browser',
-    badge: 'Internal Tool',
   },
 ]
 
@@ -107,23 +106,18 @@ interface ProjectsShowcaseProps {
   idPrefix?: string
 }
 
-export default function ProjectsShowcase({
-  limit,
-  idPrefix = 'showcase',
-}: ProjectsShowcaseProps) {
+export default function ProjectsShowcase({ limit, idPrefix = 'showcase' }: ProjectsShowcaseProps) {
   const displayProjects = limit ? projectsData.slice(0, limit) : projectsData
   const [currentIndex, setCurrentIndex] = useState(0)
-  const [isHovered, setIsHovered] = useState(false)
-  const [direction, setDirection] = useState(0) // -1 for prev, 1 for next
+  const [direction, setDirection] = useState<1 | -1>(1)
 
   useEffect(() => {
-    if (isHovered) return
     const timer = setInterval(() => {
       setDirection(1)
       setCurrentIndex((prev) => (prev + 1) % displayProjects.length)
-    }, 5000)
+    }, 6000)
     return () => clearInterval(timer)
-  }, [isHovered, displayProjects.length])
+  }, [displayProjects.length])
 
   const handleNext = () => {
     setDirection(1)
@@ -135,45 +129,45 @@ export default function ProjectsShowcase({
     setCurrentIndex((prev) => (prev - 1 + displayProjects.length) % displayProjects.length)
   }
 
-  const handleDotClick = (index: number) => {
-    setDirection(index > currentIndex ? 1 : -1)
-    setCurrentIndex(index)
+  const handleDotClick = (idx: number) => {
+    setDirection(idx > currentIndex ? 1 : -1)
+    setCurrentIndex(idx)
   }
 
   const project = displayProjects[currentIndex]
 
-  // Animation variants for Apple-style slide+fade transitions
   const slideVariants = {
     enter: (dir: number) => ({
-      x: dir > 0 ? 100 : -100,
+      x: dir > 0 ? 80 : -80,
       opacity: 0,
+      scale: 0.98,
     }),
     center: {
       x: 0,
       opacity: 1,
+      scale: 1,
+      transition: {
+        x: { type: 'spring' as const, stiffness: 300, damping: 30 },
+        opacity: { duration: 0.4 },
+        scale: { duration: 0.4 },
+      },
     },
     exit: (dir: number) => ({
-      x: dir > 0 ? -100 : 100,
+      x: dir > 0 ? -80 : 80,
       opacity: 0,
+      scale: 0.98,
+      transition: {
+        x: { type: 'spring' as const, stiffness: 300, damping: 30 },
+        opacity: { duration: 0.3 },
+      },
     }),
   }
 
   return (
-    <div 
-      className="w-full relative select-none px-4 md:px-14"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
-      {/* ── Carousel Outer Container ── */}
-      <div 
-        className="relative overflow-hidden w-full min-h-[500px] md:min-h-[460px] rounded-[28px] flex flex-col md:flex-row items-stretch"
-        style={{ 
-          background: '#252528', 
-          border: '1px solid rgba(255, 255, 255, 0.1)',
-          boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)'
-        }}
-      >
-        <AnimatePresence initial={false} custom={direction} mode="wait">
+    <div className="relative w-full py-4">
+      {/* ── Outer Card Wrapper ── */}
+      <div className="relative overflow-hidden rounded-apple-2xl bg-[#1e1e1e] border border-black/10 shadow-2xl min-h-[500px] md:min-h-[460px]">
+        <AnimatePresence custom={direction} mode="wait">
           <motion.div
             key={currentIndex}
             custom={direction}
@@ -181,37 +175,31 @@ export default function ProjectsShowcase({
             initial="enter"
             animate="center"
             exit="exit"
-            transition={{
-              x: { type: 'spring', stiffness: 300, damping: 30 },
-              opacity: { duration: 0.3 }
-            }}
             className="w-full flex flex-col md:flex-row items-stretch"
           >
             {/* Left Content Column */}
-            <div className="w-full md:w-[45%] flex flex-col justify-between p-8 md:p-12 z-10">
+            <div className="w-full md:w-[45%] p-8 md:p-12 lg:p-14 flex flex-col justify-between z-10 text-white">
               <div>
                 {/* Category & Badge */}
-                <div className="flex flex-wrap gap-2 items-center mb-6">
+                <div className="flex flex-wrap items-center gap-2 mb-6">
                   <span
-                    className="text-[10px] font-semibold px-3 py-1 rounded-full uppercase tracking-wider"
+                    className="inline-block text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider text-white"
                     style={{
-                      backgroundColor: 'rgba(34,197,94,0.12)',
-                      color: '#4ade80',
-                      border: '1px solid rgba(34,197,94,0.25)',
+                      backgroundColor: 'rgba(255,255,255,0.12)',
+                      border: '1px solid rgba(255,255,255,0.2)',
                     }}
                   >
                     {project.category}
                   </span>
                   {project.badge && (
                     <span
-                      className="inline-flex items-center gap-1 text-[10px] font-semibold px-3 py-1 rounded-full uppercase tracking-wider"
+                      className="inline-flex items-center gap-1 text-[10px] font-semibold px-3 py-1 rounded-full uppercase tracking-wider text-zinc-300"
                       style={{
                         backgroundColor: 'rgba(255,255,255,0.06)',
-                        color: '#f8fafc',
                         border: '1px solid rgba(255,255,255,0.12)',
                       }}
                     >
-                      <Trophy className="w-3 h-3 text-[#4ade80]" />
+                      <Trophy className="w-3 h-3 text-zinc-300" />
                       {project.badge}
                     </span>
                   )}
@@ -290,19 +278,19 @@ export default function ProjectsShowcase({
       </div>
 
       {/* ── Left / Right Navigation Chevrons ── */}
-      <div className="absolute top-1/2 -translate-y-1/2 left-0 z-20">
+      <div className="absolute top-1/2 -translate-y-1/2 left-2 md:-left-4 z-20">
         <button
           onClick={handlePrev}
-          className="w-9 h-9 md:w-11 md:h-11 rounded-full flex items-center justify-center bg-[#252528] text-white hover:bg-[#2f2f34] transition-all border border-white/15 shadow-xl active:scale-90"
+          className="w-9 h-9 md:w-11 md:h-11 rounded-full flex items-center justify-center bg-white text-[#1e1e1e] hover:bg-zinc-100 transition-all border border-black/10 shadow-xl active:scale-90"
           aria-label="Previous Project"
         >
           <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
         </button>
       </div>
-      <div className="absolute top-1/2 -translate-y-1/2 right-0 z-20">
+      <div className="absolute top-1/2 -translate-y-1/2 right-2 md:-right-4 z-20">
         <button
           onClick={handleNext}
-          className="w-9 h-9 md:w-11 md:h-11 rounded-full flex items-center justify-center bg-[#252528] text-white hover:bg-[#2f2f34] transition-all border border-white/15 shadow-xl active:scale-90"
+          className="w-9 h-9 md:w-11 md:h-11 rounded-full flex items-center justify-center bg-white text-[#1e1e1e] hover:bg-zinc-100 transition-all border border-black/10 shadow-xl active:scale-90"
           aria-label="Next Project"
         >
           <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
@@ -323,8 +311,8 @@ export default function ProjectsShowcase({
               <div 
                 className={`h-2 rounded-full transition-all duration-300 ${
                   isActive 
-                    ? 'w-8 bg-[#22c55e]' 
-                    : 'w-2 bg-zinc-700 hover:bg-zinc-600'
+                    ? 'w-8 bg-[#1e1e1e]' 
+                    : 'w-2 bg-zinc-300 hover:bg-zinc-400'
                 }`}
               />
             </button>

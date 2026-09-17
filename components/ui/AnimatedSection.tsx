@@ -4,7 +4,9 @@ import React, { useRef } from 'react'
 import { motion, useInView, useScroll, useTransform } from 'framer-motion'
 import { clsx } from 'clsx'
 
-/* ─── Scroll Reveal ────────────────────────────────────────────── */
+/* ─── Apple Cubic-Bezier Easing ────────────────────────────────── */
+const APPLE_EASE = [0.25, 0.1, 0.25, 1.0] as const
+
 interface AnimatedSectionProps {
   children: React.ReactNode
   className?: string
@@ -26,12 +28,12 @@ export default function AnimatedSection({
   const isInView = useInView(ref, { once, amount })
 
   const variants = {
-    up:    { hidden: { opacity: 0, y: 28 },   visible: { opacity: 1, y: 0 } },
-    down:  { hidden: { opacity: 0, y: -28 },  visible: { opacity: 1, y: 0 } },
-    left:  { hidden: { opacity: 0, x: 28 },   visible: { opacity: 1, x: 0 } },
-    right: { hidden: { opacity: 0, x: -28 },  visible: { opacity: 1, x: 0 } },
-    none:  { hidden: { opacity: 0 },           visible: { opacity: 1 } },
-    scale: { hidden: { opacity: 0, scale: 0.94 }, visible: { opacity: 1, scale: 1 } },
+    up:    { hidden: { opacity: 0, y: 24, scale: 0.99 }, visible: { opacity: 1, y: 0, scale: 1 } },
+    down:  { hidden: { opacity: 0, y: -24, scale: 0.99 }, visible: { opacity: 1, y: 0, scale: 1 } },
+    left:  { hidden: { opacity: 0, x: 24 }, visible: { opacity: 1, x: 0 } },
+    right: { hidden: { opacity: 0, x: -24 }, visible: { opacity: 1, x: 0 } },
+    none:  { hidden: { opacity: 0 }, visible: { opacity: 1 } },
+    scale: { hidden: { opacity: 0, scale: 0.95 }, visible: { opacity: 1, scale: 1 } },
   }
 
   return (
@@ -42,9 +44,9 @@ export default function AnimatedSection({
       animate={isInView ? 'visible' : 'hidden'}
       variants={variants[direction]}
       transition={{
-        duration: 0.72,
+        duration: 0.75,
         delay: delay / 1000,
-        ease: [0.25, 0.46, 0.45, 0.94], // Apple's cubic-bezier
+        ease: APPLE_EASE,
       }}
     >
       {children}
@@ -96,13 +98,13 @@ export function StaggerItem({ children, className }: StaggerItemProps) {
     <motion.div
       className={clsx(className)}
       variants={{
-        hidden: { opacity: 0, y: 24 },
+        hidden: { opacity: 0, y: 20 },
         visible: {
           opacity: 1,
           y: 0,
           transition: {
             duration: 0.65,
-            ease: [0.25, 0.46, 0.45, 0.94],
+            ease: APPLE_EASE,
           },
         },
       }}
@@ -119,10 +121,10 @@ interface ParallaxSectionProps {
   speed?: number
 }
 
-export function ParallaxSection({ children, className, speed = 0.3 }: ParallaxSectionProps) {
+export function ParallaxSection({ children, className, speed = 0.25 }: ParallaxSectionProps) {
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], [`${speed * 60}px`, `-${speed * 60}px`])
+  const y = useTransform(scrollYProgress, [0, 1], [`${speed * 50}px`, `-${speed * 50}px`])
 
   return (
     <div ref={ref} className={clsx('overflow-hidden', className)}>
@@ -144,7 +146,6 @@ interface TextRevealProps {
 export function TextReveal({ text, className, once = true, delay = 0 }: TextRevealProps) {
   const ref = useRef<HTMLSpanElement>(null)
   const isInView = useInView(ref, { once, amount: 0.5 })
-
   const words = text.split(' ')
 
   return (
@@ -154,12 +155,12 @@ export function TextReveal({ text, className, once = true, delay = 0 }: TextReve
           key={i}
           className="inline-block"
           style={{ marginRight: '0.28em' }}
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
           transition={{
-            duration: 0.55,
-            delay: delay / 1000 + i * 0.06,
-            ease: [0.25, 0.46, 0.45, 0.94],
+            duration: 0.5,
+            delay: delay / 1000 + i * 0.05,
+            ease: APPLE_EASE,
           }}
         >
           {word}
@@ -179,7 +180,7 @@ export function HoverCard({ children, className }: HoverCardProps) {
   return (
     <motion.div
       className={clsx(className)}
-      whileHover={{ y: -5, transition: { duration: 0.25, ease: 'easeOut' } }}
+      whileHover={{ y: -6, transition: { duration: 0.3, ease: APPLE_EASE } }}
     >
       {children}
     </motion.div>

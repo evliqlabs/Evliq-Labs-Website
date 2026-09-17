@@ -1,7 +1,8 @@
 import React from 'react'
 import Link from 'next/link'
 import { Mail, Instagram, MapPin } from 'lucide-react'
-import { FaTiktok } from "react-icons/fa6";
+import { FaTiktok } from 'react-icons/fa6'
+import Logo from '@/components/ui/Logo'
 
 const footerLinks = {
   Company: [
@@ -29,60 +30,49 @@ const footerLinks = {
 const socials = [
   {
     icon: Instagram,
-    href: "https://www.instagram.com/evliqlabs/?hl=en",
-    label: "Instagram",
+    href: 'https://www.instagram.com/evliqlabs/?hl=en',
+    label: 'Instagram',
   },
   {
     icon: FaTiktok,
-    href: "https://www.tiktok.com/@evliqlabs",
-    label: "TikTok",
+    href: 'https://www.tiktok.com/@evliqlabs',
+    label: 'TikTok',
   },
   {
     icon: Mail,
-    href: "mailto:evliqlabs@gmail.com",
-    label: "Email",
+    href: 'mailto:evliqlabs@gmail.com',
+    label: 'Email',
   },
-];
+]
 
 export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="bg-[#18181a] border-t border-white/10 pt-24 pb-12">
+    <footer className="bg-[#1e1e1e] text-white border-t border-white/10 pt-20 pb-12">
       <div className="container-custom">
         {/* Main Footer Links */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10 mb-16">
           {/* Brand/About */}
           <div className="col-span-2 pr-0 lg:pr-8">
-           <Link href="/" className="flex items-center group relative mb-5" id="navbar-logo">
-  <img 
-    src="/logo-icon-nobg.png" 
-    alt="EvliqLabs Icon" 
-    className="w-10 h-10 object-contain transition-all duration-300 group-hover:scale-105" 
-  />
-  <span className="text-3xl font-bold tracking-[0.01em] absolute left-8">
-    <span className="text-white">vliq</span>
-    <span className="text-[#22C55E] ml-2">Labs</span>
-  </span>
-</Link>
-   
+            <Logo variant="white" className="mb-5" id="footer-logo" />
             <p className="text-zinc-400 leading-relaxed mb-6 text-sm max-w-sm">
               We design and build premium, high-performance web applications, mobile apps, and custom AI systems tailored to elevate your business.
             </p>
             <div className="flex items-center gap-2.5">
               {socials.map(({ icon: Icon, href, label }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                    id={`footer-social-${label.toLowerCase()}`}
-                    className="w-9 h-9 rounded-xl bg-[#252528] border border-white/10 flex items-center justify-center text-zinc-400 hover:text-brand hover:border-brand/40 transition-all duration-200 shadow-sm"
-                  >
-                    <Icon className="w-4 h-4" />
-                  </a>
-                ))}
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  id={`footer-social-${label.toLowerCase()}`}
+                  className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-zinc-400 hover:text-white hover:border-white/30 transition-all duration-200 shadow-sm"
+                >
+                  <Icon className="w-4 h-4" />
+                </a>
+              ))}
             </div>
           </div>
 
@@ -113,14 +103,14 @@ export default function Footer() {
           <div className="flex flex-col sm:flex-row sm:items-center gap-6">
             <a
               href="mailto:evliqlabs@gmail.com"
-              className="flex items-center gap-2.5 text-sm text-zinc-400 hover:text-brand transition-colors duration-200 font-medium"
+              className="flex items-center gap-2.5 text-sm text-zinc-400 hover:text-white transition-colors duration-200 font-medium"
               id="footer-email"
             >
-              <Mail className="w-4 h-4 text-brand flex-shrink-0" />
-                evliqlabs@gmail.com
+              <Mail className="w-4 h-4 text-zinc-300 flex-shrink-0" />
+              evliqlabs@gmail.com
             </a>
             <div className="flex items-center gap-2.5 text-sm text-zinc-400 font-medium">
-              <MapPin className="w-4 h-4 text-brand flex-shrink-0" />
+              <MapPin className="w-4 h-4 text-zinc-300 flex-shrink-0" />
               Colombo, Sri Lanka
             </div>
           </div>
@@ -138,9 +128,6 @@ export default function Footer() {
               <span className="text-white/20">|</span>
               <Link href="#" className="hover:underline hover:text-zinc-300">Terms of Service</Link>
             </div>
-          </div>
-          <div className="text-xs text-apple-gray">
-           
           </div>
         </div>
       </div>

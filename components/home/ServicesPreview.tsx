@@ -9,49 +9,37 @@ const services = [
     icon: Code2,
     title: 'Web Development',
     description: 'Blazing-fast, scalable web applications built with Next.js, React, and TypeScript. From landing pages to complex platforms.',
-    color: 'text-brand',
-    iconBg: 'bg-brand-light',
   },
   {
     icon: Smartphone,
     title: 'Mobile Apps',
     description: 'Native-quality cross-platform apps for iOS and Android using React Native and Flutter.',
-    color: 'text-brand',
-    iconBg: 'bg-brand-light',
   },
   {
     icon: Palette,
     title: 'UI/UX Design',
     description: 'Stunning, user-centered design systems and interfaces that convert visitors into loyal customers.',
-    color: 'text-brand',
-    iconBg: 'bg-brand-light',
   },
   {
     icon: Brain,
     title: 'AI & Automation',
     description: 'Intelligent systems powered by machine learning — from chatbots to workflow automation engines.',
-    color: 'text-brand',
-    iconBg: 'bg-brand-light',
   },
   {
     icon: Cloud,
     title: 'Cloud Solutions',
     description: 'Scalable cloud infrastructure, DevOps pipelines, and deployment strategies on AWS, GCP, and Azure.',
-    color: 'text-brand',
-    iconBg: 'bg-brand-light',
   },
   {
     icon: Settings,
     title: 'Tech Consulting',
     description: 'Strategic technical guidance to help you make smart decisions on architecture, tooling, and roadmap.',
-    color: 'text-brand',
-    iconBg: 'bg-brand-light',
   },
 ]
 
 export default function ServicesPreview() {
   return (
-    <section id="services-preview" className="section-padding bg-[#18181a]">
+    <section id="services-preview" className="section-padding bg-[#f5f5f7]">
       <div className="container-custom">
         <AnimatedSection>
           <SectionHeader
@@ -62,20 +50,20 @@ export default function ServicesPreview() {
           />
         </AnimatedSection>
 
-        <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-14" staggerDelay={0.07}>
+        <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-14" staggerDelay={0.07}>
           {services.map((service) => {
             const Icon = service.icon
             return (
               <StaggerItem key={service.title}>
-                <div className="group bg-[#252528] rounded-apple-xl p-7 border border-white/10 shadow-md hover:border-brand/40 hover:shadow-apple-xl hover:-translate-y-1 transition-all duration-350 h-full">
+                <div className="group bg-white rounded-apple-xl p-8 border border-black/5 shadow-md hover:border-black/15 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full">
                   {/* Icon */}
-                  <div className="w-12 h-12 rounded-2xl bg-brand/10 border border-brand/20 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
-                    <Icon className="w-6 h-6 text-brand" />
+                  <div className="w-12 h-12 rounded-2xl bg-[#1e1e1e] flex items-center justify-center mb-6 group-hover:scale-105 transition-transform duration-300 shadow-md">
+                    <Icon className="w-5 h-5 text-white" />
                   </div>
-                  <h3 className="text-lg font-semibold text-white mb-2.5">
+                  <h3 className="text-lg font-bold text-[#1e1e1e] mb-2.5">
                     {service.title}
                   </h3>
-                  <p className="text-sm text-zinc-400 leading-relaxed">
+                  <p className="text-sm text-zinc-600 leading-relaxed">
                     {service.description}
                   </p>
                 </div>
@@ -88,7 +76,7 @@ export default function ServicesPreview() {
           <Link
             href="/services"
             id="services-view-all"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1e1e1e] hover:underline"
           >
             View all services <ArrowRight className="w-4 h-4" />
           </Link>

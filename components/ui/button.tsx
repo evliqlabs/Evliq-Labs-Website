@@ -11,28 +11,28 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses = {
   primary: [
-    'bg-brand text-[#042f1a] font-bold shadow-brand',
-    'hover:bg-brand-dark hover:shadow-brand-lg',
-    'focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-[#1e1e1e]',
+    'bg-[#1e1e1e] text-white font-semibold shadow-md',
+    'hover:bg-black hover:shadow-lg hover:scale-[1.02]',
+    'focus-visible:ring-2 focus-visible:ring-[#1e1e1e] focus-visible:ring-offset-2',
   ].join(' '),
   secondary: [
-    'bg-[#252528] text-white font-medium border border-white/10',
-    'hover:border-brand hover:text-brand hover:bg-[#2f2f34]',
+    'bg-[#f5f5f7] text-[#1e1e1e] font-medium border border-zinc-200',
+    'hover:bg-[#e8e8ed] hover:text-black hover:scale-[1.02]',
   ].join(' '),
   ghost: [
-    'text-zinc-300 font-medium',
-    'hover:text-brand hover:bg-white/5',
+    'text-zinc-600 font-medium',
+    'hover:text-[#1e1e1e] hover:bg-black/5',
   ].join(' '),
   outline: [
-    'border border-brand text-brand font-semibold bg-transparent',
-    'hover:bg-brand hover:text-[#042f1a]',
+    'border border-[#1e1e1e] text-[#1e1e1e] font-semibold bg-transparent',
+    'hover:bg-[#1e1e1e] hover:text-white',
   ].join(' '),
 }
 
 const sizeClasses = {
-  sm: 'px-4 py-2 text-sm rounded-lg',
-  md: 'px-6 py-3 text-base rounded-xl',
-  lg: 'px-8 py-4 text-lg rounded-xl',
+  sm: 'px-4 py-2 text-sm rounded-full',
+  md: 'px-6 py-3 text-base rounded-full',
+  lg: 'px-8 py-4 text-lg rounded-full',
 }
 
 export default function Button({
