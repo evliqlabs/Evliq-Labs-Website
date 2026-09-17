@@ -10,7 +10,7 @@ const testimonials = [
   {
     name: 'Akmal Rasheed',
     title: 'CTO, FinFlow Technologies',
-    quote: 'Evliq Labs transformed our vision into a stunning, high-performance banking dashboard. Their technical depth and attention to detail is unmatched.',
+    quote: 'Evliq Labs transformed our vision into a high-performance banking dashboard. Their technical depth and attention to detail is unmatched.',
     initials: 'AR',
   },
   {
@@ -22,7 +22,7 @@ const testimonials = [
   {
     name: 'Dilshan Perera',
     title: 'CEO, ShopSmart Lanka',
-    quote: 'The AI recommendation engine they built increased our conversion rate by 34% in the first month. Absolutely exceptional work from start to finish.',
+    quote: 'The AI recommendation engine they built increased our conversion rate by 34% in the first month. Exceptional work from start to finish.',
     initials: 'DP',
   },
 ]
@@ -36,23 +36,30 @@ export default function Testimonials() {
             eyebrow="Client Love"
             title="What our clients"
             titleHighlight="say about us"
-            description="We measure success by the impact we create for the people and businesses we work with."
+            description="We measure success by the impact we create for the businesses we partner with, worldwide."
           />
         </AnimatedSection>
 
         <div className="mt-14 grid md:grid-cols-3 gap-6">
           {testimonials.map((testimonial, index) => (
             <AnimatedSection key={index} delay={index * 100}>
-              <div className="bg-white rounded-apple-2xl shadow-lg p-8 border border-black/5 relative overflow-hidden h-full flex flex-col justify-between hover:shadow-xl transition-all duration-300">
-                {/* Accent top line */}
-                <div className="absolute top-0 left-0 right-0 h-1 bg-[#1e1e1e] rounded-t-apple-2xl" />
+              <div className="group bg-white rounded-apple-2xl shadow-lg p-8 border border-black/5 relative overflow-hidden h-full flex flex-col justify-between hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                {/* Accent top line — gradient instead of flat black */}
+                <div
+                  className="absolute top-0 left-0 right-0 h-1 rounded-t-apple-2xl"
+                  style={{ background: 'linear-gradient(90deg, var(--accent-1), var(--accent-2))' }}
+                />
 
                 <div>
-                  {/* Quote icon */}
-                  <Quote className="w-8 h-8 text-zinc-300 mb-4" />
+                  {/* Quote icon — gradient tint on hover */}
+                  <Quote
+                    className="w-8 h-8 mb-4 text-zinc-300 transition-colors duration-300 group-hover:text-[color:var(--accent-1)]"
+                    fill="currentColor"
+                    strokeWidth={0}
+                  />
 
-                  {/* Quote */}
-                  <blockquote className="text-base font-medium text-[#1e1e1e] leading-relaxed mb-6" style={{ fontStyle: 'italic' }}>
+                  {/* Quote — no italics, cleaner and more editorial */}
+                  <blockquote className="text-base font-medium text-[#1e1e1e] leading-relaxed mb-6">
                     &ldquo;{testimonial.quote}&rdquo;
                   </blockquote>
                 </div>
@@ -60,7 +67,10 @@ export default function Testimonials() {
                 {/* Author */}
                 <div className="flex items-center gap-3 mt-auto pt-4 border-t border-black/5">
                   <Avatar className="ring-2 ring-black/5 size-11">
-                    <AvatarFallback className="text-white bg-[#1e1e1e] font-semibold text-xs">
+                    <AvatarFallback
+                      className="text-white font-semibold text-xs"
+                      style={{ background: 'linear-gradient(135deg, #1e1e1e 0%, #3a3a3d 100%)' }}
+                    >
                       {testimonial.initials}
                     </AvatarFallback>
                   </Avatar>

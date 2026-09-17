@@ -14,15 +14,16 @@ export default function FeaturedWork() {
             eyebrow="Featured Work"
             title="Projects we're"
             titleHighlight="proud of"
-            description="A selection of our best work — each built with precision, creativity, and purpose."
+            description="A curated selection of our best work. Each project built with precision, craft, and measurable results."
             align="left"
           />
           <Link
             href="/work"
             id="featured-work-view-all"
-            className="flex-shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1e1e1e] hover:underline"
+            className="group flex-shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold gradient-text"
           >
-            View all <ArrowRight className="w-4 h-4" />
+            View All Work
+            <ArrowRight className="w-4 h-4 text-[#1e1e1e] transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
         </AnimatedSection>
 
