@@ -8,7 +8,7 @@ import CTABanner from '@/components/home/CTABanner'
 export const metadata: Metadata = {
   title: 'Evliq Labs — Sri Lanka\'s Premium Digital Studio',
   description:
-    'Evliq Labs crafts world-class web apps, mobile apps, UI/UX designs, and AI solutions that drive real business impact. Based in Sri Lanka.',
+    'Evliq Labs is a global digital product studio. We build blazing-fast web applications and AI-powered systems that help ambitious brands scale.',
 }
 
 export default function HomePage() {

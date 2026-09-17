@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowRight, ChevronDown } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 const words = ['Web Apps', 'Mobile Apps', 'AI Systems', 'Cloud Platforms', 'SaaS Products']
 const APPLE_EASE = [0.25, 0.1, 0.25, 1.0] as const
@@ -20,7 +20,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[#ffffff] pt-24"
+      className="relative min-h-[100vh] flex flex-col items-center justify-center overflow-hidden bg-[#ffffff] pt-20"
     >
       {/* Subtle Apple light ambient glow */}
       <div
@@ -30,7 +30,7 @@ export default function Hero() {
         }}
       />
 
-      <div className="container-custom relative z-10 text-center pt-8 pb-12">
+      <div className="container-custom relative z-10 text-center pt-4 pb-12">
         {/* Headline */}
         <motion.h1
           className="headline-xl text-[#1e1e1e] mb-5 leading-tight"
@@ -40,7 +40,7 @@ export default function Hero() {
         >
           We Build
           <br />
-          <span className="relative inline-block h-[1.5em] align-bottom min-w-[1ch]" style={{ overflow: 'clip', clipPath: 'inset(0 -100% 0 0)' }}>
+          <span className="relative inline-block  align-bottom min-w-[1ch]" style={{ overflow: 'clip', clipPath: 'inset(0 -100% 0 0)' }}>
             <AnimatePresence mode="wait">
               <motion.span
                 key={wordIdx}
@@ -68,7 +68,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.25, ease: APPLE_EASE }}
         >
-          Evliq Labs crafts world-class digital products — from blazing-fast web apps to AI-powered systems — designed to elevate your brand and scale your business.
+          Evliq Labs is a global digital product studio. We build blazing-fast web applications and AI-powered systems that help ambitious brands scale.
         </motion.p>
 
         {/* CTA Buttons */}
@@ -97,7 +97,7 @@ export default function Hero() {
           {[
             { value: '10+', label: 'Projects' },
             { value: '10+', label: 'Clients' },
-            { value: '1+', label: 'Years' },
+            { value: '2+', label: 'Years' },
           ].map(({ value, label }) => (
             <div key={label} className="text-center">
               <div className="stat-number text-[#1e1e1e] font-extrabold">{value}</div>
@@ -107,14 +107,7 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      {/* Scroll cue */}
-      <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 opacity-60"
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-      >
-        <ChevronDown className="w-5 h-5 text-zinc-400" />
-      </motion.div>
+    
     </section>
   )
 }

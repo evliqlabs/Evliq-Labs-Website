@@ -4,11 +4,12 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
-/* ─── Apple-style Design Tokens (Light Theme Canvas) ────────────────────────────────── */
+/* ─── Design Tokens (Light Theme Canvas) ────────────────────────────────── */
 :root {
   /* Backgrounds */
   --bg: #ffffff;
   --bg-alt: #f5f5f7;
+  --bg-alt-2: #fafafb;
   --bg-invert: #1e1e1e;
 
   /* Text */
@@ -17,25 +18,38 @@
   --text-tertiary: #86868b;
   --text-invert: #ffffff;
 
-  /* Brand accent */
+  /* Brand */
   --brand: #1e1e1e;
   --brand-dark: #000000;
   --brand-light: rgba(30, 30, 30, 0.05);
 
+  /* Accent — used for gradients, links, highlights, focus states */
+  --accent-1: #4F46E5;   /* indigo */
+  --accent-2: #06B6D4;   /* cyan */
+  --accent-3: #8B5CF6;   /* violet, for secondary gradients */
+  --accent-glow: rgba(79, 70, 229, 0.15);
+
+  /* Semantic (status, badges, etc.) */
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+
   /* Borders */
   --border: rgba(0, 0, 0, 0.08);
   --border-subtle: rgba(0, 0, 0, 0.05);
+  --border-strong: rgba(0, 0, 0, 0.14);
 
   /* Surfaces */
   --surface: #ffffff;
   --surface-raised: #f5f5f7;
 
-  /* Shadows — Apple soft layered shadows */
+  /* Shadows — soft layered depth */
   --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
   --shadow-md: 0 4px 20px rgba(0,0,0,0.06);
   --shadow-lg: 0 12px 32px rgba(0,0,0,0.08);
   --shadow-xl: 0 20px 60px rgba(0,0,0,0.12);
   --shadow-brand: 0 4px 20px rgba(30, 30, 30, 0.15);
+  --shadow-accent: 0 8px 28px rgba(79, 70, 229, 0.22);
 
   /* Radii */
   --radius-sm: 8px;
@@ -43,6 +57,9 @@
   --radius-lg: 20px;
   --radius-xl: 28px;
   --radius-2xl: 40px;
+
+  /* Easing */
+  --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1.0);
 }
 
 /* ─── Base Reset ───────────────────────────────────────────────── */
@@ -74,13 +91,13 @@ body {
 
 /* ─── Selection ────────────────────────────────────────────────── */
 ::selection {
-  background: rgba(30, 30, 30, 0.15);
+  background: var(--accent-glow);
   color: var(--text);
 }
 
 /* ─── Focus ────────────────────────────────────────────────────── */
 :focus-visible {
-  outline: 2px solid var(--brand);
+  outline: 2px solid var(--accent-1);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -98,14 +115,14 @@ h1, h2, h3, h4, h5, h6 {
 p { line-height: 1.75; color: var(--text-secondary); margin: 0; }
 a { color: inherit; text-decoration: none; }
 
-/* ─── Component Layer (Overridden cleanly by utilities like text-white) ─── */
+/* ─── Component Layer ─────────────────────────────────────────── */
 @layer components {
   .headline-xl {
     font-size: clamp(3rem, 8vw, 6.5rem);
     font-weight: 800;
     letter-spacing: -0.04em;
     line-height: 1.02;
-    color: #1e1e1e;
+    color: var(--text);
   }
 
   .headline-lg {
@@ -113,7 +130,7 @@ a { color: inherit; text-decoration: none; }
     font-weight: 700;
     letter-spacing: -0.035em;
     line-height: 1.08;
-    color: #1e1e1e;
+    color: var(--text);
   }
 
   .headline-md {
@@ -121,7 +138,7 @@ a { color: inherit; text-decoration: none; }
     font-weight: 700;
     letter-spacing: -0.025em;
     line-height: 1.15;
-    color: #1e1e1e;
+    color: var(--text);
   }
 
   .subheadline {
@@ -132,11 +149,32 @@ a { color: inherit; text-decoration: none; }
     letter-spacing: -0.01em;
   }
 
+  /* Primary gradient text — brand-anchored, resolves to accent */
   .gradient-text {
-    background: linear-gradient(135deg, #4F46E5 0%, #06B6D4 100%);
+    background: linear-gradient(135deg, var(--accent-1) 0%, var(--accent-2) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+  }
+
+  /* Alt gradient — for secondary highlights, badges, hover states */
+  .gradient-text-alt {
+    background: linear-gradient(135deg, var(--accent-3) 0%, var(--accent-2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Brand-to-accent gradient — ties #1e1e1e into the accent system */
+  .gradient-text-brand {
+    background: linear-gradient(135deg, var(--brand) 0%, var(--accent-1) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-bg-accent {
+    background: linear-gradient(135deg, var(--accent-1) 0%, var(--accent-2) 100%);
   }
 
   .eyebrow {
@@ -145,6 +183,18 @@ a { color: inherit; text-decoration: none; }
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--text-secondary);
+  }
+
+  /* Small gradient-underline eyebrow, for section tags */
+  .eyebrow-accent {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
   .container-custom {
@@ -160,7 +210,38 @@ a { color: inherit; text-decoration: none; }
     border-radius: var(--radius-xl);
     border: 1px solid var(--border-subtle);
     box-shadow: var(--shadow-md);
-    transition: box-shadow 0.35s cubic-bezier(0.25, 0.1, 0.25, 1.0), transform 0.35s cubic-bezier(0.25, 0.1, 0.25, 1.0), border-color 0.35s ease;
+    transition: box-shadow 0.35s var(--ease-apple), transform 0.35s var(--ease-apple), border-color 0.35s ease;
+  }
+
+  .apple-card:hover {
+    box-shadow: var(--shadow-lg);
+    border-color: var(--border);
+    transform: translateY(-2px);
+  }
+
+  /* Card with a subtle gradient border glow — for featured/highlighted items */
+  .apple-card-accent {
+    position: relative;
+    background: var(--surface);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    transition: box-shadow 0.35s var(--ease-apple), transform 0.35s var(--ease-apple);
+  }
+  .apple-card-accent::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .apple-card-accent:hover {
+    box-shadow: var(--shadow-accent);
+    transform: translateY(-2px);
   }
 
   .nav-glass {
@@ -177,7 +258,7 @@ a { color: inherit; text-decoration: none; }
     gap: 8px;
     padding: 14px 28px;
     border-radius: 980px;
-    background: #1e1e1e;
+    background: var(--brand);
     color: #ffffff;
     font-size: 0.9375rem;
     font-weight: 600;
@@ -186,12 +267,37 @@ a { color: inherit; text-decoration: none; }
     border: none;
     transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
     letter-spacing: -0.01em;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    box-shadow: var(--shadow-brand);
   }
   .btn-apple-primary:hover {
-    background: #000000;
+    background: var(--brand-dark);
     transform: scale(1.02);
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  }
+
+  /* Gradient CTA — for high-emphasis actions (e.g. "Start a Project") */
+  .btn-apple-accent {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: 980px;
+    background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+    color: #ffffff;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    letter-spacing: -0.01em;
+    box-shadow: var(--shadow-accent);
+  }
+  .btn-apple-accent:hover {
+    transform: scale(1.02);
+    filter: brightness(1.06);
+    box-shadow: 0 10px 32px rgba(79, 70, 229, 0.3);
   }
 
   .btn-apple-ghost {
@@ -201,20 +307,20 @@ a { color: inherit; text-decoration: none; }
     gap: 8px;
     padding: 14px 28px;
     border-radius: 980px;
-    background: #f5f5f7;
-    color: #1e1e1e;
+    background: var(--bg-alt);
+    color: var(--text);
     font-size: 0.9375rem;
     font-weight: 500;
     font-family: inherit;
     cursor: pointer;
-    border: 1px solid rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--border);
     transition: all 0.2s ease;
     letter-spacing: -0.01em;
   }
   .btn-apple-ghost:hover {
     background: #e8e8ed;
-    border-color: rgba(0, 0, 0, 0.15);
-    color: #000000;
+    border-color: var(--border-strong);
+    color: var(--brand-dark);
     transform: scale(1.02);
   }
 
@@ -222,8 +328,8 @@ a { color: inherit; text-decoration: none; }
     width: 100%;
     padding: 14px 18px;
     border-radius: var(--radius-md);
-    background: #f5f5f7;
-    border: 1.5px solid rgba(0, 0, 0, 0.08);
+    background: var(--bg-alt);
+    border: 1.5px solid var(--border);
     color: var(--text);
     font-family: inherit;
     font-size: 0.9375rem;
@@ -237,8 +343,8 @@ a { color: inherit; text-decoration: none; }
   }
 
   .input-apple:focus {
-    border-color: #1e1e1e;
-    box-shadow: 0 0 0 3px rgba(30, 30, 30, 0.1);
+    border-color: var(--accent-1);
+    box-shadow: 0 0 0 3px var(--accent-glow);
     background: #ffffff;
   }
 
@@ -249,6 +355,38 @@ a { color: inherit; text-decoration: none; }
     color: var(--text);
     line-height: 1;
   }
+
+  /* Small badge/pill — for "New", tech tags, status labels */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 980px;
+    background: var(--accent-glow);
+    color: var(--accent-1);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  /* Animated underline link — for nav/footer/inline links */
+  .link-underline {
+    position: relative;
+    color: var(--text);
+    transition: color 0.2s ease;
+  }
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0%;
+    height: 1.5px;
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+    transition: width 0.25s var(--ease-apple);
+  }
+  .link-underline:hover::after { width: 100%; }
 }
 
 @media (max-width: 640px) {
