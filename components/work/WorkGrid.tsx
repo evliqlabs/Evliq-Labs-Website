@@ -12,7 +12,7 @@ export default function WorkGrid() {
             eyebrow="Our Portfolio"
             title="Work we're"
             titleHighlight="genuinely proud of"
-            description="Every project is an opportunity to do something exceptional. Here's a selection of the work we've delivered."
+            description="Every project is an opportunity to do something exceptional. Here is a selection of what we have delivered for clients worldwide."
           />
         </AnimatedSection>
 

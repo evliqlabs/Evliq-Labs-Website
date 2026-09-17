@@ -7,37 +7,37 @@ const services = [
   {
     icon: Code2,
     title: 'Web Development',
-    description: 'We build blazing-fast, SEO-optimized web applications that scale. From landing pages to complex enterprise platforms, our engineering is built to last.',
-    features: ['Next.js, React & TypeScript', 'REST & GraphQL APIs', 'CMS integrations', 'E-commerce', 'Performance optimization', 'SEO-first architecture'],
+    description: 'High-performance, SEO-optimized web applications engineered to scale. From marketing sites to complex enterprise platforms, we build systems designed to last.',
+    features: ['Next.js, React & TypeScript', 'REST & GraphQL APIs', 'CMS integrations', 'E-commerce platforms', 'Performance optimization', 'SEO-first architecture'],
   },
   {
     icon: Smartphone,
     title: 'Mobile App Development',
-    description: 'Cross-platform apps with native feel. We deliver iOS and Android apps that users love, built with React Native and Flutter.',
+    description: 'Cross-platform apps with a genuinely native feel. We ship iOS and Android products built with React Native and Flutter, refined for real-world usage at scale.',
     features: ['React Native & Flutter', 'iOS & Android', 'Offline-first architecture', 'Push notifications', 'App Store deployment', 'Performance profiling'],
   },
   {
     icon: Palette,
     title: 'UI/UX Design',
-    description: "Design that doesn't just look beautiful — it converts. We create user-centered design systems and interfaces grounded in research.",
+    description: 'Design that goes beyond aesthetics to drive results. Our design systems and interfaces are grounded in real user research and built to convert.',
     features: ['User research & personas', 'Wireframing & prototyping', 'Design systems', 'Figma component libraries', 'Usability testing', 'Brand identity design'],
   },
   {
     icon: Brain,
     title: 'AI & Automation',
-    description: 'Intelligent solutions that give your business a competitive edge. We build custom ML models, LLM integrations, and automated workflows.',
+    description: 'Intelligent systems engineered to give your business a lasting edge. We build custom ML models, LLM integrations, and automated workflows that scale with you.',
     features: ['LLM integration (GPT, Gemini)', 'Custom ML models', 'Recommendation engines', 'AI-powered chatbots', 'Data pipeline automation', 'Predictive analytics'],
   },
   {
     icon: Cloud,
     title: 'Cloud & DevOps',
-    description: 'Reliable, scalable cloud infrastructure that keeps your product fast and always available. CI/CD pipelines and monitoring.',
+    description: 'Resilient, scalable infrastructure that keeps your product fast and always available, backed by robust CI/CD pipelines and proactive monitoring.',
     features: ['AWS, GCP, Azure', 'Docker & Kubernetes', 'CI/CD pipeline setup', 'Infrastructure as Code', 'Monitoring & alerting', 'Cost optimization'],
   },
   {
     icon: Settings,
     title: 'Tech Consulting',
-    description: "Strategic guidance to help you make the right technical decisions at every stage. Whether you're starting fresh or scaling up.",
+    description: 'Senior-level technical strategy to guide the right decisions at every stage, whether you are architecting from zero or scaling an existing platform.',
     features: ['Architecture review', 'Tech stack selection', 'Code & security audits', 'Team augmentation', 'Roadmap planning', 'Vendor evaluation'],
   },
 ]
@@ -51,31 +51,48 @@ export default function ServicesList() {
             eyebrow="Full Service Offering"
             title="End-to-end"
             titleHighlight="digital expertise"
-            description="Every service we offer is delivered with the same standard of craft and commitment to your success."
+            description="One team, every discipline you need. Every engagement is delivered with the same standard of craft, transparency, and commitment to your outcomes."
           />
         </AnimatedSection>
 
         <StaggerContainer className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-14" staggerDelay={0.07}>
-          {services.map((service) => {
+          {services.map((service, idx) => {
             const Icon = service.icon
             return (
               <StaggerItem key={service.title}>
-                <div className="group bg-white rounded-apple-xl border border-black/5 shadow-md hover:border-black/15 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-8 h-full">
-                  <div className="flex items-start gap-5 mb-6">
-                    <div className="flex-shrink-0 w-14 h-14 rounded-2xl bg-[#1e1e1e] flex items-center justify-center shadow-sm">
-                      <Icon className="w-7 h-7 text-white" />
+                <div className="group relative bg-white rounded-apple-xl border border-black/5 shadow-md hover:border-black/10 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-8 h-full overflow-hidden">
+                  {/* Gradient glow on hover */}
+                  <div
+                    className="absolute -top-20 -right-20 w-52 h-52 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-3xl pointer-events-none"
+                    style={{ background: 'linear-gradient(135deg, var(--accent-1), var(--accent-2))' }}
+                  />
+
+                  {/* Index number */}
+                  <span className="absolute top-7 right-8 text-xs font-semibold text-zinc-300 tabular-nums">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+
+                  <div className="relative flex items-start gap-5 mb-6">
+                    <div
+                      className="flex-shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3"
+                      style={{ background: 'linear-gradient(135deg, #1e1e1e 0%, #3a3a3d 100%)' }}
+                    >
+                      <Icon className="w-7 h-7 text-white" strokeWidth={2} />
                     </div>
                     <div>
-                      <h3 className="text-xl font-bold text-[#1e1e1e] mb-2">{service.title}</h3>
+                      <h3 className="text-xl font-bold text-[#1e1e1e] mb-2 tracking-tight">{service.title}</h3>
                       <p className="text-sm text-zinc-600 leading-relaxed">{service.description}</p>
                     </div>
                   </div>
 
-                  <div className="border-t border-zinc-100 pt-6">
+                  <div className="relative border-t border-zinc-100 pt-6">
                     <div className="grid grid-cols-2 gap-2.5">
                       {service.features.map((feature) => (
                         <div key={feature} className="flex items-center gap-2 text-sm text-zinc-600">
-                          <CheckCircle className="w-4 h-4 text-[#1e1e1e] flex-shrink-0" />
+                          <CheckCircle
+                            className="w-4 h-4 flex-shrink-0 transition-colors duration-300 group-hover:text-[color:var(--accent-1)]"
+                            style={{ color: '#1e1e1e' }}
+                          />
                           {feature}
                         </div>
                       ))}
