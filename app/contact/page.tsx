@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import ContactForm from '@/components/contact/ContactForm'
 import ContactInfo from '@/components/contact/ContactInfo'
 import AnimatedSection from '@/components/ui/AnimatedSection'
+import { MapPin } from 'lucide-react'
+import { FaWhatsapp } from 'react-icons/fa6'
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -50,18 +52,44 @@ export default function ContactPage() {
       </section>
 
       {/* Location strip */}
-      <section className="py-12 bg-[#ffffff] border-t border-zinc-200">
+      <section className="py-14 bg-[#ffffff] border-t border-zinc-200">
         <div className="container-custom">
-          <div className="rounded-apple-2xl bg-[#f5f5f7] border border-black/5 overflow-hidden relative h-44 flex items-center justify-center">
+          <div className="rounded-apple-2xl bg-[#f5f5f7] border border-black/5 p-8 md:p-10 relative overflow-hidden">
             {/* Dot grid */}
-            <div className="absolute inset-0 opacity-15"
+            <div className="absolute inset-0 opacity-15 pointer-events-none"
               style={{
                 backgroundImage: 'radial-gradient(rgba(0,0,0,0.3) 1px, transparent 1px)',
                 backgroundSize: '24px 24px',
               }} />
-            <div className="relative flex flex-col items-center gap-2">
-              <div className="w-4 h-4 rounded-full bg-[#1e1e1e]" style={{ boxShadow: '0 0 0 6px rgba(30,30,30,0.1)' }} />
-              <div className="text-sm text-zinc-700 font-bold">Colombo, Sri Lanka 🇱🇰</div>
+
+            <div className="relative grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+              {/* USA */}
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-xl bg-[#1e1e1e] flex items-center justify-center flex-shrink-0 text-white shadow-sm">
+                  <MapPin className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-1">USA Office 🇺🇸</div>
+                  <div className="text-sm font-bold text-[#1e1e1e] mb-1">2737 W Arthur Ave, Chicago, IL 60645</div>
+                  <a href="https://wa.me/19542038226" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#10B981] hover:underline">
+                    <FaWhatsapp className="w-3.5 h-3.5" /> +1 (954) 203-8226
+                  </a>
+                </div>
+              </div>
+
+              {/* Sri Lanka */}
+              <div className="flex items-start gap-4 md:border-l md:border-black/10 md:pl-8">
+                <div className="w-10 h-10 rounded-xl bg-[#1e1e1e] flex items-center justify-center flex-shrink-0 text-white shadow-sm">
+                  <MapPin className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-1">Sri Lanka Office 🇱🇰</div>
+                  <div className="text-sm font-bold text-[#1e1e1e] mb-1">Beruwala, Sri Lanka</div>
+                  <a href="https://wa.me/94757303823" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#10B981] hover:underline">
+                    <FaWhatsapp className="w-3.5 h-3.5" /> +94 75 730 3823
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>

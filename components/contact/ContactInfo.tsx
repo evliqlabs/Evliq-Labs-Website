@@ -1,11 +1,20 @@
 import React from 'react'
-import { Mail, Clock, MessageSquare, Instagram } from 'lucide-react'
-import { FaTiktok } from 'react-icons/fa6'
+import { Mail, Clock, MapPin, Instagram } from 'lucide-react'
+import { FaWhatsapp, FaTiktok } from 'react-icons/fa6'
 
-const contactDetails = [
-  { icon: Mail, label: 'Email Us', value: 'evliqlabs@gmail.com', href: 'mailto:evliqlabs@gmail.com', sub: 'We reply within 24 hours' },
-  { icon: Clock, label: 'Working Hours', value: 'Mon – Fri, 9am – 6pm IST', href: null, sub: 'Available for urgent matters' },
-  { icon: MessageSquare, label: 'WhatsApp', value: '+1 954 203 8226', href: 'https://wa.me/19542038226', sub: 'Quick response on WhatsApp' },
+const locations = [
+  {
+    country: 'United States 🇺🇸',
+    address: '2737 W Arthur Ave, Chicago, IL 60645',
+    whatsapp: '+1 (954) 203-8226',
+    whatsappLink: 'https://wa.me/19542038226',
+  },
+  {
+    country: 'Sri Lanka 🇱🇰',
+    address: 'Beruwala, Sri Lanka',
+    whatsapp: '+94 75 730 3823',
+    whatsappLink: 'https://wa.me/94757303823',
+  },
 ]
 
 const socials = [
@@ -24,31 +33,65 @@ export default function ContactInfo() {
           <span className="gradient-text">together</span>
         </h2>
         <p className="text-zinc-600 leading-relaxed text-sm">
-          Have a project in mind or just want to explore what&apos;s possible? Reach out — we&apos;re always happy to chat about ideas, big or small.
+          Have a project in mind or just want to explore what&apos;s possible? Reach out to our teams in the US or Sri Lanka — we&apos;re always happy to chat about ideas.
         </p>
       </div>
 
-      {/* Contact details */}
-      <div className="space-y-3">
-        {contactDetails.map(({ icon: Icon, label, value, href, sub }) => (
-          <div
-            key={label}
-            className="flex items-start gap-4 p-5 rounded-apple-xl bg-white border border-black/5 hover:border-black/15 shadow-sm transition-all duration-200"
-          >
-            <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-[#1e1e1e] flex items-center justify-center shadow-sm">
-              <Icon className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <div className="text-xs text-zinc-500 font-semibold uppercase tracking-wider mb-0.5">{label}</div>
-              {href ? (
-                <a href={href} className="font-semibold text-[#1e1e1e] hover:underline transition-colors text-sm">{value}</a>
-              ) : (
-                <div className="font-semibold text-[#1e1e1e] text-sm">{value}</div>
-              )}
-              <div className="text-xs text-zinc-500 mt-0.5">{sub}</div>
-            </div>
+      {/* Email & Hours */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="flex items-start gap-4 p-5 rounded-apple-xl bg-white border border-black/5 shadow-sm">
+          <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-[#1e1e1e] flex items-center justify-center shadow-sm">
+            <Mail className="w-5 h-5 text-white" />
           </div>
-        ))}
+          <div>
+            <div className="text-xs text-zinc-500 font-semibold uppercase tracking-wider mb-0.5">Email Us</div>
+            <a href="mailto:evliqlabs@gmail.com" className="font-semibold text-[#1e1e1e] hover:underline transition-colors text-sm">
+              evliqlabs@gmail.com
+            </a>
+            <div className="text-xs text-zinc-500 mt-0.5">Reply within 24 hours</div>
+          </div>
+        </div>
+
+        <div className="flex items-start gap-4 p-5 rounded-apple-xl bg-white border border-black/5 shadow-sm">
+          <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-[#1e1e1e] flex items-center justify-center shadow-sm">
+            <Clock className="w-5 h-5 text-white" />
+          </div>
+          <div>
+            <div className="text-xs text-zinc-500 font-semibold uppercase tracking-wider mb-0.5">Working Hours</div>
+            <div className="font-semibold text-[#1e1e1e] text-sm">Mon – Fri, 9am – 6pm</div>
+            <div className="text-xs text-zinc-500 mt-0.5">Support available 24/7</div>
+          </div>
+        </div>
+      </div>
+
+      {/* Global Locations */}
+      <div>
+        <div className="text-xs text-zinc-500 uppercase tracking-widest font-semibold mb-3">Our Offices & WhatsApp</div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {locations.map((loc) => (
+            <div
+              key={loc.country}
+              className="p-5 rounded-apple-xl bg-white border border-black/5 hover:border-black/15 shadow-sm transition-all duration-200"
+            >
+              <div className="flex items-center gap-2 mb-2">
+                <MapPin className="w-4 h-4 text-[#1e1e1e]" />
+                <span className="font-bold text-[#1e1e1e] text-sm">{loc.country}</span>
+              </div>
+              <p className="text-xs text-zinc-600 mb-3 leading-relaxed">
+                {loc.address}
+              </p>
+              <a
+                href={loc.whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-xs font-semibold text-[#10B981] hover:underline"
+              >
+                <FaWhatsapp className="w-4 h-4" />
+                {loc.whatsapp}
+              </a>
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Socials */}
@@ -70,10 +113,10 @@ export default function ContactInfo() {
 
       {/* Availability indicator */}
       <div className="flex items-center gap-3 p-4 rounded-xl bg-black/5 border border-black/10">
-        <div className="w-2.5 h-2.5 rounded-full bg-[#1e1e1e] flex-shrink-0 animate-pulse" />
+        <div className="w-2.5 h-2.5 rounded-full bg-[#10B981] flex-shrink-0 animate-pulse" />
         <p className="text-sm text-[#1e1e1e]">
           <span className="font-bold text-[#1e1e1e]">Currently accepting new projects</span>
-          {' '}— usually respond under 24h.
+          {' '}— response under 24h.
         </p>
       </div>
     </div>

@@ -1,7 +1,7 @@
 import React from 'react'
 import Link from 'next/link'
 import { Mail, Instagram, MapPin } from 'lucide-react'
-import { FaTiktok } from 'react-icons/fa6'
+import { FaWhatsapp, FaTiktok } from 'react-icons/fa6'
 import Logo from '@/components/ui/Logo'
 
 const footerLinks = {
@@ -100,22 +100,31 @@ export default function Footer() {
 
         {/* Info bar / contact */}
         <div className="border-t border-white/10 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-6">
+          <div className="flex flex-col lg:flex-row lg:items-center gap-6 text-xs text-zinc-400">
             <a
               href="mailto:evliqlabs@gmail.com"
-              className="flex items-center gap-2.5 text-sm text-zinc-400 hover:text-white transition-colors duration-200 font-medium"
+              className="flex items-center gap-2 text-sm text-zinc-300 hover:text-white transition-colors duration-200 font-medium"
               id="footer-email"
             >
               <Mail className="w-4 h-4 text-zinc-300 flex-shrink-0" />
               evliqlabs@gmail.com
             </a>
-            <div className="flex items-center gap-2.5 text-sm text-zinc-400 font-medium">
+            <span className="hidden lg:inline text-white/20">|</span>
+            <div className="flex items-center gap-2">
               <MapPin className="w-4 h-4 text-zinc-300 flex-shrink-0" />
-              Colombo, Sri Lanka
+              <span>Chicago, IL, USA 🇺🇸</span>
+              <a href="https://wa.me/19542038226" target="_blank" rel="noopener noreferrer" className="ml-1 text-[#10B981] hover:underline flex items-center gap-1 font-semibold">
+                <FaWhatsapp className="w-3.5 h-3.5" /> +1 (954) 203-8226
+              </a>
             </div>
-          </div>
-          <div className="text-xs text-zinc-500">
-            Premium Digital Studio · Empowering businesses worldwide.
+            <span className="hidden lg:inline text-white/20">|</span>
+            <div className="flex items-center gap-2">
+              <MapPin className="w-4 h-4 text-zinc-300 flex-shrink-0" />
+              <span>Beruwala, Sri Lanka 🇱🇰</span>
+              <a href="https://wa.me/94757303823" target="_blank" rel="noopener noreferrer" className="ml-1 text-[#10B981] hover:underline flex items-center gap-1 font-semibold">
+                <FaWhatsapp className="w-3.5 h-3.5" /> +94 75 730 3823
+              </a>
+            </div>
           </div>
         </div>
 
