@@ -48,9 +48,6 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-<<<<<<< HEAD
-=======
-
       {/* Location strip */}
       <section className="py-12 bg-[#1e1e1e] border-t border-white/10">
         <div className="container-custom">
@@ -68,7 +65,6 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
->>>>>>> 3188075 (website updates)
     </>
   )
 }
