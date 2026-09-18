@@ -13,17 +13,17 @@ export default function AboutHero() {
 
       {/* Subtle dot-grid texture */}
       <div
-        className="absolute inset-0 pointer-events-none opacity-[0.03]"
+        className="absolute  inset-0 pointer-events-none opacity-[0.03]"
         style={{
           backgroundImage: 'radial-gradient(circle, #1e1e1e 1px, transparent 1px)',
           backgroundSize: '28px 28px',
         }}
       />
 
-      <div className="container-custom relative z-10">
+      <div className="container-custom  relative z-10">
         <div className="max-w-4xl mx-auto text-center">
           <AnimatedSection>
-            <div className="inline-flex items-center gap-1.5 badge mb-6">
+            <div className="inline-flex  items-center gap-1.5 badge mb-6">
               <Square className="w-3.5 h-3.5" />
               About Evliq Labs
             </div>
@@ -34,7 +34,7 @@ export default function AboutHero() {
               digital products
             </h1>
 
-            <p className="subheadline max-w-2xl mx-auto mb-14 text-zinc-600">
+            <p className="subheadline  max-w-2xl mx-auto mb-14 text-zinc-600">
               Founded with a global mindset, Evliq Labs is a team of engineers, designers, and strategists obsessed with one thing: building software that matters.
             </p>
           </AnimatedSection>

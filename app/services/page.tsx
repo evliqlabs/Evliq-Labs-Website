@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     'Explore Evliq Labs\' full service offering: high-performance web development, mobile app engineering, UI/UX design systems, AI/ML automation, and cloud DevOps.',
   openGraph: {
-    title: 'Services | Web Development, Mobile Apps & AI Solutions — Evliq Labs',
+    title: 'Services | Web Development, Mobile Apps & AI Solutions - Evliq Labs',
     description: 'Full-spectrum digital product engineering: web apps, mobile apps, UI/UX design systems, and AI automation for global companies.',
     type: 'website',
   },
