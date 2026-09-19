@@ -24,9 +24,12 @@
   --brand-light: rgba(30, 30, 30, 0.05);
 
   /* Accent — used for gradients, links, highlights, focus states */
-  --accent-1: #4F46E5;   /* indigo */
-  --accent-2: #06B6D4;   /* cyan */
-  --accent-3: #8B5CF6;   /* violet, for secondary gradients */
+  --accent-1: #22c52e;
+  /* indigo */
+  --accent-2: #22c52e;
+  /* cyan */
+  --accent-3: #22c52e;
+  /* violet, for secondary gradients */
   --accent-glow: rgba(79, 70, 229, 0.15);
 
   /* Semantic (status, badges, etc.) */
