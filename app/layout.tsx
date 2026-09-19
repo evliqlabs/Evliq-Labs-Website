@@ -6,7 +6,7 @@ import Footer from '@/components/layout/Footer'
 export const metadata: Metadata = {
   metadataBase: new URL('https://evliqlabs.com'),
   title: {
-    default: 'Evliq Labs — Global Digital Product Studio | Web, Mobile & AI',
+    default: 'Evliq Labs - Global Digital Product Studio | Web, Mobile & AI',
     template: '%s | Evliq Labs',
   },
   description:
