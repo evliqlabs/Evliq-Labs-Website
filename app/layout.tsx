@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description:
     'Evliq Labs is a global digital product studio. We engineer high-performance web applications, native-quality mobile apps, UI/UX design systems, and custom AI solutions for ambitious brands worldwide.',
   keywords: [
-    'digital product studio',
+    'Digital product studio',
     'global software agency',
     'web development',
     'mobile app development',

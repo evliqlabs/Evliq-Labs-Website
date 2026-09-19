@@ -6,11 +6,11 @@ import Testimonials from '@/components/home/Testimonials'
 import CTABanner from '@/components/home/CTABanner'
 
 export const metadata: Metadata = {
-  title: 'Evliq Labs — Global Digital Product Studio | Web, Mobile & AI',
+  title: 'Evliq Labs - Global Digital Product Studio | Web, Mobile & AI',
   description:
     'Evliq Labs is a global digital product studio. We build blazing-fast web applications, cross-platform mobile apps, and AI-powered systems that help ambitious brands scale worldwide.',
   openGraph: {
-    title: 'Evliq Labs — Global Digital Product Studio | Web, Mobile & AI',
+    title: 'Evliq Labs - Global Digital Product Studio | Web, Mobile & AI',
     description: 'We build blazing-fast web applications, mobile apps, and AI-powered systems that help ambitious brands scale globally.',
     url: 'https://evliqlabs.com',
     siteName: 'Evliq Labs',
