@@ -16,7 +16,9 @@ export async function POST(req: Request) {
     // 1. Official Resend SDK dispatch if RESEND_API_KEY is configured
     if (process.env.RESEND_API_KEY) {
       const resend = new Resend(process.env.RESEND_API_KEY)
-      const data = await resend.emails.send({
+
+      // Send internal notification to evliqlabs@gmail.com
+      const adminMailPromise = resend.emails.send({
         from: 'Evliq Labs <hello@contact.evliqlabs.com>',
         to: ['evliqlabs@gmail.com'],
         replyTo: email,
@@ -42,8 +44,52 @@ export async function POST(req: Request) {
         `,
       })
 
-      if (data && !data.error) {
-        return NextResponse.json({ success: true, message: 'Message sent via Resend to evliqlabs@gmail.com', data })
+      // Send instant confirmation auto-reply to the customer's email address
+      const customerMailPromise = resend.emails.send({
+        from: 'Evliq Labs <hello@contact.evliqlabs.com>',
+        to: [email],
+        replyTo: 'evliqlabs@gmail.com',
+        subject: `We received your message! — Evliq Labs`,
+        text: `Hi ${name},\n\nThanks for reaching out to Evliq Labs! We have received your inquiry regarding ${service || 'our services'} and will get back to you within 24 hours.\n\nBest regards,\nEvliq Labs Team`,
+        html: `
+          <div style="font-family: system-ui, -apple-system, sans-serif; background-color: #0d0f12; padding: 28px; color: #e2e8f0; max-width: 600px; margin: 0 auto; border-radius: 12px; border: 1px solid #1e293b;">
+            <div style="margin-bottom: 24px; border-bottom: 1px solid #1e293b; padding-bottom: 16px;">
+              <div style="font-size: 22px; font-weight: 700; color: #ffffff;">
+                Evliq<span style="color: #22c52e;">Labs</span>
+              </div>
+            </div>
+            
+            <h2 style="color: #ffffff; font-size: 20px; font-weight: 600; margin-top: 0;">Thanks for reaching out, ${name}!</h2>
+            
+            <p style="font-size: 15px; color: #cbd5e1; line-height: 1.6;">
+              We have received your project inquiry for <strong style="color: #22c52e;">${service || 'software development'}</strong>. Our engineering team is reviewing your requirements and will follow up with you directly within <strong>24 hours</strong>.
+            </p>
+
+            <div style="background-color: #161b22; padding: 18px; border-radius: 10px; border: 1px solid #2d3748; margin: 20px 0;">
+              <div style="font-size: 12px; font-weight: 600; color: #64748b; text-transform: uppercase; margin-bottom: 10px;">Summary of your request</div>
+              <p style="margin: 4px 0; font-size: 14px; color: #cbd5e1;"><strong>Service:</strong> ${service || 'General Inquiry'}</p>
+              <p style="margin: 4px 0; font-size: 14px; color: #cbd5e1;"><strong>Company:</strong> ${company || 'N/A'}</p>
+              <div style="margin-top: 12px; font-size: 13px; color: #94a3b8; font-style: italic; background: #0d1117; padding: 12px; border-radius: 6px;">
+                "${message}"
+              </div>
+            </div>
+
+            <p style="font-size: 14px; color: #94a3b8; line-height: 1.5;">
+              Reply directly to this email if you have any additional questions or project files to share.
+            </p>
+
+            <div style="margin-top: 28px; padding-top: 16px; border-top: 1px solid #1e293b; font-size: 12px; color: #64748b; text-align: center;">
+              © ${new Date().getFullYear()} Evliq Labs. Engineering Modern Digital Products.<br/>
+              <a href="https://contact.evliqlabs.com" style="color: #22c52e; text-decoration: none;">evliqlabs.com</a>
+            </div>
+          </div>
+        `,
+      })
+
+      const [adminResult] = await Promise.allSettled([adminMailPromise, customerMailPromise])
+
+      if (adminResult.status === 'fulfilled' && adminResult.value.data && !adminResult.value.data.error) {
+        return NextResponse.json({ success: true, message: 'Message sent & confirmation email delivered to customer', data: adminResult.value.data })
       }
     }
 
