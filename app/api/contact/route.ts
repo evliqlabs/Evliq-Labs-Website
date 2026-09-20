@@ -31,13 +31,19 @@ export async function POST(req: Request) {
                 Evliq<span style="color: #22c52e;">Labs</span> Website Inquiry
               </div>
             </div>
-            <div style="background-color: #161b22; padding: 18px; border-radius: 10px; border: 1px solid #2d3748;">
-              <p style="margin: 6px 0; font-size: 15px; color: #ffffff;"><strong>Name:</strong> ${name}</p>
-              <p style="margin: 6px 0; font-size: 15px; color: #ffffff;"><strong>Email:</strong> <a href="mailto:${email}" style="color: #22c52e;">${email}</a></p>
-              <p style="margin: 6px 0; font-size: 15px; color: #ffffff;"><strong>Company:</strong> ${company || 'N/A'}</p>
-              <p style="margin: 6px 0; font-size: 15px; color: #ffffff;"><strong>Service Requested:</strong> <span style="color: #22c52e; font-weight: 600;">${service || 'General Inquiry'}</span></p>
+            <div style="background-color: #161b22; padding: 20px; border-radius: 10px; border: 1px solid #2d3748;">
+              <div style="border-bottom: 1px dashed #2d3748; padding-bottom: 14px; margin-bottom: 14px;">
+                <div style="font-size: 18px; font-weight: 700; color: #ffffff;">
+                  👤 ${name}
+                </div>
+                <div style="font-size: 15px; font-weight: 600; color: #22c52e; margin-top: 4px;">
+                  ✉️ <a href="mailto:${email}" style="color: #22c52e; text-decoration: underline;">${email}</a>
+                </div>
+              </div>
+              <p style="margin: 6px 0; font-size: 14px; color: #cbd5e1;"><strong>Company:</strong> ${company || 'N/A'}</p>
+              <p style="margin: 6px 0; font-size: 14px; color: #cbd5e1;"><strong>Service Requested:</strong> <span style="color: #22c52e; font-weight: 600;">${service || 'General Inquiry'}</span></p>
               <hr style="border: 0; border-top: 1px dashed #2d3748; margin: 16px 0;" />
-              <div style="color: #94a3b8; font-size: 12px; font-weight: 600; text-transform: uppercase; margin-bottom: 6px;">Message</div>
+              <div style="color: #94a3b8; font-size: 12px; font-weight: 600; text-transform: uppercase; margin-bottom: 6px;">Message Body</div>
               <div style="background-color: #0d1117; padding: 14px; border-radius: 6px; border-left: 3px solid #22c52e; font-size: 14px; color: #f1f5f9; line-height: 1.6; white-space: pre-wrap;">${message}</div>
             </div>
           </div>
