@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Hero from '@/components/home/Hero'
 import ServicesPreview from '@/components/home/ServicesPreview'
+import TechStackSection from '@/components/home/TechStackSection'
 import FeaturedWork from '@/components/home/FeaturedWork'
 import Testimonials from '@/components/home/Testimonials'
 import CTABanner from '@/components/home/CTABanner'
@@ -23,6 +24,7 @@ export default function HomePage() {
     <>
       <Hero />
       <ServicesPreview />
+      <TechStackSection />
       <FeaturedWork />
       <Testimonials />
       <CTABanner />
