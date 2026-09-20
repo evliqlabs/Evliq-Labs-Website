@@ -63,7 +63,7 @@ export default function ServicesPreview() {
         </AnimatedSection>
 
         <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-14" staggerDelay={0.07}>
-          {services.map((service, idx) => {
+          {services.map((service) => {
             const Icon = service.icon
             return (
               <StaggerItem key={service.title}>
@@ -77,10 +77,6 @@ export default function ServicesPreview() {
                     style={{ background: 'linear-gradient(135deg, var(--accent-1), var(--accent-2))' }}
                   />
 
-                  {/* Index number */}
-                  <span className="absolute top-7 right-8 text-xs font-semibold text-zinc-300 tabular-nums">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
 
                   {/* Icon */}
                   <div
