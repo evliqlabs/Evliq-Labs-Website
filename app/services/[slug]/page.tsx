@@ -3,12 +3,13 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getServiceBySlug } from '@/lib/servicesData'
 import ServiceDetailHero from '@/components/services/detail/ServiceDetailHero'
+import ClientExecutionWorkflow from '@/components/services/detail/ClientExecutionWorkflow'
 import ServiceProcessTimeline from '@/components/services/detail/ServiceProcessTimeline'
-import ServiceCaseStudyStrip from '@/components/services/detail/ServiceCaseStudyStrip'
+import ServiceSprintEstimator from '@/components/services/detail/ServiceSprintEstimator'
 import ServiceFAQ from '@/components/services/detail/ServiceFAQ'
 import CTABanner from '@/components/home/CTABanner'
 
-// Visual story components
+// Service technical pipeline stories
 import WebVisualStory from '@/components/services/detail/web/WebVisualStory'
 import MobileVisualStory from '@/components/services/detail/mobile/MobileVisualStory'
 import EcommerceVisualStory from '@/components/services/detail/ecommerce/EcommerceVisualStory'
@@ -67,15 +68,17 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
     notFound()
   }
 
-  // Resolve which interactive visual story to render
   const resolvedSlug = service.slug
 
   return (
     <main className="min-h-screen bg-white text-[#1e1e1e]">
-      {/* 1. Hero with Breadcrumb, Tagline & Verified Production Metrics */}
+      {/* 1. Hero with Breadcrumb, Tagline & Client Delivery Command Center */}
       <ServiceDetailHero service={service} />
 
-      {/* 2. Interactive Service-Specific Visual Story */}
+      {/* 2. Step-by-Step Client Execution Workflow */}
+      <ClientExecutionWorkflow />
+
+      {/* 3. Service Technical Architecture & Pipeline Story */}
       <div className="container-custom">
         {resolvedSlug === 'web-development' && <WebVisualStory />}
         {resolvedSlug === 'mobile-app-development' && <MobileVisualStory />}
@@ -88,19 +91,16 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
         {resolvedSlug === 'saas-development' && <SaaSVisualStory />}
       </div>
 
-      {/* 3. 7-Stage Chronological Delivery Roadmap */}
+      {/* 4. 7-Stage Chronological Delivery Roadmap */}
       <ServiceProcessTimeline phases={service.phases} />
 
-      {/* 4. Real Shipped Production Work for this exact service */}
-      <ServiceCaseStudyStrip
-        projectSlugs={service.relatedProjects}
-        serviceTitle={service.title}
-      />
+      {/* 5. Interactive Scope & Sprint Planner */}
+      <ServiceSprintEstimator />
 
-      {/* 5. Frequently Asked Questions */}
+      {/* 6. Frequently Asked Questions */}
       <ServiceFAQ faq={service.faq} serviceTitle={service.title} />
 
-      {/* 6. Ready to Build CTA Banner */}
+      {/* 7. Ready to Build CTA Banner */}
       <CTABanner />
     </main>
   )
