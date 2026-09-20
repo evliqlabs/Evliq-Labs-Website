@@ -22,12 +22,12 @@ export default function ContactPage() {
       {/* Hero */}
       <section className="relative pt-36 pb-4 overflow-hidden bg-[#ffffff]">
         <div className="absolute top-0 left-0 right-0 h-80 pointer-events-none"
-          style={{ background: 'radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0,0,0,0.04) 0%, transparent 100%)' }} />
+          style={{ background: 'radial-gradient(ellipse 70% 50% at 50% 0%, rgba(34, 197, 46, 0.15) 0%, transparent 100%)' }} />
         <div className="container-custom relative z-10 text-center max-w-3xl mx-auto">
           <AnimatedSection>
             <div className="eyebrow mb-5">Contact Us</div>
             <h1 className="headline-xl text-[#1e1e1e] mb-4">
-              Let&apos;s start a conversation
+              Let&apos;s start a <span className="gradient-text">conversation</span>
             </h1>
           </AnimatedSection>
         </div>

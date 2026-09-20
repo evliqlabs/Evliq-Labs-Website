@@ -11,8 +11,8 @@ export default function CTABanner() {
           <div className="rounded-apple-2xl overflow-hidden bg-[#1e1e1e] border border-black/10 text-center p-14 md:p-20 relative shadow-2xl">
             {/* Ambient gradient glow behind */}
             <div
-              className="absolute  top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[280px] rounded-full pointer-events-none"
-              style={{ background: 'radial-gradient(ellipse, rgba(79, 70, 229, 0.18) 0%, rgba(6, 182, 212, 0.08) 45%, transparent 75%)' }}
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[280px] rounded-full pointer-events-none"
+              style={{ background: 'radial-gradient(ellipse, rgba(34, 197, 46, 0.28) 0%, rgba(34, 197, 46, 0.08) 50%, transparent 75%)' }}
             />
 
             {/* Subtle dot-grid texture */}

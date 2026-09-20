@@ -8,7 +8,7 @@ export default function ServicesHero() {
       {/* Ambient gradient glow */}
       <div
         className="absolute top-0 left-0 right-0 h-80 pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse 70% 50% at 50% 0%, rgba(79, 70, 229, 0.06) 0%, rgba(0,0,0,0.03) 50%, transparent 100%)' }}
+        style={{ background: 'radial-gradient(ellipse 70% 50% at 50% 0%, rgba(34, 197, 46, 0.15) 0%, rgba(0,0,0,0.02) 60%, transparent 100%)' }}
       />
 
       {/* Subtle dot-grid texture */}

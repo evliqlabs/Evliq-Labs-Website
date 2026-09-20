@@ -22,11 +22,11 @@ export default function Hero() {
       id="hero"
       className="relative min-h-[100vh] flex flex-col items-center justify-center overflow-hidden bg-[#ffffff] pt-20"
     >
-      {/* Subtle Apple light ambient glow */}
+      {/* Signature Evliq emerald ambient glow */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: 'radial-gradient(ellipse 70% 50% at 50% -5%, rgba(0, 0, 0, 0.04) 0%, rgba(245, 245, 247, 0.8) 60%, transparent 100%)',
+          background: 'radial-gradient(ellipse 70% 50% at 50% -5%, rgba(34, 197, 46, 0.16) 0%, rgba(245, 245, 247, 0.8) 60%, transparent 100%)',
         }}
       />
 
@@ -40,11 +40,11 @@ export default function Hero() {
         >
           We Build
           <br />
-          <span className="relative inline-block  align-bottom min-w-[1ch]" style={{ overflow: 'clip', clipPath: 'inset(0 -100% 0 0)' }}>
+          <span className="relative inline-block align-bottom min-w-[1ch]" style={{ overflow: 'clip', clipPath: 'inset(0 -100% 0 0)' }}>
             <AnimatePresence mode="wait">
               <motion.span
                 key={wordIdx}
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap leading-[1.5em] text-[#1e1e1e]"
+                className="block whitespace-nowrap leading-[1.5em] gradient-text"
                 initial={{ y: "100%", opacity: 0 }}
                 animate={{ y: "0%", opacity: 1 }}
                 exit={{ y: "-100%", opacity: 0 }}
@@ -53,8 +53,7 @@ export default function Hero() {
                   ease: APPLE_EASE,
                 }}
               >
-                <span>{words[wordIdx]}</span>
-                <span className="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 align-middle mb-1" />
+                {words[wordIdx]}
               </motion.span>
             </AnimatePresence>
           </span>
@@ -64,7 +63,7 @@ export default function Hero() {
 
         {/* Subheadline */}
         <motion.p
-          className="subheadline max-w-2xl mx-auto mb-8 text-zinc-600"
+          className="subheadline max-w-2xl mx-auto mb-10"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.25, ease: APPLE_EASE }}
@@ -83,7 +82,7 @@ export default function Hero() {
             See Our Work
             <ArrowRight className="w-4 h-4" />
           </a>
-          <a href="/contact" id="hero-cta-secondary" className="btn-apple-ghost">
+          <a href="/contact" id="hero-cta-secondary" className="btn-apple-accent">
             Start a Project
           </a>
         </motion.div>
@@ -101,7 +100,7 @@ export default function Hero() {
             { value: '2+', label: 'Years' },
           ].map(({ value, label }) => (
             <div key={label} className="text-center">
-              <div className="stat-number text-[#1e1e1e] font-extrabold">{value}</div>
+              <div className="stat-number gradient-text font-extrabold">{value}</div>
               <div className="text-sm text-zinc-500 mt-1 font-medium">{label}</div>
             </div>
           ))}

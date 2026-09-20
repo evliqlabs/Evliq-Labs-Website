@@ -29,7 +29,7 @@ export default function ContactInfo() {
       <div>
         <div className="eyebrow mb-4">Get In Touch</div>
         <h2 className="headline-md text-[#1e1e1e] mb-4">
-          Let&apos;s build something together
+          Let&apos;s build something <span className="gradient-text">together</span>
         </h2>
         <p className="text-zinc-600 leading-relaxed text-sm">
           Have a project in mind or just want to explore what&apos;s possible? Reach out to our teams in the US or Sri Lanka — we&apos;re always happy to chat about ideas.
