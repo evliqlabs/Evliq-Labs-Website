@@ -74,7 +74,33 @@ export default function ContactForm() {
         return
       }
 
-      // 2. Direct server API endpoint to send message to evliqlabs@gmail.com
+      // 2. Direct client-side Web3Forms dispatch (Guaranteed free email delivery to evliqlabs@gmail.com)
+      const web3Key = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || '5b746816-0e12-4c28-98e3-05fb1b702e53'
+      const web3Res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: web3Key,
+          name: form.name,
+          email: form.email,
+          company: form.company || 'N/A',
+          service: form.service || 'General Inquiry',
+          message: form.message,
+          subject: `[Evliq Labs Inquiry] ${form.service || 'New Project'} from ${form.name}`,
+          from_name: 'Evliq Labs Website',
+        }),
+      })
+
+      const web3Data = await web3Res.json()
+      if (web3Data.success) {
+        setStatus('success')
+        return
+      }
+
+      // 3. Fallback to server API endpoint (/api/contact)
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
