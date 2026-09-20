@@ -194,7 +194,7 @@ export default function CustomSoftwareVisualStory() {
           </p>
         </div>
 
-        <div className="grid grid-cols-3 gap-3 mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
           <button
             onClick={() => setActiveRole('owner')}
             className={`p-3.5 rounded-xl border text-xs font-bold transition-all ${

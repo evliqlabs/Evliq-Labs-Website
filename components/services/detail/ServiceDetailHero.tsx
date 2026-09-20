@@ -174,7 +174,7 @@ export default function ServiceDetailHero({ service }: ServiceDetailHeroProps) {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}
-              className="grid grid-cols-3 gap-3 pt-6 border-t border-black/5"
+              className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-6 border-t border-black/5"
             >
               {service.metrics.map((metric) => (
                 <div
