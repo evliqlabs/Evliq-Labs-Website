@@ -33,24 +33,44 @@ export default function ContactForm() {
     setStatus('loading')
 
     try {
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        {
-          from_name: form.name,
-          from_email: form.email,
-          company:    form.company  || 'N/A',
-          service:    form.service  || 'Not specified',
-          message:    form.message,
-          reply_to:   form.email,
-        },
-        {
-          publicKey: EMAILJS_PUBLIC_KEY,
-        }
-      )
-      setStatus('success')
+      // 1. If EmailJS keys are provided, attempt EmailJS first
+      if (
+        EMAILJS_SERVICE_ID !== 'YOUR_SERVICE_ID' &&
+        EMAILJS_PUBLIC_KEY !== 'YOUR_PUBLIC_KEY'
+      ) {
+        await emailjs.send(
+          EMAILJS_SERVICE_ID,
+          EMAILJS_TEMPLATE_ID,
+          {
+            from_name: form.name,
+            from_email: form.email,
+            company: form.company || 'N/A',
+            service: form.service || 'Not specified',
+            message: form.message,
+            reply_to: form.email,
+          },
+          {
+            publicKey: EMAILJS_PUBLIC_KEY,
+          }
+        )
+        setStatus('success')
+        return
+      }
+
+      // 2. Direct server API endpoint to send message to evliqlabs@gmail.com
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+
+      if (res.ok) {
+        setStatus('success')
+      } else {
+        setStatus('error')
+      }
     } catch (err) {
-      console.error('EmailJS error:', err)
+      console.error('Contact form submission error:', err)
       setStatus('error')
     }
   }
