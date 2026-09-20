@@ -9,7 +9,7 @@ const footerLinks = {
     { label: 'Home', href: '/' },
     { label: 'About Us', href: '/about' },
     { label: 'Services', href: '/services' },
-    { label: 'Our Work', href: '/work' },
+    { label: 'Our Work', href: '/#featured-work' },
     { label: 'Contact', href: '/contact' },
   ],
   Services: [
@@ -20,7 +20,7 @@ const footerLinks = {
     { label: 'Cloud Solutions', href: '/services' },
   ],
   Resources: [
-    { label: 'Case Studies', href: '/work' },
+    { label: 'Case Studies', href: '/#featured-work' },
     { label: 'Blog', href: '#' },
     { label: 'Privacy Policy', href: '#' },
     { label: 'Terms of Service', href: '#' },

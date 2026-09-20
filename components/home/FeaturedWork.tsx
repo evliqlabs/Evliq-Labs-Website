@@ -1,6 +1,5 @@
 import React from 'react'
-import Link from 'next/link'
-import { ArrowRight, ExternalLink } from 'lucide-react'
+import { ExternalLink } from 'lucide-react'
 import SectionHeader from '@/components/ui/SectionHeader'
 import AnimatedSection from '@/components/ui/AnimatedSection'
 import ProjectsShowcase from '@/components/work/ProjectsShowcase'
@@ -10,22 +9,14 @@ export default function FeaturedWork() {
   return (
     <section id="featured-work" className="section-padding bg-[#ffffff]">
       <div className="container-custom">
-        <AnimatedSection className="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 mb-14">
+        <AnimatedSection className="mb-14">
           <SectionHeader
             eyebrow="Featured Work"
             title="Projects we're"
             titleHighlight="proud of"
             description="A curated selection of our best work. Each project built with precision, craft, and measurable results."
-            align="left"
+            align="center"
           />
-          <Link
-            href="/work"
-            id="featured-work-view-all"
-            className="group flex-shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold gradient-text"
-          >
-            View All 8 Projects
-            <ArrowRight className="w-4 h-4 text-[#1e1e1e] transition-transform duration-300 group-hover:translate-x-1" />
-          </Link>
         </AnimatedSection>
 
         {/* Featured Interactive Showcase: All 8 Projects */}
@@ -44,20 +35,16 @@ export default function FeaturedWork() {
                 All 8 Systems Shipped to Production
               </h3>
             </div>
-            <Link
-              href="/work"
-              className="text-xs font-semibold text-zinc-600 hover:text-[#1e1e1e] flex items-center gap-1"
-            >
-              <span>Explore Filterable Grid</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+            <span className="text-xs font-semibold text-zinc-400 font-mono">
+              Live Systems
+            </span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {projectsData.map((p) => (
-              <Link
+              <a
                 key={p.title}
-                href={p.link ? p.link : "/work"}
+                href={p.link ? p.link : "#featured-work"}
                 target={p.link ? "_blank" : undefined}
                 rel={p.link ? "noopener noreferrer" : undefined}
                 className="group p-3.5 rounded-xl bg-zinc-50 hover:bg-zinc-100 border border-black/5 transition-all flex flex-col justify-between"
@@ -74,7 +61,7 @@ export default function FeaturedWork() {
                   <span>{p.badge ? p.badge : 'Active'}</span>
                   {p.link && <ExternalLink className="w-3 h-3 text-zinc-400 group-hover:text-emerald-600" />}
                 </div>
-              </Link>
+              </a>
             ))}
           </div>
         </AnimatedSection>

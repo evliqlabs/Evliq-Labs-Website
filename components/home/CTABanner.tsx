@@ -49,7 +49,7 @@ export default function CTABanner() {
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
-                  href="/work"
+                  href="/#featured-work"
                   id="cta-view-work"
                   className="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-white/20 text-white/90 text-sm font-medium hover:text-white hover:border-white/40 transition-all duration-200"
                 >
