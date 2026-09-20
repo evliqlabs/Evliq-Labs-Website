@@ -21,16 +21,23 @@ export async function POST(req: Request) {
         to: ['evliqlabs@gmail.com'],
         replyTo: email,
         subject: `[Evliq Labs Inquiry] ${service || 'New Project'} from ${name}`,
+        text: `New Website Contact Inquiry\n\nName: ${name}\nEmail: ${email}\nCompany: ${company || 'N/A'}\nService: ${service || 'General Inquiry'}\n\nMessage:\n${message}`,
         html: `
-          <div style="font-family: Arial, sans-serif; padding: 24px; color: #1e1e1e; max-width: 600px; margin: 0 auto; border: 1px solid #e5e5e7; border-radius: 12px;">
-            <h2 style="color: #22c52e; margin-top: 0;">New Website Contact Inquiry</h2>
-            <p style="font-size: 15px;"><strong>Name:</strong> ${name}</p>
-            <p style="font-size: 15px;"><strong>Email:</strong> <a href="mailto:${email}" style="color: #22c52e;">${email}</a></p>
-            <p style="font-size: 15px;"><strong>Company:</strong> ${company || 'N/A'}</p>
-            <p style="font-size: 15px;"><strong>Service Requested:</strong> ${service || 'General Inquiry'}</p>
-            <hr style="border: 0; border-top: 1px solid #e5e5e7; margin: 20px 0;" />
-            <h3 style="margin-bottom: 10px;">Message / Project Details:</h3>
-            <p style="white-space: pre-wrap; background: #f5f5f7; padding: 16px; border-radius: 8px; font-size: 14px; line-height: 1.6;">${message}</p>
+          <div style="font-family: system-ui, -apple-system, sans-serif; background-color: #0d0f12; padding: 24px; color: #e2e8f0; max-width: 600px; margin: 0 auto; border-radius: 12px; border: 1px solid #1e293b;">
+            <div style="margin-bottom: 20px; border-bottom: 1px solid #1e293b; padding-bottom: 12px;">
+              <div style="font-size: 20px; font-weight: 700; color: #ffffff;">
+                Evliq<span style="color: #22c52e;">Labs</span> Website Inquiry
+              </div>
+            </div>
+            <div style="background-color: #161b22; padding: 18px; border-radius: 10px; border: 1px solid #2d3748;">
+              <p style="margin: 6px 0; font-size: 15px; color: #ffffff;"><strong>Name:</strong> ${name}</p>
+              <p style="margin: 6px 0; font-size: 15px; color: #ffffff;"><strong>Email:</strong> <a href="mailto:${email}" style="color: #22c52e;">${email}</a></p>
+              <p style="margin: 6px 0; font-size: 15px; color: #ffffff;"><strong>Company:</strong> ${company || 'N/A'}</p>
+              <p style="margin: 6px 0; font-size: 15px; color: #ffffff;"><strong>Service Requested:</strong> <span style="color: #22c52e; font-weight: 600;">${service || 'General Inquiry'}</span></p>
+              <hr style="border: 0; border-top: 1px dashed #2d3748; margin: 16px 0;" />
+              <div style="color: #94a3b8; font-size: 12px; font-weight: 600; text-transform: uppercase; margin-bottom: 6px;">Message</div>
+              <div style="background-color: #0d1117; padding: 14px; border-radius: 6px; border-left: 3px solid #22c52e; font-size: 14px; color: #f1f5f9; line-height: 1.6; white-space: pre-wrap;">${message}</div>
+            </div>
           </div>
         `,
       })
