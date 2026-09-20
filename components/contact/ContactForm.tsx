@@ -50,32 +50,20 @@ export default function ContactForm() {
     setStatus('loading')
 
     try {
-      // 1. If EmailJS keys are provided, attempt EmailJS first
-      if (
-        EMAILJS_SERVICE_ID !== 'YOUR_SERVICE_ID' &&
-        EMAILJS_PUBLIC_KEY !== 'YOUR_PUBLIC_KEY'
-      ) {
-        await emailjs.send(
-          EMAILJS_SERVICE_ID,
-          EMAILJS_TEMPLATE_ID,
-          {
-            from_name: form.name,
-            from_email: form.email,
-            company: form.company || 'N/A',
-            service: form.service || 'Not specified',
-            message: form.message,
-            reply_to: form.email,
-          },
-          {
-            publicKey: EMAILJS_PUBLIC_KEY,
-          }
-        )
+      // 1. Primary: Server API endpoint powered by Resend (hello@contact.evliqlabs.com -> evliqlabs@gmail.com)
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+
+      if (res.ok) {
         setStatus('success')
         return
       }
 
-      // 2. Direct client-side Web3Forms dispatch (Guaranteed free email delivery to evliqlabs@gmail.com)
-      const web3Key = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || '5b746816-0e12-4c28-98e3-05fb1b702e53'
+      // 2. Fallback: Direct client-side Web3Forms dispatch
+      const web3Key = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || 'f96e020e-da59-478d-a82f-5c411e693772'
       const web3Res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
@@ -100,18 +88,31 @@ export default function ContactForm() {
         return
       }
 
-      // 3. Fallback to server API endpoint (/api/contact)
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
-      })
-
-      if (res.ok) {
+      // 3. Fallback: EmailJS
+      if (
+        EMAILJS_SERVICE_ID !== 'YOUR_SERVICE_ID' &&
+        EMAILJS_PUBLIC_KEY !== 'YOUR_PUBLIC_KEY'
+      ) {
+        await emailjs.send(
+          EMAILJS_SERVICE_ID,
+          EMAILJS_TEMPLATE_ID,
+          {
+            from_name: form.name,
+            from_email: form.email,
+            company: form.company || 'N/A',
+            service: form.service || 'Not specified',
+            message: form.message,
+            reply_to: form.email,
+          },
+          {
+            publicKey: EMAILJS_PUBLIC_KEY,
+          }
+        )
         setStatus('success')
-      } else {
-        setStatus('error')
+        return
       }
+
+      setStatus('error')
     } catch (err) {
       console.error('Contact form submission error:', err)
       setStatus('error')
