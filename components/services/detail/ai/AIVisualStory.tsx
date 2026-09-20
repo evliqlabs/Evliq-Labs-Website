@@ -9,7 +9,6 @@ import {
   UserCheck,
   Zap,
   FileText,
-  Sparkles,
 } from 'lucide-react'
 
 type WorkflowType = 'support' | 'ocr' | 'leads'
@@ -88,7 +87,7 @@ export default function AIVisualStory() {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>
             <div className="inline-flex items-center gap-2 text-xs font-bold text-emerald-600 uppercase tracking-widest mb-3">
-              <Sparkles className="w-4 h-4" />
+              <FileSearch className="w-4 h-4" />
               Real Business Applications
             </div>
             <h3 className="text-2xl md:text-3xl font-extrabold text-[#1e1e1e] tracking-tight mb-2">

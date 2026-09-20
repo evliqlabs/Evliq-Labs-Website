@@ -9,43 +9,43 @@ const services = [
     slug: 'web-development',
     icon: Code2,
     title: 'Web Development',
-    description: 'High-performance, SEO-optimized web applications engineered to scale. From marketing sites to complex enterprise platforms, we build systems designed to last.',
-    features: ['Next.js, React & TypeScript', 'REST & GraphQL APIs', 'CMS integrations', 'E-commerce platforms', 'Performance optimization', 'SEO-first architecture'],
+    description: 'Custom web applications built from scratch with Next.js, React, and TypeScript. Fast page loads, clean architecture, and direct collaboration with our lead developers.',
+    features: ['Next.js & React Frontend', 'Clean REST & GraphQL APIs', 'Custom Headless CMS', 'E-Commerce Platforms', 'High-Speed Page Loads', 'Zero-Downtime Deployment'],
   },
   {
     slug: 'mobile-apps',
     icon: Smartphone,
     title: 'Mobile App Development',
-    description: 'Cross-platform apps with a genuinely native feel. We ship iOS and Android products built with React Native and Flutter, refined for real-world usage at scale.',
-    features: ['React Native & Flutter', 'iOS & Android', 'Offline-first architecture', 'Push notifications', 'App Store deployment', 'Performance profiling'],
+    description: 'Cross-platform iOS and Android apps built with React Native and Flutter. Smooth 60fps animations, biometric authentication, and offline-first data sync.',
+    features: ['React Native & Flutter', 'iOS App Store & Google Play', 'Offline-First SQLite Sync', 'Push Notifications (FCM/APNs)', 'Camera & Hardware Integrations', 'Real Device Performance'],
   },
   {
     slug: 'ui-ux-design',
     icon: Palette,
     title: 'UI/UX Design',
-    description: 'Design that goes beyond aesthetics to drive results. Our design systems and interfaces are grounded in real user research and built to convert.',
-    features: ['User research & personas', 'Wireframing & prototyping', 'Design systems', 'Figma component libraries', 'Usability testing', 'Brand identity design'],
+    description: 'Interface design grounded in real user workflows. We create clickable Figma prototypes and modular design token libraries that translate 1:1 into production code.',
+    features: ['User Workflows & Wireframes', 'Interactive Figma Prototypes', 'Production Design Tokens', 'Figma to React Parity', 'Accessibility & Contrast', 'Design System Maintenance'],
   },
   {
     slug: 'ai-automation',
     icon: Brain,
     title: 'AI & Automation',
-    description: 'Intelligent systems engineered to give your business a lasting edge. We build custom ML models, LLM integrations, and automated workflows that scale with you.',
-    features: ['LLM integration (GPT, Gemini)', 'Custom ML models', 'Recommendation engines', 'AI-powered chatbots', 'Data pipeline automation', 'Predictive analytics'],
+    description: 'Practical automation that saves real business hours. From invoice PDF extraction into your ERP to 24/7 customer WhatsApp support grounded in your real FAQs.',
+    features: ['Grounded RAG (No Hallucination)', 'Document & Invoice OCR', 'WhatsApp & CRM Bots', 'Automated Lead Qualification', 'Internal Process Automation', 'Human-in-the-Loop Controls'],
   },
   {
     slug: 'cloud-solutions',
     icon: Cloud,
     title: 'Cloud & DevOps',
-    description: 'Resilient, scalable infrastructure that keeps your product fast and always available, backed by robust CI/CD pipelines and proactive monitoring.',
-    features: ['AWS, GCP, Azure', 'Docker & Kubernetes', 'CI/CD pipeline setup', 'Infrastructure as Code', 'Monitoring & alerting', 'Cost optimization'],
+    description: 'Reliable cloud setup on AWS, GCP, and Cloudflare. Automated CI/CD deployments, multi-region caching, and automated backups so your team sleeps peacefully.',
+    features: ['AWS, GCP & Cloudflare', 'Dockerized Microservices', 'Automated GitHub CI/CD', 'Automated Daily Backups', 'Real-Time Health Monitoring', 'Sensible Cloud Cost Control'],
   },
   {
     slug: 'tech-consulting',
     icon: Settings,
     title: 'Tech Consulting',
-    description: 'Senior-level technical strategy to guide architecture, tooling, and roadmap decisions — so you build the right thing, the right way.',
-    features: ['Architecture review', 'Tech stack selection', 'Code & security audits', 'Team augmentation', 'Roadmap planning', 'Vendor evaluation'],
+    description: 'Direct architectural strategy and code reviews from senior engineers. We help founders pick the right stack early so they avoid costly rewrites later.',
+    features: ['Architecture & Tech Stack Review', 'Code Quality & Security Audits', 'Database Schema Planning', 'Legacy Migration Strategy', 'Engineering Team Hiring Advice', 'Pragmatic Scaling Advice'],
   },
 ]
 
@@ -55,10 +55,10 @@ export default function ServicesList() {
       <div className="container-custom">
         <AnimatedSection>
           <SectionHeader
-            eyebrow="Full Service Offering"
-            title="End-to-end"
-            titleHighlight="digital expertise"
-            description="One team, every discipline you need. Every engagement is delivered with the same standard of craft, transparency, and commitment to your outcomes."
+            eyebrow="Our Capabilities"
+            title="What we build"
+            titleHighlight="and how we work"
+            description="We build digital products from the ground up. You work directly with the developers building your software — no middlemen, no corporate fluff."
           />
         </AnimatedSection>
 
@@ -67,13 +67,7 @@ export default function ServicesList() {
             const Icon = service.icon
             return (
               <StaggerItem key={service.title}>
-                <div id={service.slug} className="group relative bg-white rounded-apple-xl border border-black/5 shadow-md hover:border-black/10 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-8 h-full overflow-hidden scroll-mt-28">
-                  {/* Gradient glow on hover */}
-                  <div
-                    className="absolute -top-20 -right-20 w-52 h-52 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-3xl pointer-events-none"
-                    style={{ background: 'linear-gradient(135deg, var(--accent-1), var(--accent-2))' }}
-                  />
-
+                <div id={service.slug} className="group relative bg-white rounded-apple-xl border border-black/5 shadow-sm hover:border-black/15 hover:shadow-md hover:-translate-y-1 transition-all duration-300 p-8 h-full overflow-hidden scroll-mt-28">
                   {/* Index number */}
                   <span className="absolute top-7 right-8 text-xs font-semibold text-zinc-300 tabular-nums">
                     {String(idx + 1).padStart(2, '0')}
@@ -81,10 +75,9 @@ export default function ServicesList() {
 
                   <div className="relative flex items-start gap-5 mb-6">
                     <div
-                      className="flex-shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3"
-                      style={{ background: 'linear-gradient(135deg, #1e1e1e 0%, #3a3a3d 100%)' }}
+                      className="flex-shrink-0 w-12 h-12 rounded-2xl flex items-center justify-center bg-[#1e1e1e] shadow-sm transition-transform duration-200 group-hover:scale-105"
                     >
-                      <Icon className="w-7 h-7 text-white" strokeWidth={2} />
+                      <Icon className="w-6 h-6 text-white" strokeWidth={2} />
                     </div>
                     <div>
                       <h3 className="text-xl font-bold text-[#1e1e1e] mb-2 tracking-tight">{service.title}</h3>

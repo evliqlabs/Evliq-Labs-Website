@@ -69,14 +69,8 @@ export default function ServicesPreview() {
               <StaggerItem key={service.title}>
                 <Link
                   href={`/services/${service.slug}`}
-                  className="group relative block bg-white rounded-apple-xl p-8 border border-black/5 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full overflow-hidden"
+                  className="group relative block bg-white rounded-apple-xl p-8 border border-black/5 shadow-sm hover:shadow-md hover:border-black/15 hover:-translate-y-1 transition-all duration-300 h-full overflow-hidden"
                 >
-                  {/* Gradient glow on hover */}
-                  <div
-                    className="absolute -top-16 -right-16 w-40 h-40 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-2xl pointer-events-none"
-                    style={{ background: 'linear-gradient(135deg, var(--accent-1), var(--accent-2))' }}
-                  />
-
                   {/* Index number */}
                   <span className="absolute top-7 right-8 text-xs font-semibold text-zinc-300 tabular-nums">
                     {String(idx + 1).padStart(2, '0')}
@@ -84,13 +78,12 @@ export default function ServicesPreview() {
 
                   {/* Icon */}
                   <div
-                    className="relative w-12 h-12 rounded-2xl flex items-center justify-center mb-6 shadow-md transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3"
-                    style={{ background: 'linear-gradient(135deg, #1e1e1e 0%, #3a3a3d 100%)' }}
+                    className="relative w-12 h-12 rounded-2xl flex items-center justify-center mb-6 bg-[#1e1e1e] shadow-sm transition-transform duration-200 group-hover:scale-105"
                   >
                     <Icon className="w-5 h-5 text-white" strokeWidth={2} />
                   </div>
 
-                  <h3 className="text-lg font-bold text-[#1e1e1e] mb-2.5 tracking-tight">
+                  <h3 className="text-lg font-bold text-[#1e1e1e] mb-2.5 tracking-tight group-hover:text-black transition-colors">
                     {service.title}
                   </h3>
                   <p className="text-sm text-zinc-600 leading-relaxed mb-4">
@@ -102,16 +95,16 @@ export default function ServicesPreview() {
                     {service.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-600 border border-black/5 group-hover:bg-zinc-200/70 transition-colors"
+                        className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-600 border border-black/5"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
 
-                  {/* Learn more — appears fully on hover */}
-                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold gradient-text opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
-                    Learn more <ArrowRight className="w-3.5 h-3.5" />
+                  {/* Learn more — appears cleanly on hover */}
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1e1e1e] group-hover:text-emerald-600 transition-colors">
+                    Inspect Process & Case Studies <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </span>
                 </Link>
               </StaggerItem>

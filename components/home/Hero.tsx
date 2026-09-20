@@ -44,7 +44,7 @@ export default function Hero() {
             <AnimatePresence mode="wait">
               <motion.span
                 key={wordIdx}
-                className="block whitespace-nowrap leading-[1.5em] gradient-text"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap leading-[1.5em] text-[#1e1e1e]"
                 initial={{ y: "100%", opacity: 0 }}
                 animate={{ y: "0%", opacity: 1 }}
                 exit={{ y: "-100%", opacity: 0 }}
@@ -53,7 +53,8 @@ export default function Hero() {
                   ease: APPLE_EASE,
                 }}
               >
-                {words[wordIdx]}
+                <span>{words[wordIdx]}</span>
+                <span className="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 align-middle mb-1" />
               </motion.span>
             </AnimatePresence>
           </span>
@@ -68,7 +69,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.25, ease: APPLE_EASE }}
         >
-          Evliq Labs is a global digital product studio. We build blazing-fast web applications and AI-powered systems that help ambitious brands scale.
+          Evliq Labs is an independent digital product studio. We design and build custom web platforms, mobile applications, and commerce systems engineered for real-world reliability.
         </motion.p>
 
         {/* CTA Buttons */}

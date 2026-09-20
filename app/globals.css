@@ -23,17 +23,14 @@
   --brand-dark: #000000;
   --brand-light: rgba(30, 30, 30, 0.05);
 
-  /* Accent — used for gradients, links, highlights, focus states */
+  /* Accent — used sparingly for active status & indicators */
   --accent-1: #22c52e;
-  /* indigo */
   --accent-2: #22c52e;
-  /* cyan */
   --accent-3: #22c52e;
-  /* violet, for secondary gradients */
-  --accent-glow: rgba(79, 70, 229, 0.15);
+  --accent-glow: rgba(34, 197, 46, 0.12);
 
   /* Semantic (status, badges, etc.) */
-  --success: #10B981;
+  --success: #22c52e;
   --warning: #F59E0B;
   --danger: #EF4444;
 
@@ -46,13 +43,12 @@
   --surface: #ffffff;
   --surface-raised: #f5f5f7;
 
-  /* Shadows — soft layered depth */
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
-  --shadow-md: 0 4px 20px rgba(0,0,0,0.06);
-  --shadow-lg: 0 12px 32px rgba(0,0,0,0.08);
-  --shadow-xl: 0 20px 60px rgba(0,0,0,0.12);
-  --shadow-brand: 0 4px 20px rgba(30, 30, 30, 0.15);
-  --shadow-accent: 0 8px 28px rgba(79, 70, 229, 0.22);
+  /* Shadows — soft layered natural depth */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.05);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.07);
+  --shadow-xl: 0 20px 60px rgba(0,0,0,0.10);
+  --shadow-brand: 0 4px 20px rgba(30, 30, 30, 0.12);
 
   /* Radii */
   --radius-sm: 8px;
@@ -152,32 +148,23 @@ a { color: inherit; text-decoration: none; }
     letter-spacing: -0.01em;
   }
 
-  /* Primary gradient text — brand-anchored, resolves to accent */
+  /* Brand accent text */
   .gradient-text {
-    background: linear-gradient(135deg, var(--accent-1) 0%, var(--accent-2) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--text);
   }
 
-  /* Alt gradient — for secondary highlights, badges, hover states */
+  /* Alt highlight — clean emerald */
   .gradient-text-alt {
-    background: linear-gradient(135deg, var(--accent-3) 0%, var(--accent-2) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--accent-1);
   }
 
-  /* Brand-to-accent gradient — ties #1e1e1e into the accent system */
+  /* Brand text */
   .gradient-text-brand {
-    background: linear-gradient(135deg, var(--brand) 0%, var(--accent-1) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--brand);
   }
 
   .gradient-bg-accent {
-    background: linear-gradient(135deg, var(--accent-1) 0%, var(--accent-2) 100%);
+    background: var(--brand);
   }
 
   .eyebrow {
@@ -188,16 +175,13 @@ a { color: inherit; text-decoration: none; }
     color: var(--text-secondary);
   }
 
-  /* Small gradient-underline eyebrow, for section tags */
+  /* Section tag eyebrow */
   .eyebrow-accent {
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--accent-1);
   }
 
   .container-custom {
@@ -222,33 +206,21 @@ a { color: inherit; text-decoration: none; }
     transform: translateY(-2px);
   }
 
-  /* Card with a subtle gradient border glow — for featured/highlighted items */
   .apple-card-accent {
-    position: relative;
     background: var(--surface);
     border-radius: var(--radius-xl);
+    border: 1px solid var(--border);
     box-shadow: var(--shadow-md);
-    transition: box-shadow 0.35s var(--ease-apple), transform 0.35s var(--ease-apple);
-  }
-  .apple-card-accent::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1.5px;
-    background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
+    transition: box-shadow 0.35s var(--ease-apple), transform 0.35s var(--ease-apple), border-color 0.35s ease;
   }
   .apple-card-accent:hover {
-    box-shadow: var(--shadow-accent);
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(0, 0, 0, 0.15);
     transform: translateY(-2px);
   }
 
   .nav-glass {
-    background: rgba(255, 255, 255, 0.82);
+    background: rgba(255, 255, 255, 0.88);
     backdrop-filter: saturate(180%) blur(20px);
     -webkit-backdrop-filter: saturate(180%) blur(20px);
     border-bottom: 1px solid rgba(0, 0, 0, 0.06);
@@ -274,11 +246,10 @@ a { color: inherit; text-decoration: none; }
   }
   .btn-apple-primary:hover {
     background: var(--brand-dark);
-    transform: scale(1.02);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
   }
 
-  /* Gradient CTA — for high-emphasis actions (e.g. "Start a Project") */
   .btn-apple-accent {
     display: inline-flex;
     align-items: center;
@@ -286,21 +257,21 @@ a { color: inherit; text-decoration: none; }
     gap: 8px;
     padding: 14px 28px;
     border-radius: 980px;
-    background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+    background: var(--brand);
     color: #ffffff;
     font-size: 0.9375rem;
     font-weight: 600;
     font-family: inherit;
     cursor: pointer;
     border: none;
-    transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
     letter-spacing: -0.01em;
-    box-shadow: var(--shadow-accent);
+    box-shadow: var(--shadow-brand);
   }
   .btn-apple-accent:hover {
-    transform: scale(1.02);
-    filter: brightness(1.06);
-    box-shadow: 0 10px 32px rgba(79, 70, 229, 0.3);
+    background: var(--brand-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
   }
 
   .btn-apple-ghost {

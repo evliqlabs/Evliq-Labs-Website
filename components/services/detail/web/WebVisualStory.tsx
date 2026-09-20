@@ -3,7 +3,6 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
-  Sparkles,
   Layout,
   Layers,
   Code2,
@@ -44,14 +43,14 @@ export default function WebVisualStory() {
       <section className="bg-white rounded-apple-2xl p-8 md:p-12 border border-black/10 shadow-lg">
         <div className="max-w-3xl mb-8">
           <div className="inline-flex items-center gap-2 text-xs font-bold text-emerald-600 uppercase tracking-widest mb-3">
-            <Sparkles className="w-4 h-4" />
-            Stage 01 — Discovery
+            <Layout className="w-4 h-4" />
+            Stage 01 — Discovery & Scope
           </div>
           <h3 className="text-2xl md:text-3xl font-extrabold text-[#1e1e1e] tracking-tight mb-3">
-            Transforming Unstructured Thoughts into a Concrete Product Map
+            Turning Ideas and Requirements into a Structured Plan
           </h3>
           <p className="text-sm md:text-base text-zinc-600 leading-relaxed">
-            Most projects fail when developers write code on vague assumptions. We take your business targets, edge cases, and rough sketches, structuring them into a deterministic technical roadmap.
+            Most software projects fail when teams begin coding on vague assumptions. We take your business goals, user workflows, and technical requirements, turning them into an organized roadmap before writing code.
           </p>
         </div>
 

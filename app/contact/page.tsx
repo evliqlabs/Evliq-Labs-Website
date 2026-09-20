@@ -27,8 +27,7 @@ export default function ContactPage() {
           <AnimatedSection>
             <div className="eyebrow mb-5">Contact Us</div>
             <h1 className="headline-xl text-[#1e1e1e] mb-4">
-              Let&apos;s start a{' '}
-              <span className="gradient-text">conversation</span>
+              Let&apos;s start a conversation
             </h1>
           </AnimatedSection>
         </div>

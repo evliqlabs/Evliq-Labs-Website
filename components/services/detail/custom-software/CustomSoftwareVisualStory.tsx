@@ -11,7 +11,6 @@ import {
   Building,
   TrendingUp,
   AlertTriangle,
-  Sparkles,
 } from 'lucide-react'
 
 type ViewMode = 'before' | 'after'
@@ -28,8 +27,8 @@ export default function CustomSoftwareVisualStory() {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 text-xs font-bold text-emerald-600 uppercase tracking-widest mb-3">
-              <Sparkles className="w-4 h-4" />
-              Real Business Transformation
+              <Building className="w-4 h-4" />
+              Operational Transformation
             </div>
             <h3 className="text-2xl md:text-3xl font-extrabold text-[#1e1e1e] tracking-tight mb-2">
               From Manual Spreadsheet Chaos to Centralized Command

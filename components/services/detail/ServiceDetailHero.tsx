@@ -116,8 +116,8 @@ export default function ServiceDetailHero({ service }: ServiceDetailHeroProps) {
               {/* Header */}
               <div className="flex items-center justify-between border-b border-black/5 pb-4 mb-6">
                 <div>
-                  <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Production Standards</span>
-                  <h2 className="text-base font-bold text-[#1e1e1e]">Verified Engineering Metrics</h2>
+                  <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Engineering Standards</span>
+                  <h2 className="text-base font-bold text-[#1e1e1e]">Studio Delivery Commitments</h2>
                 </div>
                 <div className="w-7 h-7 rounded-full bg-emerald-50 border border-emerald-500/20 flex items-center justify-center text-emerald-600">
                   <CheckCircle2 className="w-4 h-4" />
