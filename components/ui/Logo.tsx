@@ -6,33 +6,27 @@ interface LogoProps {
   variant?: 'dark' | 'white'
   className?: string
   id?: string
-  showText?: boolean
 }
 
 export default function Logo({
   variant = 'dark',
   className,
   id = 'navbar-logo',
-  showText = true,
 }: LogoProps) {
   const isDark = variant === 'dark'
 
   return (
-    <Link href="/" className={clsx('flex items-center gap-2.5 group relative', className)} id={id}>
+    <Link
+      href="/"
+      className={clsx('flex items-center group relative transition-opacity duration-200 hover:opacity-90', className)}
+      id={id}
+      aria-label="Evliq Labs Home"
+    >
       <img
-        src="/logo-icon-nobg.png"
-        alt="Evliq Labs Icon"
-        className={clsx(
-          'w-9 h-9 object-contain transition-transform duration-300 group-hover:scale-105',
-          isDark ? 'brightness-0' : 'brightness-0 invert'
-        )}
+        src={isDark ? '/evliq-brand-dark.png' : '/evliq-brand-white.png'}
+        alt="Evliqlabs"
+        className="h-7 md:h-8 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
       />
-      {showText && (
-        <span className="text-2xl font-bold tracking-tight">
-          <span className={isDark ? 'text-[#1e1e1e]' : 'text-white'}>Evliq</span>
-          <span className={clsx('ml-1.5 font-semibold', isDark ? 'text-zinc-500' : 'text-zinc-300')}>Labs</span>
-        </span>
-      )}
     </Link>
   )
 }
