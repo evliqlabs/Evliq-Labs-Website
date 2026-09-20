@@ -97,12 +97,15 @@ export default function ContactForm() {
           EMAILJS_SERVICE_ID,
           EMAILJS_TEMPLATE_ID,
           {
+            name: form.name,
             from_name: form.name,
+            email: form.email,
             from_email: form.email,
             company: form.company || 'N/A',
-            service: form.service || 'Not specified',
+            service: form.service || 'General Inquiry',
             message: form.message,
             reply_to: form.email,
+            time: new Date().toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }),
           },
           {
             publicKey: EMAILJS_PUBLIC_KEY,
