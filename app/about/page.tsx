@@ -4,12 +4,16 @@ import MissionValues from '@/components/about/MissionValues'
 import CTABanner from '@/components/home/CTABanner'
 
 export const metadata: Metadata = {
-  title: 'About Us | Global Digital Product Studio',
+  title: 'About Us — Global Digital Product Studio | Evliq Labs',
   description:
-    'Learn about Evliq Labs — a global digital product studio. Discover our mission, core values, and engineering approach to building software that drives real business impact.',
+    'Discover Evliq Labs — an independent global digital product studio. Learn about our engineering methodology, team values, and client impact.',
+  alternates: {
+    canonical: 'https://evliqlabs.com/about',
+  },
   openGraph: {
-    title: 'About Us | Evliq Labs — Global Digital Product Studio',
+    title: 'About Us — Global Digital Product Studio | Evliq Labs',
     description: 'Learn about Evliq Labs, our engineering philosophy, and how we help companies worldwide build world-class digital products.',
+    url: 'https://evliqlabs.com/about',
     type: 'website',
   },
 }

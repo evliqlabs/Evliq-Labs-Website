@@ -136,6 +136,62 @@ const jsonLd = {
         'Cloud Infrastructure & DevOps',
       ],
     },
+    {
+      '@type': 'ItemList',
+      '@id': 'https://evliqlabs.com/#sitelinks',
+      'name': 'Evliq Labs Primary Site Navigation',
+      'itemListElement': [
+        {
+          '@type': 'SiteNavigationElement',
+          'position': 1,
+          'name': 'Services',
+          'description': 'Explore custom web development, mobile apps, UI/UX design, and custom AI solutions.',
+          'url': 'https://evliqlabs.com/services',
+        },
+        {
+          '@type': 'SiteNavigationElement',
+          'position': 2,
+          'name': 'Our Work',
+          'description': 'Browse production web apps, enterprise ERP portals, and client case studies.',
+          'url': 'https://evliqlabs.com/work',
+        },
+        {
+          '@type': 'SiteNavigationElement',
+          'position': 3,
+          'name': 'About Us',
+          'description': 'Learn about Evliq Labs global digital product studio, mission, values, and team.',
+          'url': 'https://evliqlabs.com/about',
+        },
+        {
+          '@type': 'SiteNavigationElement',
+          'position': 4,
+          'name': 'Contact Us',
+          'description': 'Contact Evliq Labs in Chicago, USA and Sri Lanka to start your project.',
+          'url': 'https://evliqlabs.com/contact',
+        },
+        {
+          '@type': 'SiteNavigationElement',
+          'position': 5,
+          'name': 'Web Development',
+          'description': 'High-performance Next.js and React web application engineering.',
+          'url': 'https://evliqlabs.com/services/web-development',
+        },
+        {
+          '@type': 'SiteNavigationElement',
+          'position': 6,
+          'name': 'Mobile App Development',
+          'description': 'Native-quality React Native iOS and Android mobile app development.',
+          'url': 'https://evliqlabs.com/services/mobile-app-development',
+        },
+        {
+          '@type': 'SiteNavigationElement',
+          'position': 7,
+          'name': 'AI & Automation',
+          'description': 'Custom AI integrations, LLM workflows, and automated intelligent systems.',
+          'url': 'https://evliqlabs.com/services/ai-automation',
+        },
+      ],
+    },
   ],
 }
 

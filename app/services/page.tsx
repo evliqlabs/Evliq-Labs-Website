@@ -5,12 +5,16 @@ import EngagementModels from '@/components/services/EngagementModels'
 import CTABanner from '@/components/home/CTABanner'
 
 export const metadata: Metadata = {
-  title: 'Services & Engagement Models | Evliq Labs',
+  title: 'Services & Engineering Solutions — Web, Mobile & AI | Evliq Labs',
   description:
-    'Explore Evliq Labs\' full service offering and flexible engagement models: startup MVP sprints, SaaS engineering, mobile apps, and dedicated engineering pods.',
+    'Explore Evliq Labs\' engineering services: custom web development, React Native mobile apps, UI/UX design systems, and custom AI automation.',
+  alternates: {
+    canonical: 'https://evliqlabs.com/services',
+  },
   openGraph: {
-    title: 'Services & Engagement Models - Evliq Labs',
-    description: 'Digital product engineering: rapid startup MVP sprints, SaaS platforms, and dedicated engineering pods.',
+    title: 'Services & Engineering Solutions | Evliq Labs',
+    description: 'Custom software engineering: web applications, mobile apps, UI/UX design, and AI automation.',
+    url: 'https://evliqlabs.com/services',
     type: 'website',
   },
 }
