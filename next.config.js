@@ -11,6 +11,10 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'aceternity.com',
       },
+      {
+        protocol: 'https',
+        hostname: 'cdn.simpleicons.org',
+      },
     ],
   },
   async redirects() {

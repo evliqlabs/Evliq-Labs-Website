@@ -36,6 +36,7 @@ export default function TechStackSection() {
                   alt={tech.name}
                   width={20}
                   height={20}
+                  unoptimized
                   className="w-5 h-5 object-contain transition-transform duration-200 group-hover:scale-110"
                 />
               </div>
