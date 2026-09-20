@@ -70,9 +70,8 @@ export default function ServiceDetailHero({ service }: ServiceDetailHeroProps) {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-500/20 text-emerald-700 text-xs font-semibold tracking-wide uppercase mb-6"
+              className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-500/20 text-emerald-700 text-xs font-semibold tracking-wide uppercase mb-6"
             >
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               {service.eyebrow}
             </motion.div>
 
@@ -218,7 +217,6 @@ export default function ServiceDetailHero({ service }: ServiceDetailHeroProps) {
 
                   {/* Production Status Floating Badge */}
                   <div className="absolute top-3 right-3 flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/15 text-white text-[11px] font-semibold shadow-lg">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                     <span>Shipped System</span>
                     {currentProject?.badge && (
                       <span className="text-emerald-300 font-medium text-[10px] ml-1 pl-1.5 border-l border-white/20">
@@ -261,17 +259,12 @@ export default function ServiceDetailHero({ service }: ServiceDetailHeroProps) {
                     <button
                       key={p.title}
                       onClick={() => setActiveIndex(idx)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap flex items-center gap-1.5 border ${
+                      className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap border ${
                         activeIndex === idx
                           ? 'bg-[#1e1e1e] text-white border-black shadow-sm'
                           : 'bg-zinc-100/80 text-zinc-600 hover:bg-zinc-200/80 border-black/5'
                       }`}
                     >
-                      <span
-                        className={`w-1.5 h-1.5 rounded-full ${
-                          activeIndex === idx ? 'bg-emerald-400' : 'bg-zinc-400'
-                        }`}
-                      />
                       {p.title}
                     </button>
                   ))}

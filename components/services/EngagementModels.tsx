@@ -119,8 +119,7 @@ export default function EngagementModels() {
 
                   {/* Popular badge */}
                   {model.popular && (
-                    <div className="absolute -top-3.5 left-8 bg-[#1e1e1e] text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm flex items-center gap-1.5 z-10">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <div className="absolute -top-3.5 left-8 bg-[#1e1e1e] text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm z-10">
                       Most Requested
                     </div>
                   )}
@@ -207,7 +206,7 @@ export default function EngagementModels() {
         {/* Bottom studio guarantee banner */}
         <div className="mt-14 p-6 rounded-apple-xl bg-[#f5f5f7] border border-black/5 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-3 h-3 rounded-full bg-emerald-500 flex-shrink-0" />
+            <ShieldCheck className="w-4 h-4 text-emerald-600 flex-shrink-0" />
             <p className="text-xs sm:text-sm text-zinc-700 font-medium">
               Every model includes <strong>100% code ownership</strong>, clean GitHub commits, and direct Slack communication with senior engineers.
             </p>

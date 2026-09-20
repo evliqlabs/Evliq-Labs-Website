@@ -166,7 +166,6 @@ export default function SaaSVisualStory() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-black/5 pb-4 mb-5">
             <div>
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
                 <h3 className="text-base font-bold text-[#1e1e1e]">{tenant.name}</h3>
               </div>
               <p className="text-xs font-mono text-zinc-400 mt-0.5">{tenant.subdomain}</p>
@@ -263,7 +262,7 @@ export default function SaaSVisualStory() {
                     {item.name}
                   </span>
                   {isSelected && (
-                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                   )}
                 </div>
                 <div className="flex items-baseline gap-1 mb-1">

@@ -91,11 +91,10 @@ export default function ProjectsShowcase({ limit, idPrefix = 'showcase' }: Proje
                 {/* Category & Badge */}
                 <div className="flex flex-wrap items-center gap-2 mb-6">
                   <span
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-500/30"
+                    className="inline-flex items-center text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-500/30"
                   >
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      {project.category}
-                    </span>
+                    {project.category}
+                  </span>
                     {project.badge && (
                       <span
                         className="inline-flex items-center gap-1 text-[10px] font-semibold px-3 py-1 rounded-full uppercase tracking-wider text-emerald-300 bg-emerald-500/10 border border-emerald-500/20"

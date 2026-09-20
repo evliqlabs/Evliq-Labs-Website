@@ -147,8 +147,7 @@ export default function WebVisualStory() {
                 </div>
               </div>
               <div className="flex gap-2">
-                <span className="px-3 py-1 bg-emerald-50 text-emerald-700 text-xs font-semibold rounded-full border border-emerald-500/20 flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="px-3 py-1 bg-emerald-50 text-emerald-700 text-xs font-semibold rounded-full border border-emerald-500/20">
                   Live Sync (18ms)
                 </span>
                 <button className="px-4 py-1.5 bg-[#1e1e1e] text-white text-xs font-semibold rounded-lg shadow">
@@ -539,16 +538,13 @@ export default function WebVisualStory() {
             Every git commit triggers automated testing, staging URL generation, and atomic global cutovers with zero user downtime.
           </p>
           <div className="space-y-3">
-            <div className="flex items-center gap-3 p-3 bg-zinc-50 rounded-xl text-xs font-mono text-zinc-700">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+            <div className="p-3 bg-zinc-50 rounded-xl text-xs font-mono text-zinc-700">
               1. git push origin main &rarr; Automated unit & lint tests
             </div>
-            <div className="flex items-center gap-3 p-3 bg-zinc-50 rounded-xl text-xs font-mono text-zinc-700">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+            <div className="p-3 bg-zinc-50 rounded-xl text-xs font-mono text-zinc-700">
               2. Isolated staging URL generated for team review
             </div>
-            <div className="flex items-center gap-3 p-3 bg-zinc-50 rounded-xl text-xs font-mono text-zinc-700">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+            <div className="p-3 bg-zinc-50 rounded-xl text-xs font-mono text-zinc-700">
               3. Atomic edge propagation across global PoP nodes
             </div>
           </div>

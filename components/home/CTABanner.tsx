@@ -59,10 +59,10 @@ export default function CTABanner() {
 
               {/* Trust strip */}
               <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 pt-8 border-t border-white/10 text-xs font-medium text-zinc-400">
-                <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> Trusted by clients worldwide</span>
-                <span className="w-1 h-1 rounded-full bg-emerald-500 hidden sm:block" />
+                <span>Trusted by clients worldwide</span>
+                <span className="text-zinc-600 hidden sm:inline">&bull;</span>
                 <span>10+ products shipped</span>
-                <span className="w-1 h-1 rounded-full bg-emerald-500 hidden sm:block" />
+                <span className="text-zinc-600 hidden sm:inline">&bull;</span>
                 <span>Response within 24 hours</span>
               </div>
             </div>

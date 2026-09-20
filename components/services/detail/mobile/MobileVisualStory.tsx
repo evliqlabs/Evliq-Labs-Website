@@ -143,8 +143,8 @@ export default function MobileVisualStory() {
                     >
                       <div className="p-4 bg-white rounded-2xl border border-black/10 shadow-lg space-y-2">
                         <div className="flex items-center justify-between text-[11px] text-zinc-400">
-                          <span className="font-bold text-[#1e1e1e] flex items-center gap-1">
-                            <span className="w-2 h-2 rounded-full bg-emerald-500" /> Evliq Labs
+                          <span className="font-bold text-[#1e1e1e]">
+                            Evliq Labs
                           </span>
                           <span>now</span>
                         </div>

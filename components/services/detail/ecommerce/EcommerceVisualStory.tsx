@@ -139,8 +139,8 @@ export default function EcommerceVisualStory() {
               <div className="lg:col-span-5 bg-white p-6 rounded-2xl border border-black/10 shadow-sm">
                 <div className="flex items-center justify-between border-b border-black/5 pb-3 mb-4 text-xs text-zinc-500">
                   <span className="font-semibold text-[#1e1e1e]">Live Storefront State</span>
-                  <span className="inline-flex items-center gap-1 text-emerald-600 font-semibold">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" /> Verified
+                  <span className="inline-flex items-center text-emerald-600 font-semibold">
+                    Verified
                   </span>
                 </div>
 

@@ -112,8 +112,7 @@ export default function ContactInfo() {
       </div>
 
       {/* Availability indicator */}
-      <div className="flex items-center gap-3 p-4 rounded-xl bg-emerald-50/80 border border-emerald-500/20">
-        <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 flex-shrink-0 animate-pulse" />
+      <div className="p-4 rounded-xl bg-emerald-50/80 border border-emerald-500/20">
         <p className="text-sm text-emerald-950">
           <span className="font-bold text-emerald-900">Currently accepting new projects</span>
           {' '}— response under 24h.

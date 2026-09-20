@@ -3,7 +3,7 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ServicePhase } from '@/lib/servicesData'
-import { CheckCircle2, ChevronDown, Sparkles } from 'lucide-react'
+import { CheckCircle2, ChevronDown } from 'lucide-react'
 
 interface ServiceProcessTimelineProps {
   phases: ServicePhase[]
@@ -16,8 +16,7 @@ export default function ServiceProcessTimeline({ phases }: ServiceProcessTimelin
     <section id="process-story" className="py-20 bg-[#fbfbfd] border-b border-black/5">
       <div className="container-custom">
         <div className="max-w-3xl mx-auto text-center mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-500/20 text-emerald-700 text-xs font-semibold uppercase tracking-wider mb-4">
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-500/20 text-emerald-700 text-xs font-semibold uppercase tracking-wider mb-4">
             The 7-Stage Delivery Roadmap
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#1e1e1e] tracking-tight leading-tight mb-4">
