@@ -5,39 +5,45 @@ import AnimatedSection, { StaggerContainer, StaggerItem } from '@/components/ui/
 
 const services = [
   {
+    slug: 'web-development',
     icon: Code2,
     title: 'Web Development',
     description: 'High-performance, SEO-optimized web applications engineered to scale. From marketing sites to complex enterprise platforms, we build systems designed to last.',
     features: ['Next.js, React & TypeScript', 'REST & GraphQL APIs', 'CMS integrations', 'E-commerce platforms', 'Performance optimization', 'SEO-first architecture'],
   },
   {
+    slug: 'mobile-apps',
     icon: Smartphone,
     title: 'Mobile App Development',
     description: 'Cross-platform apps with a genuinely native feel. We ship iOS and Android products built with React Native and Flutter, refined for real-world usage at scale.',
     features: ['React Native & Flutter', 'iOS & Android', 'Offline-first architecture', 'Push notifications', 'App Store deployment', 'Performance profiling'],
   },
   {
+    slug: 'ui-ux-design',
     icon: Palette,
     title: 'UI/UX Design',
     description: 'Design that goes beyond aesthetics to drive results. Our design systems and interfaces are grounded in real user research and built to convert.',
     features: ['User research & personas', 'Wireframing & prototyping', 'Design systems', 'Figma component libraries', 'Usability testing', 'Brand identity design'],
   },
   {
+    slug: 'ai-automation',
     icon: Brain,
     title: 'AI & Automation',
     description: 'Intelligent systems engineered to give your business a lasting edge. We build custom ML models, LLM integrations, and automated workflows that scale with you.',
     features: ['LLM integration (GPT, Gemini)', 'Custom ML models', 'Recommendation engines', 'AI-powered chatbots', 'Data pipeline automation', 'Predictive analytics'],
   },
   {
+    slug: 'cloud-solutions',
     icon: Cloud,
     title: 'Cloud & DevOps',
     description: 'Resilient, scalable infrastructure that keeps your product fast and always available, backed by robust CI/CD pipelines and proactive monitoring.',
     features: ['AWS, GCP, Azure', 'Docker & Kubernetes', 'CI/CD pipeline setup', 'Infrastructure as Code', 'Monitoring & alerting', 'Cost optimization'],
   },
   {
+    slug: 'tech-consulting',
     icon: Settings,
     title: 'Tech Consulting',
-    description: 'Senior-level technical strategy to guide the right decisions at every stage, whether you are architecting from zero or scaling an existing platform.',
+    description: 'Senior-level technical strategy to guide architecture, tooling, and roadmap decisions — so you build the right thing, the right way.',
     features: ['Architecture review', 'Tech stack selection', 'Code & security audits', 'Team augmentation', 'Roadmap planning', 'Vendor evaluation'],
   },
 ]
@@ -60,7 +66,7 @@ export default function ServicesList() {
             const Icon = service.icon
             return (
               <StaggerItem key={service.title}>
-                <div className="group relative bg-white rounded-apple-xl border border-black/5 shadow-md hover:border-black/10 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-8 h-full overflow-hidden">
+                <div id={service.slug} className="group relative bg-white rounded-apple-xl border border-black/5 shadow-md hover:border-black/10 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-8 h-full overflow-hidden scroll-mt-28">
                   {/* Gradient glow on hover */}
                   <div
                     className="absolute -top-20 -right-20 w-52 h-52 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-3xl pointer-events-none"
