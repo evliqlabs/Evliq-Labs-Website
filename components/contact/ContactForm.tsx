@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { Send, CheckCircle, ChevronDown } from 'lucide-react'
+import { Send, CheckCircle } from 'lucide-react'
 import emailjs from '@emailjs/browser'
 
 const EMAILJS_SERVICE_ID  = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID  ?? 'YOUR_SERVICE_ID'
@@ -132,26 +132,26 @@ export default function ContactForm() {
           placeholder="Your company name" className="input-apple" />
       </div>
 
-      {/* Service */}
+      {/* Service Selection Pills */}
       <div>
-        <label htmlFor="contact-service" className="block text-sm font-semibold text-[#1e1e1e] mb-2">
-          Service <span className="text-zinc-400 font-normal">(optional)</span>
+        <label className="block text-sm font-semibold text-[#1e1e1e] mb-1.5">
+          Select Service <span className="text-zinc-400 font-normal">(optional)</span>
         </label>
-        <div className="relative">
-          <select
-            id="contact-service"
-            name="service"
-            value={form.service}
-            onChange={handleChange}
-            className={[
-              'input-apple w-full appearance-none pr-10 cursor-pointer transition-all duration-200',
-              form.service ? 'text-[#1e1e1e] font-medium' : 'text-zinc-400',
-            ].join(' ')}
-          >
-            <option value="" className="bg-white text-zinc-400">Select a service…</option>
-            {services.map(s => <option key={s} value={s} className="bg-white text-[#1e1e1e]">{s}</option>)}
-          </select>
-          <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
+        <div className="service-selector-grid">
+          {services.map((s) => {
+            const isSelected = form.service === s
+            return (
+              <button
+                type="button"
+                key={s}
+                onClick={() => setForm((prev) => ({ ...prev, service: isSelected ? '' : s }))}
+                className={`service-pill ${isSelected ? 'service-pill-active' : ''}`}
+              >
+                {isSelected && <CheckCircle className="w-4 h-4 text-[#22c52e]" />}
+                {s}
+              </button>
+            )
+          })}
         </div>
       </div>
 
