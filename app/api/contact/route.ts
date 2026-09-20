@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { Resend } from 'resend'
 
 export async function POST(req: Request) {
   try {
@@ -12,40 +13,34 @@ export async function POST(req: Request) {
       )
     }
 
-    // 1. Send via Resend API if key is present
+    // 1. Official Resend SDK dispatch if RESEND_API_KEY is configured
     if (process.env.RESEND_API_KEY) {
-      const res = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-        },
-        body: JSON.stringify({
-          from: 'Evliq Labs Inquiry <onboarding@resend.dev>',
-          to: ['evliqlabs@gmail.com'],
-          reply_to: email,
-          subject: `[Evliq Labs Inquiry] ${service || 'New Project'} from ${name}`,
-          html: `
-            <div style="font-family: Arial, sans-serif; padding: 20px; color: #1e1e1e;">
-              <h2 style="color: #22c52e; margin-bottom: 20px;">New Website Contact Inquiry</h2>
-              <p><strong>Name:</strong> ${name}</p>
-              <p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
-              <p><strong>Company:</strong> ${company || 'N/A'}</p>
-              <p><strong>Service Requested:</strong> ${service || 'General Inquiry'}</p>
-              <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;" />
-              <h3>Message / Project Details:</h3>
-              <p style="white-space: pre-wrap; background: #f5f5f7; padding: 15px; border-radius: 8px;">${message}</p>
-            </div>
-          `,
-        }),
+      const resend = new Resend(process.env.RESEND_API_KEY)
+      const data = await resend.emails.send({
+        from: 'Evliq Labs Inquiry <onboarding@resend.dev>',
+        to: ['evliqlabs@gmail.com'],
+        replyTo: email,
+        subject: `[Evliq Labs Inquiry] ${service || 'New Project'} from ${name}`,
+        html: `
+          <div style="font-family: Arial, sans-serif; padding: 24px; color: #1e1e1e; max-width: 600px; margin: 0 auto; border: 1px solid #e5e5e7; border-radius: 12px;">
+            <h2 style="color: #22c52e; margin-top: 0;">New Website Contact Inquiry</h2>
+            <p style="font-size: 15px;"><strong>Name:</strong> ${name}</p>
+            <p style="font-size: 15px;"><strong>Email:</strong> <a href="mailto:${email}" style="color: #22c52e;">${email}</a></p>
+            <p style="font-size: 15px;"><strong>Company:</strong> ${company || 'N/A'}</p>
+            <p style="font-size: 15px;"><strong>Service Requested:</strong> ${service || 'General Inquiry'}</p>
+            <hr style="border: 0; border-top: 1px solid #e5e5e7; margin: 20px 0;" />
+            <h3 style="margin-bottom: 10px;">Message / Project Details:</h3>
+            <p style="white-space: pre-wrap; background: #f5f5f7; padding: 16px; border-radius: 8px; font-size: 14px; line-height: 1.6;">${message}</p>
+          </div>
+        `,
       })
 
-      if (res.ok) {
-        return NextResponse.json({ success: true, message: 'Message sent via Resend to evliqlabs@gmail.com' })
+      if (data && !data.error) {
+        return NextResponse.json({ success: true, message: 'Message sent via Resend to evliqlabs@gmail.com', data })
       }
     }
 
-    // 2. Direct Web3Forms submission to evliqlabs@gmail.com
+    // 2. Direct Web3Forms submission fallback to evliqlabs@gmail.com
     const web3Key = process.env.WEB3FORMS_ACCESS_KEY || '5b746816-0e12-4c28-98e3-05fb1b702e53'
     const web3Res = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
@@ -70,7 +65,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ success: true, message: 'Message delivered to evliqlabs@gmail.com' })
     }
 
-    // 3. Fallback logging to prevent user-facing failure
+    // 3. Log submission fallback
     console.log('[Evliq Contact Form Submission]', {
       name,
       email,
