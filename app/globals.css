@@ -415,7 +415,7 @@ a { color: inherit; text-decoration: none; }
 .animate-single-row-marquee {
   display: flex;
   width: max-content;
-  animation: singleRowMarquee 42s linear infinite;
+  animation: singleRowMarquee 75s linear infinite;
   will-change: transform;
 }
 
