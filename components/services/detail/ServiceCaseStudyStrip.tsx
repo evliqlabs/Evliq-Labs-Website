@@ -2,6 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { projectsData, Project } from '@/lib/projectsData'
 import { ArrowRight } from 'lucide-react'
 
@@ -55,11 +56,12 @@ export default function ServiceCaseStudyStrip({
               className="group block bg-[#fbfbfd] rounded-apple-xl border border-black/5 overflow-hidden hover:border-black/15 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
             >
               <div className="relative aspect-[16/10] overflow-hidden bg-zinc-100">
-                <img
+                <Image
                   src={project.image}
                   alt={project.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
                 />
                 <span className="absolute top-3 right-3 text-[10px] font-bold px-2.5 py-1 rounded-full bg-black/70 text-white backdrop-blur-md">
                   {project.category}

@@ -1,5 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { clsx } from 'clsx'
 
 interface LogoProps {
@@ -22,9 +23,12 @@ export default function Logo({
       id={id}
       aria-label="Evliq Labs Home"
     >
-      <img
+      <Image
         src={isDark ? '/evliq-brand-dark.png' : '/evliq-brand-white.png'}
         alt="Evliqlabs"
+        width={160}
+        height={36}
+        priority
         className="h-7 md:h-8 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
       />
     </Link>

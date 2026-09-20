@@ -1,4 +1,5 @@
 import React from 'react'
+import Image from 'next/image'
 import SectionHeader from '@/components/ui/SectionHeader'
 import AnimatedSection from '@/components/ui/AnimatedSection'
 import { allTechnologies } from '@/lib/allTechnologies'
@@ -30,11 +31,12 @@ export default function TechStackSection() {
               className="flex items-center gap-3 px-5 py-2.5 rounded-full bg-white border border-black/10 shadow-sm hover:border-emerald-500/60 hover:shadow-md hover:scale-105 transition-all duration-200 shrink-0 group cursor-default"
             >
               <div className="w-6 h-6 flex items-center justify-center shrink-0">
-                <img
+                <Image
                   src={tech.src}
                   alt={tech.name}
+                  width={20}
+                  height={20}
                   className="w-5 h-5 object-contain transition-transform duration-200 group-hover:scale-110"
-                  loading="lazy"
                 />
               </div>
               <span className="font-bold text-sm text-[#1e1e1e] tracking-tight whitespace-nowrap group-hover:text-emerald-600 transition-colors">

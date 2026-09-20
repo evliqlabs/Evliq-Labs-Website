@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { ArrowRight, ExternalLink, Trophy, ChevronLeft, ChevronRight } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 
@@ -158,9 +159,11 @@ export default function ProjectsShowcase({ limit, idPrefix = 'showcase' }: Proje
                 </div>
                 {/* Image */}
                 <div className="relative w-full h-[calc(100%-44px)] overflow-hidden bg-[#18181a]">
-                  <img
+                  <Image
                     src={project.image}
                     alt={project.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
                     className="w-full h-full object-cover object-top transition-transform duration-700 ease-out hover:scale-105"
                   />
                   <div
