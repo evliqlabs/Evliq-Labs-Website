@@ -113,7 +113,7 @@ export default function Footer() {
             <div className="flex items-center gap-2">
               <MapPin className="w-4 h-4 text-zinc-300 flex-shrink-0" />
               <span>Chicago, IL, USA 🇺🇸</span>
-              <a href="https://wa.me/19542038226" target="_blank" rel="noopener noreferrer" className="ml-1 text-[#10B981] hover:underline flex items-center gap-1 font-semibold">
+              <a href="https://wa.me/19542038226" target="_blank" rel="noopener noreferrer" className="ml-1 text-[#22c52e] hover:underline flex items-center gap-1 font-semibold">
                 <FaWhatsapp className="w-3.5 h-3.5" /> +1 (954) 203-8226
               </a>
             </div>
@@ -121,7 +121,7 @@ export default function Footer() {
             <div className="flex items-center gap-2">
               <MapPin className="w-4 h-4 text-zinc-300 flex-shrink-0" />
               <span>Beruwala, Sri Lanka 🇱🇰</span>
-              <a href="https://wa.me/94757303823" target="_blank" rel="noopener noreferrer" className="ml-1 text-[#10B981] hover:underline flex items-center gap-1 font-semibold">
+              <a href="https://wa.me/94757303823" target="_blank" rel="noopener noreferrer" className="ml-1 text-[#22c52e] hover:underline flex items-center gap-1 font-semibold">
                 <FaWhatsapp className="w-3.5 h-3.5" /> +94 75 730 3823
               </a>
             </div>

@@ -76,7 +76,7 @@ export default function ContactPage() {
                 <div>
                   <div className="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-1">USA Office 🇺🇸</div>
                   <div className="text-sm font-bold text-[#1e1e1e] mb-1">2737 W Arthur Ave, Chicago, IL 60645</div>
-                  <a href="https://wa.me/19542038226" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#10B981] hover:underline">
+                  <a href="https://wa.me/19542038226" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#22c52e] hover:underline">
                     <FaWhatsapp className="w-3.5 h-3.5" /> +1 (954) 203-8226
                   </a>
                 </div>
@@ -90,7 +90,7 @@ export default function ContactPage() {
                 <div>
                   <div className="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-1">Sri Lanka Office 🇱🇰</div>
                   <div className="text-sm font-bold text-[#1e1e1e] mb-1">Beruwala, Sri Lanka</div>
-                  <a href="https://wa.me/94757303823" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#10B981] hover:underline">
+                  <a href="https://wa.me/94757303823" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#22c52e] hover:underline">
                     <FaWhatsapp className="w-3.5 h-3.5" /> +94 75 730 3823
                   </a>
                 </div>
