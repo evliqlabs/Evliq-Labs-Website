@@ -669,10 +669,199 @@ export const servicesData: Record<string, ServiceDetailData> = {
         answer:
           'We recommend the right tool for your specific scale: Cloudflare + Vercel for fast web applications, and AWS or Google Cloud for custom backend databases and AI microservices.',
       },
+    ],
+  },
+  'mvp-development': {
+    slug: 'mvp-development',
+    title: 'MVP Development for Startups',
+    eyebrow: 'Rapid Founder-to-Market Sprint',
+    tagline: 'Turn your concept into a working, investor-ready digital product in 4 to 6 weeks.',
+    description:
+      'We help early-stage founders and corporate innovators launch high-impact Minimum Viable Products without overbuilding or burning runway. From clickable Figma prototypes to production-ready web and mobile apps with clean code ownership.',
+    metrics: [
+      { label: 'Time to Market', value: '4-6 Wks', detail: 'From kickoff to production launch' },
+      { label: 'Weekly Demos', value: 'Every Fri', detail: 'Working software preview every week' },
+      { label: 'Code Ownership', value: '100%', detail: 'Full IP transfer to your private repo' },
+    ],
+    technologies: ['Next.js 15', 'React Native', 'TypeScript', 'Supabase', 'PostgreSQL', 'Tailwind CSS', 'Stripe', 'Vercel'],
+    relatedProjects: ['kit-culture', 'late90s', 'logicpath'],
+    phases: [
       {
-        question: 'Can you help us reduce our existing monthly AWS cloud bill?',
+        number: '01',
+        title: 'Scope Trimming & Killer Feature',
+        subtitle: 'Ruthlessly cutting nice-to-haves to protect your launch date',
+        description:
+          'Most startup founders run out of money because they try to build 20 features before launching. We sit down with you to identify the 1 core value proposition your initial users will pay for, eliminating secondary complexity.',
+        deliverables: ['Lean MVP Scope Matrix', 'User Journey Workflow', 'Technical Stack Recommendation', '4-Week Sprint Schedule'],
+        clientOutcome: 'Crystal clarity on exactly what is being built to launch within budget and on time.',
+      },
+      {
+        number: '02',
+        title: 'Clickable Prototype in Figma',
+        subtitle: 'Test your product before writing a single line of backend code',
+        description:
+          'We design an interactive prototype that you can click through directly on your phone or laptop. Use this to conduct early customer discovery interviews or pitch angel investors.',
+        deliverables: ['Clickable Figma Prototype', 'Component Style System', 'Desktop & Mobile UI Views', 'Investor Deck Screen Exports'],
+        clientOutcome: 'A visually stunning product demonstration that gets early users and investors excited.',
+      },
+      {
+        number: '03',
+        title: 'Lean Data & Auth Architecture',
+        subtitle: 'Foundational backend setup designed for rapid feature delivery',
+        description:
+          'We configure Supabase or PostgreSQL with strict security policies, social logins (Google/Apple), and clean schemas. No fragile no-code workarounds — genuine production software from day one.',
+        deliverables: ['Relational Database Schema', 'Social & Magic Link Auth', 'Row-Level Security (RLS)', 'Automated Migrations'],
+        clientOutcome: 'A rock-solid backend foundation that won’t need to be rewritten after your seed round.',
+      },
+      {
+        number: '04',
+        title: 'Core Feature Build & Weekly Demos',
+        subtitle: 'Writing clean TypeScript and shipping working software every 5 days',
+        description:
+          'We build your product iteratively. Every Friday, we deliver a working preview URL and demo recording so you can test new features on real devices and give immediate feedback.',
+        deliverables: ['Weekly Working Staging URLs', 'Strictly Typed Codebase', 'Fast Responsive UI', 'Asynchronous Slack Updates'],
+        clientOutcome: 'Complete transparency into progress with zero radio silence or surprise delays.',
+      },
+      {
+        number: '05',
+        title: 'Onboarding & Stripe Monetization',
+        subtitle: 'Setting up frictionless signups and real payment capture',
+        description:
+          'We integrate Stripe Checkout or Customer Portal so you can start charging users immediately. We build a clean 2-step onboarding flow that guides first-time users to their "aha!" moment.',
+        deliverables: ['Stripe Checkout Integration', 'Frictionless Onboarding Flow', 'Transactional Email Setup', 'Customer Webhook Handlers'],
+        clientOutcome: 'The ability to monetize your product and collect customer revenue on day one.',
+      },
+      {
+        number: '06',
+        title: 'Production Deployment & Analytics',
+        subtitle: 'Going live on custom domain with error monitoring and event tracking',
+        description:
+          'We deploy your MVP to Vercel and Cloudflare, connect your custom domain, set up PostHog or Google Analytics, and ensure Sentry error reporting catches any edge case immediately.',
+        deliverables: ['Domain Cutover & SSL Setup', 'PostHog / Mixpanel Analytics', 'Sentry Real-Time Error Alerting', 'App Store / Play Store Build'],
+        clientOutcome: 'A live, publicly accessible product tracking user conversions in real time.',
+      },
+      {
+        number: '07',
+        title: 'Post-Launch Handover & Iteration',
+        subtitle: 'Full codebase transfer and data-driven feature planning',
+        description:
+          'You own 100% of the intellectual property, clean GitHub repository, and documentation. We review real user behavior data with you to prioritize features for your V2 sprint.',
+        deliverables: ['100% Code & IP Transfer', 'Architecture & Deployment Documentation', 'User Analytics Review', 'V2 Roadmap Recommendations'],
+        clientOutcome: 'Complete independence with full code ownership and a clear path toward product-market fit.',
+      },
+    ],
+    faq: [
+      {
+        question: 'How fast can you actually launch an MVP?',
         answer:
-          'Yes. Our audits regularly reduce cloud bills by 25% to 40% by right-sizing compute instances, eliminating idle resources, and optimizing caching.',
+          'Our standard MVP sprint runs 4 to 6 weeks. By focusing ruthlessly on the core value loop and leveraging modern frameworks like Next.js and Supabase, we ship production-grade software without cutting engineering corners.',
+      },
+      {
+        question: 'Do I own the intellectual property and source code?',
+        answer:
+          'Yes, 100%. All code, designs, and database migrations belong entirely to you from day one. We deliver clean commits directly into your private GitHub organization.',
+      },
+      {
+        question: 'What happens if we need changes or more features after launch?',
+        answer:
+          'Every MVP includes a post-launch hypercare period. After that, you can either transition to our monthly engineering pod, retain us for targeted sprints, or hand the documented codebase over to your in-house hires.',
+      },
+    ],
+  },
+  'saas-development': {
+    slug: 'saas-development',
+    title: 'SaaS Application Development',
+    eyebrow: 'Multi-Tenant Software Engineering',
+    tagline: 'Enterprise-grade SaaS platforms built for recurring revenue, high security, and effortless scaling.',
+    description:
+      'We design and engineer modern B2B and B2C software-as-a-service applications. Featuring isolated multi-tenant data architecture, automated Stripe subscription billing, granular team permissions, and real-time event analytics.',
+    metrics: [
+      { label: 'Multi-Tenancy', value: 'Isolated', detail: 'Strict workspace data boundaries' },
+      { label: 'Billing Engine', value: 'Stripe', detail: 'Customer portal, tiers & webhooks' },
+      { label: 'Access Control', value: 'RBAC', detail: 'Role-based permissions & audit trails' },
+    ],
+    technologies: ['Next.js 15', 'TypeScript', 'Node.js', 'PostgreSQL', 'Redis', 'Stripe Billing', 'Docker', 'AWS', 'Tailwind CSS'],
+    relatedProjects: ['mazagems', 'logicpath', 'kit-culture'],
+    phases: [
+      {
+        number: '01',
+        title: 'Multi-Tenant Architecture & Data Isolation',
+        subtitle: 'Designing foolproof organizational boundaries and schema structure',
+        description:
+          'We architect your data layer with strict organization/workspace scoping. We choose between schema-level isolation or row-level tenant keys based on your enterprise compliance requirements.',
+        deliverables: ['Tenant Isolation Schema Model', 'Data Entity Relationship Diagram', 'API Boundary Documentation', 'Security Threat Model'],
+        clientOutcome: 'Zero risk of customer data leakage between tenants, ready for enterprise audits.',
+      },
+      {
+        number: '02',
+        title: 'Design System & High-Density Dashboard',
+        subtitle: 'Crafting responsive, data-dense interfaces users love working in all day',
+        description:
+          'We design an intuitive interface that balances information density with visual clarity. Filterable data tables, fast search, modal flows, and responsive mobile controls.',
+        deliverables: ['Figma SaaS Component Library', 'Dashboard & Table Layouts', 'Dark/Light Theme System', 'User Workflow Wireframes'],
+        clientOutcome: 'A polished, professional web app that looks and feels like Linear, Stripe, or Notion.',
+      },
+      {
+        number: '03',
+        title: 'Authentication & Role-Based Permissions (RBAC)',
+        subtitle: 'Team invites, role permissions, and enterprise SSO compatibility',
+        description:
+          'We implement granular permissions allowing organization owners to invite team members with specific roles: Owner, Admin, Editor, and Viewer, complete with audit logs.',
+        deliverables: ['Team Invitation Flow', 'RBAC Middleware & Policy Matrix', 'Magic Link & Google/GitHub SSO', 'Session Security & Token Rotation'],
+        clientOutcome: 'Frictionless team collaboration with enterprise-grade permission security.',
+      },
+      {
+        number: '04',
+        title: 'Core SaaS Logic & Background Queues',
+        subtitle: 'Building the workflows, async jobs, and integrations your customers rely on',
+        description:
+          'We build your product features with typed APIs and asynchronous worker queues (Redis / BullMQ / Inngest) so intensive jobs run smoothly without freezing the user experience.',
+        deliverables: ['High-Performance Server Actions & APIs', 'Async Worker Queue Processing', 'Third-Party Webhook Handlers', 'Automated Integration Tests'],
+        clientOutcome: 'Instant UI response times even during heavy background data processing.',
+      },
+      {
+        number: '05',
+        title: 'Stripe Billing & Subscription Lifecycle',
+        subtitle: 'Tiered pricing, recurring payments, usage limits, and customer self-service',
+        description:
+          'We build an automated monetization engine with Stripe. Tiered plans, annual discounts, per-seat pricing, automated proration on upgrades, and self-serve invoice downloads.',
+        deliverables: ['Stripe Checkout & Billing Portal', 'Feature Entitlement Middleware', 'Webhook Idempotency Layer', 'Automated Failed Payment Dunning'],
+        clientOutcome: 'Automated recurring subscription revenue with zero manual billing headaches.',
+      },
+      {
+        number: '06',
+        title: 'Security Auditing, Rate Limiting & Load Testing',
+        subtitle: 'Hardening the platform against DDoS, brute force, and heavy concurrent load',
+        description:
+          'We test API throughput, configure Redis rate limiting on endpoints, sanitize inputs against SQL injection / XSS, and perform penetration tests to ensure enterprise readiness.',
+        deliverables: ['Load Testing Benchmarks', 'Redis API Rate Limiting', 'OWASP Top 10 Security Audit', 'Database Query Optimization'],
+        clientOutcome: 'Peace of mind that your platform stays fast and secure during unexpected traffic spikes.',
+      },
+      {
+        number: '07',
+        title: 'Zero-Downtime Deployment & Observability',
+        subtitle: 'Automated CI/CD, telemetry, and proactive error alert pipelines',
+        description:
+          'We set up automated GitHub Actions pipelines with zero-downtime database migrations, Sentry error tracking, and custom Datadog/CloudWatch metrics to monitor active tenant health.',
+        deliverables: ['Zero-Downtime CI/CD Runbook', 'Sentry Real-Time Error Alerting', 'Performance & Uptime Telemetry', 'Comprehensive API Documentation'],
+        clientOutcome: 'A production-grade SaaS operating at 99.9% uptime with full operational visibility.',
+      },
+    ],
+    faq: [
+      {
+        question: 'How do you ensure data isolation between different client organizations?',
+        answer:
+          'We implement strict workspace-scoped relational data queries, enforced via database Row-Level Security (RLS) and middleware authorization guards. No tenant can ever read or mutate data belonging to another tenant.',
+      },
+      {
+        question: 'Can you handle complex pricing models like usage-based or per-seat billing?',
+        answer:
+          'Yes. We have implemented standard flat-rate tiers, seat-based licensing, and metered usage billing with Stripe webhooks and event meters.',
+      },
+      {
+        question: 'Can this architecture scale to tens of thousands of active daily users?',
+        answer:
+          'Absolutely. We build with stateless Next.js edge runtimes, connection-pooled PostgreSQL (PgBouncer/Neon/Supabase), Redis caching, and async job queues that horizontally scale automatically.',
       },
     ],
   },
@@ -692,6 +881,12 @@ export function getServiceBySlug(slug: string): ServiceDetailData | undefined {
     'cloud': 'cloud-solutions',
     'devops': 'cloud-solutions',
     'design': 'ui-ux-design',
+    'mvp': 'mvp-development',
+    'startup-mvp': 'mvp-development',
+    'mvp-development-startups': 'mvp-development',
+    'saas': 'saas-development',
+    'saas-apps': 'saas-development',
+    'saas-application-development': 'saas-development',
   };
 
   const resolved = aliasMap[slug];

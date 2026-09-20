@@ -1,15 +1,16 @@
 import type { Metadata } from 'next'
 import ServicesHero from '@/components/services/ServicesHero'
 import ServicesList from '@/components/services/ServicesList'
+import EngagementModels from '@/components/services/EngagementModels'
 import CTABanner from '@/components/home/CTABanner'
 
 export const metadata: Metadata = {
-  title: 'Services | Web Development, Mobile Apps & AI Solutions',
+  title: 'Services & Engagement Models | Evliq Labs',
   description:
-    'Explore Evliq Labs\' full service offering: high-performance web development, mobile app engineering, UI/UX design systems, AI/ML automation, and cloud DevOps.',
+    'Explore Evliq Labs\' full service offering and flexible engagement models: startup MVP sprints, SaaS engineering, mobile apps, and dedicated engineering pods.',
   openGraph: {
-    title: 'Services | Web Development, Mobile Apps & AI Solutions - Evliq Labs',
-    description: 'Full-spectrum digital product engineering: web apps, mobile apps, UI/UX design systems, and AI automation for global companies.',
+    title: 'Services & Engagement Models - Evliq Labs',
+    description: 'Digital product engineering: rapid startup MVP sprints, SaaS platforms, and dedicated engineering pods.',
     type: 'website',
   },
 }
@@ -19,6 +20,7 @@ export default function ServicesPage() {
     <>
       <ServicesHero />
       <ServicesList />
+      <EngagementModels />
       <CTABanner />
     </>
   )

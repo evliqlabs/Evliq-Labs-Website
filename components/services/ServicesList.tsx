@@ -1,10 +1,24 @@
 import React from 'react'
 import Link from 'next/link'
-import { Code2, Smartphone, Palette, Brain, Cloud, Settings, CheckCircle } from 'lucide-react'
+import { Code2, Smartphone, Palette, Brain, Cloud, Settings, CheckCircle, Rocket, Layers } from 'lucide-react'
 import SectionHeader from '@/components/ui/SectionHeader'
 import AnimatedSection, { StaggerContainer, StaggerItem } from '@/components/ui/AnimatedSection'
 
 const services = [
+  {
+    slug: 'mvp-development',
+    icon: Rocket,
+    title: 'MVP Development for Startups',
+    description: 'Rapid 4-to-6 week sprints taking your product from concept to an investor-ready, revenue-capturing digital product with clean GitHub code ownership.',
+    features: ['4-6 Week Launch Sprint', 'Clickable Figma Prototype', 'Supabase & PostgreSQL', 'Stripe Monetization & Portals', 'Direct Senior Dev Slack Access', '100% Code & IP Transfer'],
+  },
+  {
+    slug: 'saas-development',
+    icon: Layers,
+    title: 'SaaS Application Development',
+    description: 'Multi-tenant web applications engineered for recurring revenue, isolated workspace data security, subscription billing, and granular team permissions.',
+    features: ['Multi-Tenant Data Isolation', 'Automated Stripe Subscriptions', 'Granular RBAC Permissions', 'Async Background Queues', 'Redis Edge Rate Limiting', 'SOC2-Ready Audit Logging'],
+  },
   {
     slug: 'web-development',
     icon: Code2,

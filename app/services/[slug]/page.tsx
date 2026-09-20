@@ -16,6 +16,8 @@ import CustomSoftwareVisualStory from '@/components/services/detail/custom-softw
 import AIVisualStory from '@/components/services/detail/ai/AIVisualStory'
 import UIUXVisualStory from '@/components/services/detail/ui-ux/UIUXVisualStory'
 import CloudVisualStory from '@/components/services/detail/cloud/CloudVisualStory'
+import MVPVisualStory from '@/components/services/detail/mvp/MVPVisualStory'
+import SaaSVisualStory from '@/components/services/detail/saas/SaaSVisualStory'
 
 interface ServicePageProps {
   params: { slug: string }
@@ -33,6 +35,10 @@ export async function generateStaticParams() {
     'ai-automation',
     'ui-ux-design',
     'cloud-solutions',
+    'mvp-development',
+    'mvp',
+    'saas-development',
+    'saas',
   ]
   return aliases.map((slug) => ({ slug }))
 }
@@ -78,6 +84,8 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
         {resolvedSlug === 'ai-automation' && <AIVisualStory />}
         {resolvedSlug === 'ui-ux-design' && <UIUXVisualStory />}
         {resolvedSlug === 'cloud-solutions' && <CloudVisualStory />}
+        {resolvedSlug === 'mvp-development' && <MVPVisualStory />}
+        {resolvedSlug === 'saas-development' && <SaaSVisualStory />}
       </div>
 
       {/* 3. 7-Stage Chronological Delivery Roadmap */}
