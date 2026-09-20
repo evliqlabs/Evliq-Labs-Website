@@ -154,7 +154,7 @@ export default function AIVisualStory() {
 
                 <div className="p-5 rounded-xl bg-zinc-950 text-emerald-400 font-mono text-xs overflow-x-auto shadow-2xl border border-zinc-800">
                   <div className="text-zinc-500 pb-2 mb-2 border-b border-zinc-850">
-                    // Extracted Verified JSON Payload
+                    {/* Extracted Verified JSON Payload */}
                   </div>
                   <pre>{`{
   "gem_type": "Natural Blue Sapphire",
@@ -183,7 +183,7 @@ export default function AIVisualStory() {
                   </span>
                   <h4 className="text-xl font-bold text-[#1e1e1e]">Multi-Language RAG Grounding</h4>
                   <p className="text-xs text-zinc-600 leading-relaxed">
-                    An overseas buyer asks in Arabic about export shipping permits and customs tariffs. The AI answers strictly from your company’s export document database.
+                    An overseas buyer asks in Arabic about export shipping permits and customs tariffs. The AI answers strictly from your company&apos;s export document database.
                   </p>
                   <div className="text-[11px] font-semibold text-emerald-700 flex items-center gap-1.5">
                     <ShieldCheck className="w-4 h-4 text-emerald-500" />
@@ -193,11 +193,11 @@ export default function AIVisualStory() {
 
                 <div className="p-5 rounded-2xl bg-white border border-black/10 shadow-md space-y-3">
                   <div className="p-3 rounded-xl bg-zinc-100 text-xs text-zinc-700 max-w-[85%]">
-                    "Do you provide insured DHL courier shipping to Zurich with Swiss customs documentation?"
+                    &quot;Do you provide insured DHL courier shipping to Zurich with Swiss customs documentation?&quot;
                   </div>
                   <div className="p-3 rounded-xl bg-emerald-50 text-xs text-emerald-950 max-w-[85%] ml-auto border border-emerald-500/20 space-y-1">
                     <p>
-                      "Yes! All gem parcels over $2,000 USD are dispatched with 100% Lloyd's of London transit insurance via DHL Express with formal Swiss Carnet export papers included."
+                      &quot;Yes! All gem parcels over $2,000 USD are dispatched with 100% Lloyd&apos;s of London transit insurance via DHL Express with formal Swiss Carnet export papers included.&quot;
                     </p>
                     <span className="text-[10px] text-emerald-700 font-mono block pt-1">
                       Source: Shipping_Policies_2024.pdf (p. 4)

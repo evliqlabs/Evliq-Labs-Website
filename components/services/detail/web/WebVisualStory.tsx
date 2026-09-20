@@ -61,15 +61,15 @@ export default function WebVisualStory() {
             <div className="space-y-2.5">
               <div className="p-3 bg-white rounded-xl border border-black/5 text-xs text-zinc-600 shadow-sm flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-amber-400" />
-                "We need instant B2B quotation approvals"
+                &quot;We need instant B2B quotation approvals&quot;
               </div>
               <div className="p-3 bg-white rounded-xl border border-black/5 text-xs text-zinc-600 shadow-sm flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-amber-400" />
-                "Must load fast for Dubai & US buyers"
+                &quot;Must load fast for Dubai &amp; US buyers&quot;
               </div>
               <div className="p-3 bg-white rounded-xl border border-black/5 text-xs text-zinc-600 shadow-sm flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-amber-400" />
-                "Connect to our inventory database"
+                &quot;Connect to our inventory database&quot;
               </div>
             </div>
           </div>

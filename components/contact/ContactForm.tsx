@@ -63,7 +63,7 @@ export default function ContactForm() {
         </div>
         <h3 className="text-2xl font-bold text-[#1e1e1e] mb-3">Message sent!</h3>
         <p className="text-zinc-600 max-w-xs leading-relaxed text-sm">
-          Thanks for reaching out. We'll get back to you within 24 hours at{' '}
+          Thanks for reaching out. We&apos;ll get back to you within 24 hours at{' '}
           <span className="font-semibold text-[#1e1e1e]">{form.email}</span>.
         </p>
         <button

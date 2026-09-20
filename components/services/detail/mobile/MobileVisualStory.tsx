@@ -31,7 +31,7 @@ export default function MobileVisualStory() {
             Click Device Capabilities to Preview Mobile Interaction in Real Time
           </h3>
           <p className="text-sm md:text-base text-zinc-600 leading-relaxed">
-            We don't build sluggish web wrappers. We engineer true 60 FPS mobile apps with direct access to native phone hardware, biometrics, and local storage.
+            We don&apos;t build sluggish web wrappers. We engineer true 60 FPS mobile apps with direct access to native phone hardware, biometrics, and local storage.
           </p>
         </div>
 
