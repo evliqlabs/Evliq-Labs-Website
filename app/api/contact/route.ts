@@ -17,7 +17,7 @@ export async function POST(req: Request) {
     if (process.env.RESEND_API_KEY) {
       const resend = new Resend(process.env.RESEND_API_KEY)
       const data = await resend.emails.send({
-        from: 'Evliq Labs Inquiry <onboarding@resend.dev>',
+        from: 'Evliq Labs <hello@contact.evliqlabs.com>',
         to: ['evliqlabs@gmail.com'],
         replyTo: email,
         subject: `[Evliq Labs Inquiry] ${service || 'New Project'} from ${name}`,
