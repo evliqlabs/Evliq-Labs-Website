@@ -52,14 +52,14 @@ export default function MissionValues() {
             const Icon = item.icon
             return (
               <StaggerItem key={item.title}>
-                <div className="bg-white rounded-apple-xl border border-black/5 p-8 h-full shadow-sm hover:border-black/15 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
-                  <div className="w-12 h-12 rounded-2xl bg-[#1e1e1e] flex items-center justify-center mb-6 shadow-sm">
+                <div className="group bg-white rounded-apple-xl border border-black/5 p-8 h-full shadow-sm hover:border-emerald-500/30 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                  <div className="w-12 h-12 rounded-2xl bg-[#1e1e1e] group-hover:bg-gradient-to-br group-hover:from-emerald-500 group-hover:to-emerald-600 flex items-center justify-center mb-6 shadow-sm transition-all duration-300 group-hover:scale-105 group-hover:rotate-3">
                     <Icon className="w-6 h-6 text-white" strokeWidth={2} />
                   </div>
                   <span className="text-xs font-semibold text-emerald-600 uppercase tracking-wider block mb-1.5">
                     {item.subtitle}
                   </span>
-                  <h3 className="text-xl font-bold text-[#1e1e1e] mb-3 tracking-tight">{item.title}</h3>
+                  <h3 className="text-xl font-bold text-[#1e1e1e] mb-3 tracking-tight group-hover:text-emerald-950 transition-colors">{item.title}</h3>
                   <p className="text-sm text-zinc-600 leading-relaxed">{item.description}</p>
                 </div>
               </StaggerItem>

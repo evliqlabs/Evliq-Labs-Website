@@ -37,22 +37,23 @@ export default function ContactInfo() {
       </div>
 
       {/* Email & Hours */}
+      {/* Email & Hours */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div className="flex items-start gap-4 p-5 rounded-apple-xl bg-white border border-black/5 shadow-sm">
-          <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-[#1e1e1e] flex items-center justify-center shadow-sm">
+        <div className="flex items-start gap-4 p-5 rounded-apple-xl bg-white border border-black/5 hover:border-emerald-500/25 shadow-sm transition-all duration-200">
+          <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600 text-white flex items-center justify-center shadow-sm">
             <Mail className="w-5 h-5 text-white" />
           </div>
           <div>
             <div className="text-xs text-zinc-500 font-semibold uppercase tracking-wider mb-0.5">Email Us</div>
-            <a href="mailto:evliqlabs@gmail.com" className="font-semibold text-[#1e1e1e] hover:underline transition-colors text-sm">
+            <a href="mailto:evliqlabs@gmail.com" className="font-semibold text-[#1e1e1e] hover:text-emerald-600 hover:underline transition-colors text-sm">
               evliqlabs@gmail.com
             </a>
             <div className="text-xs text-zinc-500 mt-0.5">Reply within 24 hours</div>
           </div>
         </div>
 
-        <div className="flex items-start gap-4 p-5 rounded-apple-xl bg-white border border-black/5 shadow-sm">
-          <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-[#1e1e1e] flex items-center justify-center shadow-sm">
+        <div className="flex items-start gap-4 p-5 rounded-apple-xl bg-white border border-black/5 hover:border-emerald-500/25 shadow-sm transition-all duration-200">
+          <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600 text-white flex items-center justify-center shadow-sm">
             <Clock className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -70,11 +71,11 @@ export default function ContactInfo() {
           {locations.map((loc) => (
             <div
               key={loc.country}
-              className="p-5 rounded-apple-xl bg-white border border-black/5 hover:border-black/15 shadow-sm transition-all duration-200"
+              className="p-5 rounded-apple-xl bg-white border border-black/5 hover:border-emerald-500/30 shadow-sm transition-all duration-200 group"
             >
               <div className="flex items-center gap-2 mb-2">
-                <MapPin className="w-4 h-4 text-[#1e1e1e]" />
-                <span className="font-bold text-[#1e1e1e] text-sm">{loc.country}</span>
+                <MapPin className="w-4 h-4 text-emerald-600" />
+                <span className="font-bold text-[#1e1e1e] text-sm group-hover:text-emerald-950 transition-colors">{loc.country}</span>
               </div>
               <p className="text-xs text-zinc-600 mb-3 leading-relaxed">
                 {loc.address}
@@ -83,7 +84,7 @@ export default function ContactInfo() {
                 href={loc.whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-xs font-semibold text-[#10B981] hover:underline"
+                className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-600 hover:text-emerald-700 hover:underline"
               >
                 <FaWhatsapp className="w-4 h-4" />
                 {loc.whatsapp}
@@ -103,7 +104,7 @@ export default function ContactInfo() {
               rel={label !== 'Email' ? 'noopener noreferrer' : undefined}
               aria-label={label}
               id={`contact-social-${label.toLowerCase()}`}
-              className="w-10 h-10 rounded-xl bg-white border border-black/5 flex items-center justify-center text-[#1e1e1e] hover:bg-[#1e1e1e] hover:text-white shadow-sm transition-all duration-200">
+              className="w-10 h-10 rounded-xl bg-white border border-black/5 flex items-center justify-center text-zinc-600 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 shadow-sm transition-all duration-200">
               <Icon className="w-4 h-4" />
             </a>
           ))}
@@ -111,10 +112,10 @@ export default function ContactInfo() {
       </div>
 
       {/* Availability indicator */}
-      <div className="flex items-center gap-3 p-4 rounded-xl bg-black/5 border border-black/10">
-        <div className="w-2.5 h-2.5 rounded-full bg-[#10B981] flex-shrink-0 animate-pulse" />
-        <p className="text-sm text-[#1e1e1e]">
-          <span className="font-bold text-[#1e1e1e]">Currently accepting new projects</span>
+      <div className="flex items-center gap-3 p-4 rounded-xl bg-emerald-50/80 border border-emerald-500/20">
+        <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 flex-shrink-0 animate-pulse" />
+        <p className="text-sm text-emerald-950">
+          <span className="font-bold text-emerald-900">Currently accepting new projects</span>
           {' '}— response under 24h.
         </p>
       </div>

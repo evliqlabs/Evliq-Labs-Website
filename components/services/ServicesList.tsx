@@ -98,13 +98,12 @@ export default function ServicesList() {
 
                   <div className="relative flex items-start gap-5 mb-6">
                     <div
-                      className="flex-shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3"
-                      style={{ background: 'linear-gradient(135deg, #1e1e1e 0%, #3a3a3d 100%)' }}
+                      className="flex-shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center shadow-sm transition-all duration-300 group-hover:scale-105 group-hover:rotate-3 bg-[#1e1e1e] group-hover:bg-gradient-to-br group-hover:from-emerald-500 group-hover:to-emerald-600"
                     >
                       <Icon className="w-7 h-7 text-white" strokeWidth={2} />
                     </div>
                     <div>
-                      <h3 className="text-xl font-bold text-[#1e1e1e] mb-2 tracking-tight group-hover:text-black transition-colors">
+                      <h3 className="text-xl font-bold text-[#1e1e1e] mb-2 tracking-tight group-hover:text-emerald-950 transition-colors">
                         {service.title}
                       </h3>
                       <p className="text-sm text-zinc-600 leading-relaxed">{service.description}</p>
@@ -115,10 +114,7 @@ export default function ServicesList() {
                     <div className="grid grid-cols-2 gap-2.5">
                       {service.features.map((feature) => (
                         <div key={feature} className="flex items-center gap-2 text-sm text-zinc-600">
-                          <CheckCircle
-                            className="w-4 h-4 flex-shrink-0 transition-colors duration-300 group-hover:text-[color:var(--accent-1)]"
-                            style={{ color: '#1e1e1e' }}
-                          />
+                          <CheckCircle className="w-4 h-4 flex-shrink-0 text-emerald-500" />
                           {feature}
                         </div>
                       ))}
@@ -129,7 +125,7 @@ export default function ServicesList() {
                       <span className="text-xs font-semibold text-zinc-400">7-Stage Delivery Roadmap</span>
                       <Link
                         href={`/services/${service.slug}`}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold gradient-text hover:opacity-80 transition-all group-hover:translate-x-1 duration-200"
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 hover:text-emerald-700 transition-all group-hover:translate-x-1 duration-200"
                       >
                         Inspect Process & Case Studies &rarr;
                       </Link>

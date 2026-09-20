@@ -37,7 +37,7 @@ export default function AboutHero() {
               ].map(({ value, label }) => (
                 <div
                   key={label}
-                  className="group rounded-apple-xl bg-white border border-black/5 p-6 text-center shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-black/15 transition-all duration-300"
+                  className="group rounded-apple-xl bg-white border border-black/5 p-6 text-center shadow-sm hover:shadow-lg hover:-translate-y-0.5 hover:border-emerald-500/30 transition-all duration-300"
                 >
                   <div className="stat-number gradient-text font-extrabold">{value}</div>
                   <div className="text-xs text-zinc-500 font-medium mt-1">

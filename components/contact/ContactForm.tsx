@@ -58,8 +58,8 @@ export default function ContactForm() {
   if (status === 'success') {
     return (
       <div className="flex flex-col items-center justify-center text-center py-20 px-8">
-        <div className="w-16 h-16 rounded-full bg-black/5 flex items-center justify-center mb-6">
-          <CheckCircle className="w-8 h-8 text-[#1e1e1e]" />
+        <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-500/20 flex items-center justify-center mb-6">
+          <CheckCircle className="w-8 h-8 text-emerald-600" />
         </div>
         <h3 className="text-2xl font-bold text-[#1e1e1e] mb-3">Message sent!</h3>
         <p className="text-zinc-600 max-w-xs leading-relaxed text-sm">

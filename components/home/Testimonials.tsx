@@ -53,7 +53,7 @@ export default function Testimonials() {
                 <div>
                   {/* Quote icon */}
                   <Quote
-                    className="w-7 h-7 mb-4 text-zinc-300 transition-colors duration-300 group-hover:text-[color:var(--accent-1)]"
+                    className="w-7 h-7 mb-4 text-emerald-500/25 transition-colors duration-300 group-hover:text-emerald-500"
                     fill="currentColor"
                     strokeWidth={0}
                   />
@@ -66,10 +66,10 @@ export default function Testimonials() {
 
                 {/* Author */}
                 <div className="flex items-center gap-3 mt-auto pt-4 border-t border-black/5">
-                  <Avatar className="ring-2 ring-black/5 size-11">
+                  <Avatar className="ring-2 ring-emerald-500/10 size-11">
                     <AvatarFallback
                       className="text-white font-semibold text-xs"
-                      style={{ background: 'linear-gradient(135deg, #1e1e1e 0%, #3a3a3d 100%)' }}
+                      style={{ background: 'linear-gradient(135deg, var(--accent-1) 0%, var(--accent-2) 100%)' }}
                     >
                       {testimonial.initials}
                     </AvatarFallback>

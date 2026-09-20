@@ -128,8 +128,7 @@ export default function EngagementModels() {
                   {/* Header */}
                   <div className="relative flex items-start justify-between mb-6 z-10">
                     <div
-                      className="w-12 h-12 rounded-2xl text-white flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3"
-                      style={{ background: 'linear-gradient(135deg, #1e1e1e 0%, #3a3a3d 100%)' }}
+                      className="w-12 h-12 rounded-2xl text-white flex items-center justify-center shadow-sm transition-all duration-300 group-hover:scale-105 group-hover:rotate-3 bg-[#1e1e1e] group-hover:bg-gradient-to-br group-hover:from-emerald-500 group-hover:to-emerald-600"
                     >
                       <Icon className="w-6 h-6" strokeWidth={2} />
                     </div>
@@ -142,7 +141,7 @@ export default function EngagementModels() {
                     <span className="text-xs font-bold text-emerald-600 uppercase tracking-wider block mb-1">
                       {model.eyebrow}
                     </span>
-                    <h3 className="text-xl font-extrabold text-[#1e1e1e] tracking-tight">
+                    <h3 className="text-xl font-extrabold text-[#1e1e1e] tracking-tight group-hover:text-emerald-950 transition-colors">
                       {model.title}
                     </h3>
                   </div>
@@ -192,8 +191,8 @@ export default function EngagementModels() {
                     href={model.ctaHref}
                     className={`w-full py-3 px-4 rounded-xl text-xs font-bold text-center flex items-center justify-center gap-2 transition-all duration-200 ${
                       model.popular
-                        ? 'bg-[#1e1e1e] text-white hover:bg-black shadow-sm hover:translate-y-[-1px]'
-                        : 'bg-zinc-100 text-[#1e1e1e] hover:bg-zinc-200'
+                        ? 'bg-gradient-to-r from-emerald-500 to-emerald-600 text-white hover:brightness-105 shadow-md shadow-emerald-500/20 hover:shadow-lg hover:shadow-emerald-500/30 hover:translate-y-[-1px]'
+                        : 'bg-zinc-100 text-[#1e1e1e] hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-500/20'
                     }`}
                   >
                     {model.ctaText}

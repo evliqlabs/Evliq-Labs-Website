@@ -80,13 +80,12 @@ export default function ServicesPreview() {
 
                   {/* Icon */}
                   <div
-                    className="relative w-12 h-12 rounded-2xl flex items-center justify-center mb-6 shadow-md transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3"
-                    style={{ background: 'linear-gradient(135deg, #1e1e1e 0%, #3a3a3d 100%)' }}
+                    className="relative w-12 h-12 rounded-2xl flex items-center justify-center mb-6 shadow-md transition-all duration-300 group-hover:scale-105 group-hover:rotate-3 bg-[#1e1e1e] group-hover:bg-gradient-to-br group-hover:from-emerald-500 group-hover:to-emerald-600"
                   >
                     <Icon className="w-5 h-5 text-white" strokeWidth={2} />
                   </div>
 
-                  <h3 className="text-lg font-bold text-[#1e1e1e] mb-2.5 tracking-tight group-hover:text-black transition-colors">
+                  <h3 className="text-lg font-bold text-[#1e1e1e] mb-2.5 tracking-tight group-hover:text-emerald-950 transition-colors">
                     {service.title}
                   </h3>
                   <p className="text-sm text-zinc-600 leading-relaxed mb-4">
@@ -98,7 +97,7 @@ export default function ServicesPreview() {
                     {service.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-600 border border-black/5"
+                        className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-600 border border-black/5 transition-colors duration-200 group-hover:border-emerald-500/20 group-hover:bg-emerald-50/60 group-hover:text-emerald-900"
                       >
                         {tag}
                       </span>
@@ -106,7 +105,7 @@ export default function ServicesPreview() {
                   </div>
 
                   {/* Learn more — appears cleanly on hover */}
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold gradient-text opacity-80 group-hover:opacity-100 transition-all">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 group-hover:text-emerald-700 transition-all">
                     Inspect Process & Case Studies <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </span>
                 </Link>

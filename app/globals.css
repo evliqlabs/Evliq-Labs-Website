@@ -87,12 +87,12 @@ body {
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: var(--bg-alt); }
 ::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.15); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, 0.25); }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-1); }
 
 /* ─── Selection ────────────────────────────────────────────────── */
 ::selection {
-  background: var(--accent-glow);
-  color: var(--text);
+  background: rgba(34, 197, 46, 0.28);
+  color: #0a0f0d;
 }
 
 /* ─── Focus ────────────────────────────────────────────────────── */
@@ -258,6 +258,30 @@ a { color: inherit; text-decoration: none; }
     gap: 8px;
     padding: 14px 28px;
     border-radius: 980px;
+    background: linear-gradient(135deg, var(--accent-1) 0%, var(--accent-2) 100%);
+    color: #ffffff;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    letter-spacing: -0.01em;
+    box-shadow: 0 4px 18px rgba(34, 197, 46, 0.28);
+  }
+  .btn-apple-primary:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+    box-shadow: 0 8px 28px rgba(34, 197, 46, 0.40);
+  }
+
+  .btn-apple-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: 980px;
     background: var(--brand);
     color: #ffffff;
     font-size: 0.9375rem;
@@ -269,7 +293,7 @@ a { color: inherit; text-decoration: none; }
     letter-spacing: -0.01em;
     box-shadow: var(--shadow-brand);
   }
-  .btn-apple-primary:hover {
+  .btn-apple-dark:hover {
     background: var(--brand-dark);
     transform: translateY(-1px);
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
@@ -318,9 +342,9 @@ a { color: inherit; text-decoration: none; }
     letter-spacing: -0.01em;
   }
   .btn-apple-ghost:hover {
-    background: #e8e8ed;
-    border-color: var(--border-strong);
-    color: var(--brand-dark);
+    background: rgba(34, 197, 46, 0.05);
+    border-color: rgba(34, 197, 46, 0.35);
+    color: var(--accent-2);
     transform: scale(1.02);
   }
 

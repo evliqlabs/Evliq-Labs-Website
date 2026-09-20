@@ -56,8 +56,8 @@ export default function Navbar() {
                     className={clsx(
                       'relative px-4 py-2 rounded-full text-sm font-medium transition-all duration-200',
                       isActive
-                        ? 'text-[#1e1e1e] bg-black/5 font-semibold'
-                        : 'text-zinc-600 hover:text-[#1e1e1e] hover:bg-black/5'
+                        ? 'text-emerald-700 bg-emerald-500/10 font-semibold'
+                        : 'text-zinc-600 hover:text-emerald-600 hover:bg-emerald-500/5'
                     )}
                   >
                     {link.label}
@@ -130,8 +130,8 @@ export default function Navbar() {
                           className={clsx(
                             'flex items-center px-4 py-3.5 rounded-2xl text-base font-medium transition-all duration-200',
                             isActive
-                              ? 'text-[#1e1e1e] bg-black/5 font-semibold'
-                              : 'text-zinc-600 hover:text-[#1e1e1e] hover:bg-black/5'
+                              ? 'text-emerald-700 bg-emerald-500/10 font-semibold'
+                              : 'text-zinc-600 hover:text-emerald-600 hover:bg-emerald-500/5'
                           )}
                         >
                           {link.label}

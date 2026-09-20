@@ -91,61 +91,54 @@ export default function ProjectsShowcase({ limit, idPrefix = 'showcase' }: Proje
                 {/* Category & Badge */}
                 <div className="flex flex-wrap items-center gap-2 mb-6">
                   <span
-                    className="inline-block text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider text-white"
-                    style={{
-                      backgroundColor: 'rgba(255,255,255,0.12)',
-                      border: '1px solid rgba(255,255,255,0.2)',
-                    }}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-500/30"
                   >
-                    {project.category}
-                  </span>
-                  {project.badge && (
-                    <span
-                      className="inline-flex items-center gap-1 text-[10px] font-semibold px-3 py-1 rounded-full uppercase tracking-wider text-zinc-300"
-                      style={{
-                        backgroundColor: 'rgba(255,255,255,0.06)',
-                        border: '1px solid rgba(255,255,255,0.12)',
-                      }}
-                    >
-                      <Trophy className="w-3 h-3 text-zinc-300" />
-                      {project.badge}
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      {project.category}
                     </span>
-                  )}
+                    {project.badge && (
+                      <span
+                        className="inline-flex items-center gap-1 text-[10px] font-semibold px-3 py-1 rounded-full uppercase tracking-wider text-emerald-300 bg-emerald-500/10 border border-emerald-500/20"
+                      >
+                        <Trophy className="w-3 h-3 text-emerald-400" />
+                        {project.badge}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Project Title */}
+                  <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4 leading-tight">
+                    {project.title}
+                  </h3>
+
+                  {/* Project Description */}
+                  <p className="text-sm md:text-base text-zinc-400 leading-relaxed mb-8 max-w-md">
+                    {project.description}
+                  </p>
                 </div>
 
-                {/* Project Title */}
-                <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4 leading-tight">
-                  {project.title}
-                </h3>
-
-                {/* Project Description */}
-                <p className="text-sm md:text-base text-zinc-400 leading-relaxed mb-8 max-w-md">
-                  {project.description}
-                </p>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="mt-auto">
-                {project.link ? (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    id={`${idPrefix}-card-link-${currentIndex}`}
-                    className="inline-flex items-center gap-2 rounded-full px-8 py-3 text-sm font-semibold transition-all duration-200 bg-white text-[#1e1e1e] hover:bg-zinc-200 hover:scale-[1.02] active:scale-[0.98]"
-                  >
-                    Visit Website
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
-                ) : (
-                  <Link
-                    href="/contact"
-                    id={`${idPrefix}-card-contact-${currentIndex}`}
-                    className="inline-flex items-center gap-2 rounded-full px-8 py-3 text-sm font-semibold transition-all duration-200 bg-white text-[#1e1e1e] hover:bg-zinc-200 hover:scale-[1.02] active:scale-[0.98]"
-                  >
-                    Inquire Project
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
+                {/* Action Buttons */}
+                <div className="mt-auto">
+                  {project.link ? (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      id={`${idPrefix}-card-link-${currentIndex}`}
+                      className="inline-flex items-center gap-2 rounded-full px-8 py-3 text-sm font-semibold transition-all duration-200 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white hover:brightness-110 hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-emerald-500/25"
+                    >
+                      Visit Website
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
+                  ) : (
+                    <Link
+                      href="/contact"
+                      id={`${idPrefix}-card-contact-${currentIndex}`}
+                      className="inline-flex items-center gap-2 rounded-full px-8 py-3 text-sm font-semibold transition-all duration-200 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white hover:brightness-110 hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-emerald-500/25"
+                    >
+                      Inquire Project
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
                 )}
               </div>
             </div>
@@ -219,8 +212,8 @@ export default function ProjectsShowcase({ limit, idPrefix = 'showcase' }: Proje
               <div 
                 className={`h-2 rounded-full transition-all duration-300 ${
                   isActive 
-                    ? 'w-8 bg-[#1e1e1e]' 
-                    : 'w-2 bg-zinc-300 hover:bg-zinc-400'
+                    ? 'w-8 bg-emerald-500 shadow-sm shadow-emerald-500/50' 
+                    : 'w-2 bg-zinc-300 hover:bg-emerald-400'
                 }`}
               />
             </button>

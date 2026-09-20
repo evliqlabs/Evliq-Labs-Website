@@ -43,7 +43,7 @@ export default function CTABanner() {
                 <Link
                   href="/contact"
                   id="cta-start-project"
-                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white text-[#1e1e1e] font-semibold text-sm hover:bg-zinc-100 hover:scale-105 transition-all duration-200 shadow-lg"
+                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-semibold text-sm hover:brightness-110 hover:scale-105 transition-all duration-200 shadow-xl shadow-emerald-500/25"
                 >
                   Start Your Project
                   <ArrowRight className="w-4 h-4" />
@@ -51,18 +51,18 @@ export default function CTABanner() {
                 <Link
                   href="/#featured-work"
                   id="cta-view-work"
-                  className="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-white/20 text-white/90 text-sm font-medium hover:text-white hover:border-white/40 transition-all duration-200"
+                  className="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-white/20 text-white/90 text-sm font-medium hover:text-emerald-400 hover:border-emerald-500/40 transition-all duration-200"
                 >
                   View Portfolio
                 </Link>
               </div>
 
               {/* Trust strip */}
-              <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 pt-8 border-t border-white/10 text-xs font-medium text-zinc-500">
-                <span>Trusted by clients worldwide</span>
-                <span className="w-1 h-1 rounded-full bg-zinc-600 hidden sm:block" />
+              <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 pt-8 border-t border-white/10 text-xs font-medium text-zinc-400">
+                <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> Trusted by clients worldwide</span>
+                <span className="w-1 h-1 rounded-full bg-emerald-500 hidden sm:block" />
                 <span>10+ products shipped</span>
-                <span className="w-1 h-1 rounded-full bg-zinc-600 hidden sm:block" />
+                <span className="w-1 h-1 rounded-full bg-emerald-500 hidden sm:block" />
                 <span>Response within 24 hours</span>
               </div>
             </div>
