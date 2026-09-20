@@ -105,23 +105,32 @@ export default function EngagementModels() {
             return (
               <StaggerItem key={model.number}>
                 <div
-                  className={`relative rounded-apple-2xl p-8 border transition-all duration-300 flex flex-col h-full ${
+                  className={`group relative rounded-apple-2xl p-8 border transition-all duration-300 flex flex-col h-full overflow-hidden ${
                     model.popular
-                      ? 'bg-[#fbfbfd] border-emerald-500/30 shadow-lg shadow-emerald-500/5 ring-1 ring-emerald-500/20'
-                      : 'bg-white border-black/10 shadow-sm hover:border-black/20 hover:shadow-md'
+                      ? 'bg-[#fbfbfd] border-emerald-500/30 shadow-lg shadow-emerald-500/10 ring-1 ring-emerald-500/20 hover:shadow-2xl hover:-translate-y-1'
+                      : 'bg-white border-black/10 shadow-sm hover:border-emerald-500/25 hover:shadow-xl hover:-translate-y-1'
                   }`}
                 >
+                  {/* Emerald gradient glow on hover */}
+                  <div
+                    className="absolute -top-20 -right-20 w-52 h-52 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-3xl pointer-events-none"
+                    style={{ background: 'linear-gradient(135deg, var(--accent-1), var(--accent-2))' }}
+                  />
+
                   {/* Popular badge */}
                   {model.popular && (
-                    <div className="absolute -top-3.5 left-8 bg-[#1e1e1e] text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm flex items-center gap-1.5">
+                    <div className="absolute -top-3.5 left-8 bg-[#1e1e1e] text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm flex items-center gap-1.5 z-10">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                       Most Requested
                     </div>
                   )}
 
                   {/* Header */}
-                  <div className="flex items-start justify-between mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-[#1e1e1e] text-white flex items-center justify-center shadow-sm">
+                  <div className="relative flex items-start justify-between mb-6 z-10">
+                    <div
+                      className="w-12 h-12 rounded-2xl text-white flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3"
+                      style={{ background: 'linear-gradient(135deg, #1e1e1e 0%, #3a3a3d 100%)' }}
+                    >
                       <Icon className="w-6 h-6" strokeWidth={2} />
                     </div>
                     <span className="text-xs font-mono font-bold text-zinc-300">

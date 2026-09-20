@@ -43,11 +43,17 @@ export default function Testimonials() {
         <div className="mt-14 grid md:grid-cols-3 gap-6">
           {testimonials.map((testimonial, index) => (
             <AnimatedSection key={index} delay={index * 100}>
-              <div className="bg-white rounded-apple-xl p-8 border border-black/5 shadow-sm relative overflow-hidden h-full flex flex-col justify-between hover:border-black/15 transition-all duration-300">
+              <div className="group bg-white rounded-apple-xl p-8 border border-black/5 shadow-md relative overflow-hidden h-full flex flex-col justify-between hover:border-emerald-500/25 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                {/* Accent top line — emerald gradient */}
+                <div
+                  className="absolute top-0 left-0 right-0 h-1 rounded-t-apple-xl"
+                  style={{ background: 'linear-gradient(90deg, var(--accent-1), var(--accent-2))' }}
+                />
+
                 <div>
                   {/* Quote icon */}
                   <Quote
-                    className="w-7 h-7 mb-4 text-zinc-300"
+                    className="w-7 h-7 mb-4 text-zinc-300 transition-colors duration-300 group-hover:text-[color:var(--accent-1)]"
                     fill="currentColor"
                     strokeWidth={0}
                   />

@@ -81,7 +81,16 @@ export default function ServicesList() {
             const Icon = service.icon
             return (
               <StaggerItem key={service.title}>
-                <div id={service.slug} className="group relative bg-white rounded-apple-xl border border-black/5 shadow-sm hover:border-black/15 hover:shadow-md hover:-translate-y-1 transition-all duration-300 p-8 h-full overflow-hidden scroll-mt-28">
+                <div
+                  id={service.slug}
+                  className="group relative bg-white rounded-apple-xl border border-black/5 shadow-md hover:border-emerald-500/25 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-8 h-full overflow-hidden scroll-mt-28"
+                >
+                  {/* Emerald gradient glow on hover / select */}
+                  <div
+                    className="absolute -top-20 -right-20 w-56 h-56 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-3xl pointer-events-none"
+                    style={{ background: 'linear-gradient(135deg, var(--accent-1), var(--accent-2))' }}
+                  />
+
                   {/* Index number */}
                   <span className="absolute top-7 right-8 text-xs font-semibold text-zinc-300 tabular-nums">
                     {String(idx + 1).padStart(2, '0')}
@@ -89,12 +98,15 @@ export default function ServicesList() {
 
                   <div className="relative flex items-start gap-5 mb-6">
                     <div
-                      className="flex-shrink-0 w-12 h-12 rounded-2xl flex items-center justify-center bg-[#1e1e1e] shadow-sm transition-transform duration-200 group-hover:scale-105"
+                      className="flex-shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3"
+                      style={{ background: 'linear-gradient(135deg, #1e1e1e 0%, #3a3a3d 100%)' }}
                     >
-                      <Icon className="w-6 h-6 text-white" strokeWidth={2} />
+                      <Icon className="w-7 h-7 text-white" strokeWidth={2} />
                     </div>
                     <div>
-                      <h3 className="text-xl font-bold text-[#1e1e1e] mb-2 tracking-tight">{service.title}</h3>
+                      <h3 className="text-xl font-bold text-[#1e1e1e] mb-2 tracking-tight group-hover:text-black transition-colors">
+                        {service.title}
+                      </h3>
                       <p className="text-sm text-zinc-600 leading-relaxed">{service.description}</p>
                     </div>
                   </div>
@@ -117,7 +129,7 @@ export default function ServicesList() {
                       <span className="text-xs font-semibold text-zinc-400">7-Stage Delivery Roadmap</span>
                       <Link
                         href={`/services/${service.slug}`}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1e1e1e] hover:text-emerald-600 transition-colors group-hover:translate-x-1 duration-200"
+                        className="inline-flex items-center gap-1.5 text-xs font-bold gradient-text hover:opacity-80 transition-all group-hover:translate-x-1 duration-200"
                       >
                         Inspect Process & Case Studies &rarr;
                       </Link>
