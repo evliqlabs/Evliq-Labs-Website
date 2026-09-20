@@ -1,7 +1,7 @@
 'use client'
 
-import React, { useState } from 'react'
-import { Send, CheckCircle } from 'lucide-react'
+import React, { useState, useRef, useEffect } from 'react'
+import { Send, CheckCircle, ChevronDown, Check, Globe, Smartphone, Palette, Cpu, Cloud, Code, Layers } from 'lucide-react'
 import emailjs from '@emailjs/browser'
 
 const EMAILJS_SERVICE_ID  = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID  ?? 'YOUR_SERVICE_ID'
@@ -10,21 +10,38 @@ const EMAILJS_PUBLIC_KEY  = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY  ?? 'YOUR
 
 type FormState = 'idle' | 'loading' | 'success' | 'error'
 
-const services = [
-  'Web Development',
-  'Mobile App',
-  'UI/UX Design',
-  'AI & Automation',
-  'Cloud & DevOps',
-  'Tech Consulting',
-  'Other',
+interface ServiceOption {
+  label: string
+  icon: any
+}
+
+const serviceOptions: ServiceOption[] = [
+  { label: 'Web Development', icon: Globe },
+  { label: 'Mobile App', icon: Smartphone },
+  { label: 'UI/UX Design', icon: Palette },
+  { label: 'AI & Automation', icon: Cpu },
+  { label: 'Cloud & DevOps', icon: Cloud },
+  { label: 'Tech Consulting', icon: Code },
+  { label: 'Other', icon: Layers },
 ]
 
 export default function ContactForm() {
   const [form, setForm] = useState({ name: '', email: '', company: '', service: '', message: '' })
   const [status, setStatus] = useState<FormState>('idle')
+  const [dropdownOpen, setDropdownOpen] = useState(false)
+  const dropdownRef = useRef<HTMLDivElement>(null)
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setDropdownOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))
   }
 
@@ -99,6 +116,8 @@ export default function ContactForm() {
     )
   }
 
+  const selectedOptionObj = serviceOptions.find(o => o.label === form.service)
+
   return (
     <form onSubmit={handleSubmit} className="space-y-5" id="contact-form">
 
@@ -132,23 +151,74 @@ export default function ContactForm() {
           placeholder="Your company name" className="input-apple" />
       </div>
 
-      {/* Service Selection Pills */}
-      <div>
-        <label className="block text-sm font-semibold text-[#1e1e1e] mb-1.5">
-          Select Service <span className="text-zinc-400 font-normal">(optional)</span>
+      {/* Custom Styled Service Dropdown Selector */}
+      <div className="relative" ref={dropdownRef}>
+        <label className="block text-sm font-semibold text-[#1e1e1e] mb-2">
+          Service <span className="text-zinc-400 font-normal">(optional)</span>
         </label>
+        <button
+          type="button"
+          onClick={() => setDropdownOpen(!dropdownOpen)}
+          className={`custom-select-trigger ${form.service ? 'border-[#22c52e] bg-white text-[#1e1e1e]' : ''}`}
+        >
+          <span className="flex items-center gap-2 text-sm font-medium">
+            {selectedOptionObj ? (
+              <>
+                <selectedOptionObj.icon className="w-4 h-4 text-[#22c52e]" />
+                <span className="text-[#1e1e1e] font-semibold">{form.service}</span>
+              </>
+            ) : (
+              <span className="text-zinc-400">Select a service…</span>
+            )}
+          </span>
+          <ChevronDown className={`w-4 h-4 text-zinc-400 transition-transform duration-200 ${dropdownOpen ? 'rotate-180 text-[#22c52e]' : ''}`} />
+        </button>
+
+        {/* Floating Custom Options Menu */}
+        {dropdownOpen && (
+          <div className="custom-select-menu animate-fade-up">
+            {serviceOptions.map((opt) => {
+              const Icon = opt.icon
+              const isSelected = form.service === opt.label
+              return (
+                <div
+                  key={opt.label}
+                  onClick={() => {
+                    setForm(prev => ({ ...prev, service: isSelected ? '' : opt.label }))
+                    setDropdownOpen(false)
+                  }}
+                  className={`custom-select-item ${isSelected ? 'custom-select-item-selected' : ''}`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <Icon className={`w-4 h-4 ${isSelected ? 'text-[#22c52e]' : 'text-zinc-400'}`} />
+                    <span>{opt.label}</span>
+                  </div>
+                  {isSelected && <Check className="w-4 h-4 text-[#22c52e]" />}
+                </div>
+              )
+            })}
+          </div>
+        )}
+      </div>
+
+      {/* Quick Service Selection Pills */}
+      <div>
+        <div className="flex items-center justify-between text-xs text-zinc-400 mb-1.5 mt-2">
+          <span>Or quick-select pill:</span>
+        </div>
         <div className="service-selector-grid">
-          {services.map((s) => {
-            const isSelected = form.service === s
+          {serviceOptions.map((opt) => {
+            const isSelected = form.service === opt.label
+            const Icon = opt.icon
             return (
               <button
                 type="button"
-                key={s}
-                onClick={() => setForm((prev) => ({ ...prev, service: isSelected ? '' : s }))}
+                key={opt.label}
+                onClick={() => setForm((prev) => ({ ...prev, service: isSelected ? '' : opt.label }))}
                 className={`service-pill ${isSelected ? 'service-pill-active' : ''}`}
               >
-                {isSelected && <CheckCircle className="w-4 h-4 text-[#22c52e]" />}
-                {s}
+                <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-[#22c52e]' : 'text-zinc-400'}`} />
+                {opt.label}
               </button>
             )
           })}
