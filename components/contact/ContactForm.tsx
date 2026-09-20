@@ -201,30 +201,6 @@ export default function ContactForm() {
         )}
       </div>
 
-      {/* Quick Service Selection Pills */}
-      <div>
-        <div className="flex items-center justify-between text-xs text-zinc-400 mb-1.5 mt-2">
-          <span>Or quick-select pill:</span>
-        </div>
-        <div className="service-selector-grid">
-          {serviceOptions.map((opt) => {
-            const isSelected = form.service === opt.label
-            const Icon = opt.icon
-            return (
-              <button
-                type="button"
-                key={opt.label}
-                onClick={() => setForm((prev) => ({ ...prev, service: isSelected ? '' : opt.label }))}
-                className={`service-pill ${isSelected ? 'service-pill-active' : ''}`}
-              >
-                <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-[#22c52e]' : 'text-zinc-400'}`} />
-                {opt.label}
-              </button>
-            )
-          })}
-        </div>
-      </div>
-
       {/* Message */}
       <div>
         <label htmlFor="contact-message" className="block text-sm font-semibold text-[#1e1e1e] mb-2">
