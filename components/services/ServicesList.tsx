@@ -1,4 +1,5 @@
 import React from 'react'
+import Link from 'next/link'
 import { Code2, Smartphone, Palette, Brain, Cloud, Settings, CheckCircle } from 'lucide-react'
 import SectionHeader from '@/components/ui/SectionHeader'
 import AnimatedSection, { StaggerContainer, StaggerItem } from '@/components/ui/AnimatedSection'
@@ -102,6 +103,17 @@ export default function ServicesList() {
                           {feature}
                         </div>
                       ))}
+                    </div>
+
+                    {/* Dedicated Process Page Link */}
+                    <div className="mt-6 pt-5 border-t border-zinc-100 flex items-center justify-between">
+                      <span className="text-xs font-semibold text-zinc-400">7-Stage Delivery Roadmap</span>
+                      <Link
+                        href={`/services/${service.slug}`}
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1e1e1e] hover:text-emerald-600 transition-colors group-hover:translate-x-1 duration-200"
+                      >
+                        Inspect Process & Case Studies &rarr;
+                      </Link>
                     </div>
                   </div>
                 </div>

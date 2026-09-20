@@ -68,7 +68,7 @@ export default function ServicesPreview() {
             return (
               <StaggerItem key={service.title}>
                 <Link
-                  href={`/services#${service.slug}`}
+                  href={`/services/${service.slug}`}
                   className="group relative block bg-white rounded-apple-xl p-8 border border-black/5 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full overflow-hidden"
                 >
                   {/* Gradient glow on hover */}
