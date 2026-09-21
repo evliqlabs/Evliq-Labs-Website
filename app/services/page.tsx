@@ -5,7 +5,7 @@ import EngagementModels from '@/components/services/EngagementModels'
 import CTABanner from '@/components/home/CTABanner'
 
 export const metadata: Metadata = {
-  title: 'Services & Engineering Solutions — Web, Mobile & AI | Evliq Labs',
+  title: 'Services & Engineering Solutions - Web, Mobile App & AI | Evliq Labs',
   description:
     'Explore Evliq Labs\' engineering services: custom web development, React Native mobile apps, UI/UX design systems, and custom AI automation.',
   alternates: {
