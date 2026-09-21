@@ -26,10 +26,10 @@ export default function Logo({
       <Image
         src={isDark ? '/evliq-brand-dark.png' : '/evliq-brand-white.png'}
         alt="Evliqlabs"
-        width={160}
-        height={36}
+        width={200}
+        height={48}
         priority
-        className="h-7 md:h-8 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+        className="h-8 md:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
       />
     </Link>
   )
