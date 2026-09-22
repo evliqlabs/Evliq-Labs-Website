@@ -42,7 +42,7 @@ export default function ServiceCaseStudyStrip({
             href="/#featured-work"
             className="text-xs sm:text-sm font-semibold text-emerald-600 hover:text-emerald-700 flex items-center gap-1.5 transition-colors"
           >
-            View All 8 Portfolio Case Studies &rarr;
+            View All {projectsData.length} Portfolio Case Studies &rarr;
           </Link>
         </div>
 
