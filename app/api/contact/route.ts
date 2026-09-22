@@ -94,7 +94,7 @@ export async function POST(req: Request) {
 
       const [adminResult] = await Promise.allSettled([adminMailPromise, customerMailPromise])
 
-      if (adminResult.status === 'fulfilled' && adminResult.value.data && !adminResult.value.data.error) {
+      if (adminResult.status === 'fulfilled' && adminResult.value.data && !adminResult.value.error) {
         return NextResponse.json({ success: true, message: 'Message sent & confirmation email delivered to customer', data: adminResult.value.data })
       }
     }
