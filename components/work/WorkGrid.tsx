@@ -30,8 +30,8 @@ export default function WorkGrid() {
           onSelectCategory={setActiveCategory}
         />
 
-        {/* Project Showcase Grid */}
-        <motion.div layout className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
+        {/* Project Showcase Grid - 1 Project Per Row */}
+        <motion.div layout className="flex flex-col gap-10 md:gap-12">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, idx) => (
               <ProjectCard
