@@ -49,7 +49,7 @@ export default function WorkHero() {
             transition={{ duration: 0.7, delay: 0.2, ease: APPLE_EASE }}
             className="subheadline max-w-2xl mx-auto text-base sm:text-lg text-zinc-600 leading-relaxed mb-10"
           >
-            Explore custom web platforms, e-commerce platforms, enterprise ERP systems, and internal portals designed and engineered to production standards by Evliq Labs.
+            Explore custom web platforms, e-commerce platforms, enterprise systems, and client portals designed and engineered to production standards by Evliq Labs.
           </motion.p>
 
           {/* Quick Metrics Strip */}
