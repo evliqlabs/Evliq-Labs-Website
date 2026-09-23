@@ -87,25 +87,6 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
           <p className="text-sm sm:text-base text-zinc-300 leading-relaxed mb-6">
             {project.description}
           </p>
-
-          {/* Tech Stack Pills */}
-          {project.technologies && project.technologies.length > 0 && (
-            <div className="mb-6">
-              <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400 block mb-2.5">
-                Technologies & Architecture
-              </span>
-              <div className="flex flex-wrap gap-2">
-                {project.technologies.map((tech) => (
-                  <span
-                    key={tech}
-                    className="text-xs px-3 py-1 rounded-md bg-white/5 border border-white/10 text-zinc-200 font-medium"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
 
         {/* Action Button & Client Footer */}
