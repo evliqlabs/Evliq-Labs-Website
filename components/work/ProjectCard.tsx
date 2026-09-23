@@ -91,15 +91,9 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
 
         {/* Action Button & Client Footer */}
         <div className="pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 mt-6">
-          {project.client ? (
-            <span className="text-xs text-zinc-400 font-medium">
-              Client: <span className="text-zinc-200 font-semibold">{project.client}</span>
-            </span>
-          ) : (
-            <span className="text-xs text-zinc-400 font-medium">
-              Engineering: <span className="text-emerald-400 font-semibold">Evliq Labs Production</span>
-            </span>
-          )}
+          <span className="text-xs text-zinc-400 font-medium">
+            Engineering: <span className="text-emerald-400 font-semibold">Evliq Labs Production</span>
+          </span>
 
           <div>
             {project.link ? (
