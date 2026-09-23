@@ -39,7 +39,7 @@ export default function ServiceCaseStudyStrip({
             </h2>
           </div>
           <Link
-            href="/#featured-work"
+            href="/work"
             className="text-xs sm:text-sm font-semibold text-emerald-600 hover:text-emerald-700 flex items-center gap-1.5 transition-colors"
           >
             View All {projectsData.length} Portfolio Case Studies &rarr;
@@ -50,7 +50,7 @@ export default function ServiceCaseStudyStrip({
           {relevantProjects.map((project: Project) => (
             <a
               key={project.title}
-              href={project.link ? project.link : "/#featured-work"}
+              href={project.link ? project.link : "/work"}
               target={project.link ? "_blank" : undefined}
               rel={project.link ? "noopener noreferrer" : undefined}
               className="group block bg-[#fbfbfd] rounded-apple-xl border border-black/5 overflow-hidden hover:border-black/15 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"

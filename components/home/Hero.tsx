@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 
@@ -82,9 +83,9 @@ export default function Hero() {
             Start a Project
             <ArrowRight className="w-4 h-4" />
           </a>
-          <a href="#featured-work" id="hero-cta-primary" className="btn-apple-ghost">
+          <Link href="/work" id="hero-cta-primary" className="btn-apple-ghost">
             See Our Work
-          </a>
+          </Link>
         </motion.div>
 
         {/* Stats */}

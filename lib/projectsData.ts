@@ -1,4 +1,5 @@
 export interface Project {
+  slug: string
   title: string
   description: string
   category: string
@@ -8,11 +9,14 @@ export interface Project {
   mockupType: 'browser' | 'phone'
   link?: string
   badge?: string
-  nights?: number
+  technologies?: string[]
+  client?: string
+  status?: string
 }
 
 export const projectsData: Project[] = [
   {
+    slug: 'novaflow-pro',
     title: 'NovaFlow Pro',
     description: 'All-in-one SaaS automation platform engineered to streamline business workflows, customer operations, and growth analytics.',
     category: 'SaaS Platform',
@@ -22,8 +26,11 @@ export const projectsData: Project[] = [
     mockupType: 'browser',
     link: 'https://www.novaflowpro.online',
     badge: 'Featured SaaS',
+    technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL'],
+    status: 'Live Platform',
   },
   {
+    slug: 'smartbiz-erp',
     title: 'SmartBiz ERP',
     description: 'Enterprise resource planning system tailored for inventory tracking, retail operations, multi-branch sales analytics, and business management.',
     category: 'ERP System',
@@ -33,8 +40,11 @@ export const projectsData: Project[] = [
     mockupType: 'browser',
     link: 'https://www.smartbizerp.online',
     badge: 'Enterprise',
+    technologies: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
+    status: 'Live Platform',
   },
   {
+    slug: 'late-90s',
     title: 'Late 90s',
     description: 'Nostalgic retro clothing and vintage streetwear e-commerce brand featuring curated apparel collections and seamless online checkout.',
     category: 'E-Commerce',
@@ -44,8 +54,11 @@ export const projectsData: Project[] = [
     mockupType: 'browser',
     link: 'https://www.late90s.online',
     badge: 'Streetwear',
+    technologies: ['Next.js', 'React', 'Tailwind CSS', 'Stripe', 'Node.js'],
+    status: 'Live Store',
   },
   {
+    slug: 'kitculture',
     title: 'KitCulture',
     description: 'An online jersey selling platform powered by Essentials & Co. featuring an attractive design and full mobile responsiveness.',
     category: 'E-Commerce',
@@ -54,8 +67,12 @@ export const projectsData: Project[] = [
     image: '/kitculture.jpeg',
     mockupType: 'browser',
     link: 'https://kitculture.lk',
+    technologies: ['Next.js', 'Tailwind CSS', 'Node.js', 'Stripe'],
+    client: 'Essentials & Co.',
+    status: 'Live Store',
   },
   {
+    slug: 'gem-town',
     title: 'Gem Town',
     description: 'A premium gemstone e-commerce showcase for a Sri Lankan gem enterprise with showroom branches in Thailand.',
     category: 'E-Commerce',
@@ -65,8 +82,12 @@ export const projectsData: Project[] = [
     mockupType: 'browser',
     link: 'https://gemtown.lk',
     badge: 'Client Favorite',
+    technologies: ['React', 'Next.js', 'Tailwind CSS', 'PostgreSQL'],
+    client: 'Gem Town Enterprise',
+    status: 'Live Store',
   },
   {
+    slug: 'maza-gems',
     title: 'Maza Gems',
     description: 'A luxury e-commerce website for Maza Gems and Jewellery, displaying and selling fine gemstones and jewellery items.',
     category: 'E-Commerce',
@@ -75,8 +96,12 @@ export const projectsData: Project[] = [
     image: '/mazagems.jpeg',
     mockupType: 'browser',
     link: 'https://mazagems.com',
+    technologies: ['Next.js', 'React', 'Tailwind CSS', 'MongoDB'],
+    client: 'Maza Gems & Jewellery',
+    status: 'Live Store',
   },
   {
+    slug: 'mn-collections',
     title: 'MN Collections',
     description: 'A comprehensive, enterprise-level ERP administration system designed for retail clothing store management.',
     category: 'ERP System',
@@ -85,8 +110,12 @@ export const projectsData: Project[] = [
     image: '/mn-collection-erp.jpeg',
     mockupType: 'browser',
     badge: 'Enterprise',
+    technologies: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
+    client: 'MN Collections Retail',
+    status: 'Deployed',
   },
   {
+    slug: 'maza-gem-lab',
     title: 'Maza Gem Lab',
     description: 'A specialized laboratory website for gemstone certificate creation and secure QR-code report verification.',
     category: 'Lab Portal',
@@ -95,8 +124,12 @@ export const projectsData: Project[] = [
     image: '/mazagemlab.jpeg',
     mockupType: 'browser',
     link: 'https://mazagemlab.com',
+    technologies: ['Next.js', 'TypeScript', 'Node.js', 'QR Verification Engine'],
+    client: 'Maza Gem Lab',
+    status: 'Live Portal',
   },
   {
+    slug: 'gem-town-administration',
     title: 'Gem Town Administration',
     description: 'The internal administration portal and system to manage, monitor, and coordinate the Gem Town online store.',
     category: 'Admin Portal',
@@ -105,8 +138,12 @@ export const projectsData: Project[] = [
     image: '/gemtown-admin.jpeg',
     mockupType: 'browser',
     badge: 'Internal Tool',
+    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL'],
+    client: 'Gem Town Enterprise',
+    status: 'Internal Tool',
   },
   {
+    slug: 'm-classic-shoes',
     title: 'M Classic Shoes',
     description: 'An advanced enterprise planning ERP system built specifically for shoe manufacturing factories and assembly lines.',
     category: 'ERP System',
@@ -115,8 +152,12 @@ export const projectsData: Project[] = [
     image: '/m-classic-shoes-erp.jpeg',
     mockupType: 'browser',
     badge: 'Enterprise',
+    technologies: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
+    client: 'M Classic Shoes Factory',
+    status: 'Deployed',
   },
   {
+    slug: 'maza-gems-administration',
     title: 'Maza Gems Administration',
     description: 'A secure admin portal and management dashboard built to control the Maza Gems e-commerce storefront.',
     category: 'Admin Portal',
@@ -124,5 +165,8 @@ export const projectsData: Project[] = [
     accentLight: '#f5f5f7',
     image: '/mazagems-admin.jpeg',
     mockupType: 'browser',
+    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js'],
+    client: 'Maza Gems & Jewellery',
+    status: 'Internal Tool',
   },
 ]

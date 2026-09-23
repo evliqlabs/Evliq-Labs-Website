@@ -17,15 +17,6 @@ const nextConfig = {
       },
     ],
   },
-  async redirects() {
-    return [
-      {
-        source: '/work',
-        destination: '/#featured-work',
-        permanent: true,
-      },
-    ]
-  },
 }
 
 module.exports = nextConfig
