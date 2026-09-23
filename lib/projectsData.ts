@@ -25,9 +25,7 @@ export const projectsData: Project[] = [
     image: '/novaflowpro.png',
     mockupType: 'browser',
     link: 'https://www.novaflowpro.online',
-    badge: 'Featured SaaS',
     technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL'],
-    status: 'Live Platform',
   },
   {
     slug: 'smartbiz-erp',
@@ -39,9 +37,7 @@ export const projectsData: Project[] = [
     image: '/smartbizerp.png',
     mockupType: 'browser',
     link: 'https://www.smartbizerp.online',
-    badge: 'Enterprise',
     technologies: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
-    status: 'Live Platform',
   },
   {
     slug: 'late-90s',
@@ -53,9 +49,7 @@ export const projectsData: Project[] = [
     image: '/late90s.png',
     mockupType: 'browser',
     link: 'https://www.late90s.online',
-    badge: 'Streetwear',
     technologies: ['Next.js', 'React', 'Tailwind CSS', 'Stripe', 'Node.js'],
-    status: 'Live Store',
   },
   {
     slug: 'kitculture',
@@ -69,7 +63,6 @@ export const projectsData: Project[] = [
     link: 'https://kitculture.lk',
     technologies: ['Next.js', 'Tailwind CSS', 'Node.js', 'Stripe'],
     client: 'Essentials & Co.',
-    status: 'Live Store',
   },
   {
     slug: 'gem-town',
@@ -81,10 +74,8 @@ export const projectsData: Project[] = [
     image: '/gemtown.jpeg',
     mockupType: 'browser',
     link: 'https://gemtown.lk',
-    badge: 'Client Favorite',
     technologies: ['React', 'Next.js', 'Tailwind CSS', 'PostgreSQL'],
     client: 'Gem Town Enterprise',
-    status: 'Live Store',
   },
   {
     slug: 'maza-gems',
@@ -98,7 +89,6 @@ export const projectsData: Project[] = [
     link: 'https://mazagems.com',
     technologies: ['Next.js', 'React', 'Tailwind CSS', 'MongoDB'],
     client: 'Maza Gems & Jewellery',
-    status: 'Live Store',
   },
   {
     slug: 'mn-collections',
@@ -109,10 +99,8 @@ export const projectsData: Project[] = [
     accentLight: '#f5f5f7',
     image: '/mn-collection-erp.jpeg',
     mockupType: 'browser',
-    badge: 'Enterprise',
     technologies: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
     client: 'MN Collections Retail',
-    status: 'Deployed System',
   },
   {
     slug: 'maza-gem-lab',
@@ -126,7 +114,6 @@ export const projectsData: Project[] = [
     link: 'https://mazagemlab.com',
     technologies: ['Next.js', 'TypeScript', 'Node.js', 'QR Verification Engine'],
     client: 'Maza Gem Lab',
-    status: 'Live Portal',
   },
   {
     slug: 'gem-town-administration',
@@ -137,10 +124,8 @@ export const projectsData: Project[] = [
     accentLight: '#f5f5f7',
     image: '/gemtown-admin.jpeg',
     mockupType: 'browser',
-    badge: 'Admin System',
     technologies: ['React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL'],
     client: 'Gem Town Enterprise',
-    status: 'Deployed Portal',
   },
   {
     slug: 'm-classic-shoes',
@@ -151,10 +136,8 @@ export const projectsData: Project[] = [
     accentLight: '#f5f5f7',
     image: '/m-classic-shoes-erp.jpeg',
     mockupType: 'browser',
-    badge: 'Enterprise',
     technologies: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
     client: 'M Classic Shoes Factory',
-    status: 'Deployed System',
   },
   {
     slug: 'maza-gems-administration',
@@ -167,6 +150,5 @@ export const projectsData: Project[] = [
     mockupType: 'browser',
     technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js'],
     client: 'Maza Gems & Jewellery',
-    status: 'Deployed Portal',
   },
 ]
