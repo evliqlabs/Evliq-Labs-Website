@@ -13,8 +13,6 @@ interface ProjectCardProps {
 }
 
 export default function ProjectCard({ project, index }: ProjectCardProps) {
-  const isFeatureCard = index % 3 === 0
-
   return (
     <motion.div
       layout
@@ -22,16 +20,10 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 24 }}
       transition={{ duration: 0.5, delay: index * 0.05 }}
-      className={`group relative bg-[#1e1e1e] rounded-apple-2xl overflow-hidden border border-black/10 shadow-xl flex flex-col ${
-        isFeatureCard ? 'lg:col-span-2 lg:flex-row' : 'col-span-1'
-      }`}
+      className="group relative bg-[#1e1e1e] rounded-apple-2xl overflow-hidden border border-black/10 shadow-xl flex flex-col h-full col-span-1"
     >
       {/* Visual Image Container / Mockup */}
-      <div
-        className={`relative overflow-hidden bg-[#18181a] p-5 sm:p-7 border-b lg:border-b-0 border-white/10 flex items-center justify-center ${
-          isFeatureCard ? 'w-full lg:w-[58%]' : 'w-full aspect-[16/10]'
-        }`}
-      >
+      <div className="relative overflow-hidden bg-[#18181a] p-5 sm:p-7 border-b border-white/10 flex items-center justify-center w-full aspect-[16/10]">
         {/* Apple Browser Casing */}
         <div className="relative w-full rounded-xl overflow-hidden shadow-2xl bg-[#252528] border border-white/10 aspect-[16/10]">
           {/* Header Bar */}
@@ -66,11 +58,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
       </div>
 
       {/* Content Side */}
-      <div
-        className={`p-6 sm:p-8 flex flex-col justify-between text-white ${
-          isFeatureCard ? 'w-full lg:w-[42%]' : 'w-full flex-1'
-        }`}
-      >
+      <div className="p-6 sm:p-8 flex flex-col justify-between text-white w-full flex-1">
         <div>
           {/* Category & Badge Row */}
           <div className="flex flex-wrap items-center gap-2 mb-4">
@@ -122,7 +110,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
         </div>
 
         {/* Action Button */}
-        <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+        <div className="pt-4 border-t border-white/10 flex items-center justify-between mt-auto">
           {project.client && (
             <span className="text-[11px] text-zinc-500 font-medium truncate max-w-[140px]">
               Client: <span className="text-zinc-300">{project.client}</span>

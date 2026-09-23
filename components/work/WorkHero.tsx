@@ -2,7 +2,7 @@
 
 import React from 'react'
 import { motion } from 'framer-motion'
-import { Layers, ShieldCheck, Sparkles } from 'lucide-react'
+import { Layers, ShieldCheck, Monitor } from 'lucide-react'
 
 const APPLE_EASE = [0.25, 0.1, 0.25, 1.0] as const
 
@@ -27,7 +27,7 @@ export default function WorkHero() {
             transition={{ duration: 0.6, ease: APPLE_EASE }}
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-500/20 text-emerald-700 text-xs font-semibold uppercase tracking-wider mb-6 shadow-sm"
           >
-            <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+            <Monitor className="w-3.5 h-3.5 text-emerald-600" />
             Selected Work & Production Portfolio
           </motion.div>
 
