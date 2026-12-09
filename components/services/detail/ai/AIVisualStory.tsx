@@ -138,13 +138,13 @@ export default function AIVisualStory() {
               >
                 <div className="space-y-3">
                   <span className="text-xs font-bold text-emerald-600 uppercase tracking-wider">Input Photo / PDF</span>
-                  <h4 className="text-xl font-bold text-[#1e1e1e]">Supplier Gem Certification Receipt #819</h4>
+                  <h4 className="text-xl font-bold text-[#1e1e1e]">Supplier Wholesale Manifest #819</h4>
                   <p className="text-xs text-zinc-600 leading-relaxed">
-                    Camera captures a physical paper certificate. The model extracts carat weight, clarity score, certification lab ID, and supplier tax ID with 99.4% confidence.
+                    Camera captures a physical supplier invoice or packing slip. The model extracts SKU counts, batch weights, warehouse ID, and supplier tax ID with 99.4% confidence.
                   </p>
                   <div className="flex gap-2">
                     <span className="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 text-[11px] font-semibold border border-emerald-500/20">
-                      GIA Verified
+                      ERP Synced
                     </span>
                     <span className="px-2.5 py-1 rounded-md bg-zinc-100 text-zinc-700 text-[11px] font-mono">
                       Parsed in 0.84s
@@ -157,11 +157,11 @@ export default function AIVisualStory() {
                     {/* Extracted Verified JSON Payload */}
                   </div>
                   <pre>{`{
-  "gem_type": "Natural Blue Sapphire",
-  "carat_weight": 3.42,
-  "cut": "Cushion Modified Brilliant",
-  "origin": "Ceylon (Sri Lanka)",
-  "lab_report_id": "GIA-24018290",
+  "supplier": "Global Apparel Logistics",
+  "sku_count": 48,
+  "batch_code": "BATCH-2026-Q3",
+  "origin": "Colombo Hub (LK)",
+  "invoice_id": "INV-24018290",
   "tax_amount_usd": 420.00,
   "confidence_score": 0.994
 }`}</pre>
@@ -197,7 +197,7 @@ export default function AIVisualStory() {
                   </div>
                   <div className="p-3 rounded-xl bg-emerald-50 text-xs text-emerald-950 max-w-[85%] ml-auto border border-emerald-500/20 space-y-1">
                     <p>
-                      &quot;Yes! All gem parcels over $2,000 USD are dispatched with 100% Lloyd&apos;s of London transit insurance via DHL Express with formal Swiss Carnet export papers included.&quot;
+                      &quot;Yes! All international retail shipments over $250 USD are dispatched with full transit insurance via DHL Express with formal Swiss customs documentation included.&quot;
                     </p>
                     <span className="text-[10px] text-emerald-700 font-mono block pt-1">
                       Source: Shipping_Policies_2024.pdf (p. 4)

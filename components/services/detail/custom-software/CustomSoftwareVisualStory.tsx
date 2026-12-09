@@ -146,7 +146,7 @@ export default function CustomSoftwareVisualStory() {
                       Central Multi-Branch Inventory
                     </div>
                     <p className="text-xs text-zinc-600 leading-relaxed">
-                      Every gemstone, footwear SKU, or manufactured product tracked from creation to customer sale with automatic barcode logging.
+                      Every retail SKU, warehouse batch, or manufactured product tracked from creation to customer sale with automatic barcode logging.
                     </p>
                     <span className="text-[11px] text-emerald-700 font-semibold block">&check; 100% accurate stock count in 0ms</span>
                   </div>

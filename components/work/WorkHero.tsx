@@ -3,6 +3,7 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import { Layers, ShieldCheck, Monitor } from 'lucide-react'
+import { projectsData } from '@/lib/projectsData'
 
 const APPLE_EASE = [0.25, 0.1, 0.25, 1.0] as const
 
@@ -61,7 +62,7 @@ export default function WorkHero() {
           >
             <div className="flex items-center gap-2">
               <Layers className="w-4 h-4 text-emerald-600" />
-              <span><strong className="text-[#1e1e1e] font-bold">11+</strong> Production Systems</span>
+              <span><strong className="text-[#1e1e1e] font-bold">{projectsData.length}</strong> Production Systems</span>
             </div>
             <span className="hidden sm:inline text-zinc-300">•</span>
             <div className="flex items-center gap-2">

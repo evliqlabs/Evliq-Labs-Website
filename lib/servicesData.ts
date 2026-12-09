@@ -34,7 +34,7 @@ export const servicesData: Record<string, ServiceDetailData> = {
       { label: 'Code Ownership', value: '100%', detail: 'Clean GitHub commits in your private repo' },
     ],
     technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL', 'Redis', 'Vercel', 'AWS'],
-    relatedProjects: ['kit-culture', 'gem-town', 'maza-gems'],
+    relatedProjects: ['novaflow-pro', 'late-90s', 'smartbiz-erp'],
     phases: [
       {
         number: '01',
@@ -132,7 +132,7 @@ export const servicesData: Record<string, ServiceDetailData> = {
       { label: 'Direct Dev Access', value: 'Slack', detail: 'Direct channel with mobile engineers' },
     ],
     technologies: ['React Native', 'Flutter', 'Swift', 'Kotlin', 'TypeScript', 'Firebase', 'SQLite', 'Fastlane'],
-    relatedProjects: ['gem-town', 'm-classic-shoes', 'kit-culture'],
+    relatedProjects: ['novaflow-pro', 'smartbiz-erp', 'late-90s'],
     phases: [
       {
         number: '01',
@@ -225,7 +225,7 @@ export const servicesData: Record<string, ServiceDetailData> = {
       { label: 'Mobile Checkout', value: '<60s', detail: 'Frictionless Apple Pay & WhatsApp alerts' },
     ],
     technologies: ['Next.js', 'Stripe', 'PostgreSQL', 'Redis', 'Tailwind CSS', 'Shopify Storefront API', 'WhatsApp Business API'],
-    relatedProjects: ['kit-culture', 'gem-town', 'maza-gems'],
+    relatedProjects: ['late-90s', 'smartbiz-erp', 'novaflow-pro'],
     phases: [
       {
         number: '01',
@@ -318,7 +318,7 @@ export const servicesData: Record<string, ServiceDetailData> = {
       { label: 'Code Ownership', value: '100%', detail: 'Standard Postgres & Next.js you own forever' },
     ],
     technologies: ['TypeScript', 'Next.js', 'Node.js', 'PostgreSQL', 'Prisma', 'Tailwind CSS', 'Docker', 'Redis'],
-    relatedProjects: ['mn-collections', 'gem-town-administration', 'm-classic-shoes'],
+    relatedProjects: ['smartbiz-erp', 'novaflow-pro', 'late-90s'],
     phases: [
       {
         number: '01',
@@ -411,7 +411,7 @@ export const servicesData: Record<string, ServiceDetailData> = {
       { label: 'Human in Loop', value: 'Always', detail: 'Manual review triggers whenever needed' },
     ],
     technologies: ['OpenAI', 'Python', 'FastAPI', 'LangChain', 'PostgreSQL', 'pgvector', 'TypeScript', 'Next.js'],
-    relatedProjects: ['maza-gem-lab', 'gem-town-administration', 'mazagems'],
+    relatedProjects: ['novaflow-pro', 'smartbiz-erp', 'late-90s'],
     phases: [
       {
         number: '01',
@@ -504,7 +504,7 @@ export const servicesData: Record<string, ServiceDetailData> = {
       { label: 'Accessibility', value: 'WCAG AA', detail: 'High-contrast readable typography' },
     ],
     technologies: ['Figma', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Radix UI'],
-    relatedProjects: ['gem-town', 'kit-culture', 'maza-gems'],
+    relatedProjects: ['late-90s', 'novaflow-pro', 'smartbiz-erp'],
     phases: [
       {
         number: '01',
@@ -597,7 +597,7 @@ export const servicesData: Record<string, ServiceDetailData> = {
       { label: 'Cost Sensible', value: 'Pragmatic', detail: 'No bloated cloud bills; right-sized infrastructure' },
     ],
     technologies: ['AWS', 'Google Cloud', 'Azure', 'Docker', 'Kubernetes', 'Terraform', 'Cloudflare', 'GitHub Actions', 'Linux'],
-    relatedProjects: ['mn-collections', 'gem-town-administration', 'maza-gem-lab'],
+    relatedProjects: ['novaflow-pro', 'smartbiz-erp', 'late-90s'],
     phases: [
       {
         number: '01',
@@ -684,7 +684,7 @@ export const servicesData: Record<string, ServiceDetailData> = {
       { label: 'Code Ownership', value: '100%', detail: 'Full IP transfer to your private repo' },
     ],
     technologies: ['Next.js 15', 'React Native', 'TypeScript', 'Supabase', 'PostgreSQL', 'Tailwind CSS', 'Stripe', 'Vercel'],
-    relatedProjects: ['kit-culture', 'maza-gem-lab', 'gem-town'],
+    relatedProjects: ['novaflow-pro', 'late-90s', 'smartbiz-erp'],
     phases: [
       {
         number: '01',
@@ -781,7 +781,7 @@ export const servicesData: Record<string, ServiceDetailData> = {
       { label: 'Access Control', value: 'RBAC', detail: 'Role-based permissions & audit trails' },
     ],
     technologies: ['Next.js 15', 'TypeScript', 'Node.js', 'PostgreSQL', 'Redis', 'Stripe Billing', 'Docker', 'AWS', 'Tailwind CSS'],
-    relatedProjects: ['mn-collections', 'gem-town-administration', 'maza-gems-administration'],
+    relatedProjects: ['novaflow-pro', 'smartbiz-erp', 'late-90s'],
     phases: [
       {
         number: '01',

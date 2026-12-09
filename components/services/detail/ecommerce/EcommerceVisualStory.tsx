@@ -23,7 +23,7 @@ export default function EcommerceVisualStory() {
       sub: 'Zero waiting, instant category filtering on phone',
       details:
         'Customers on mobile tap through categories, filter sizes, and view color swatches with sub-second page transitions. No sluggish reload spinners.',
-      metrics: 'KitCulture & Gem Town architecture',
+      metrics: 'Late 90s Storefront Architecture',
     },
     {
       id: 1,
@@ -148,8 +148,8 @@ export default function EcommerceVisualStory() {
                   <div className="space-y-2.5 text-xs">
                     <div className="p-3 rounded-xl bg-zinc-50 border border-black/5 flex items-center justify-between">
                       <div>
-                        <p className="font-bold text-[#1e1e1e]">KitCulture Official Match Jersey</p>
-                        <p className="text-zinc-500">Home Kit / Size L</p>
+                        <p className="font-bold text-[#1e1e1e]">Late 90s Retro Heavyweight Tee</p>
+                        <p className="text-zinc-500">Vintage Drop / Size L</p>
                       </div>
                       <span className="font-bold text-[#1e1e1e]">LKR 6,500</span>
                     </div>
@@ -209,11 +209,11 @@ export default function EcommerceVisualStory() {
                     <div className="p-3 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 space-y-1">
                       <p className="font-bold">WhatsApp Alert Dispatched</p>
                       <p className="text-[11px] leading-relaxed text-emerald-800">
-                        &ldquo;Hi Shanuka! Your KitCulture order #KC-894 is packed and on its way with PromptX Courier. Track here: bit.ly/kc-894&rdquo;
+                        &ldquo;Hi Shanuka! Your Late 90s order #L9-894 is packed and on its way with PromptX Courier. Track here: late90s.online/track/894&rdquo;
                       </p>
                     </div>
                     <div className="p-2.5 rounded-lg bg-zinc-50 border border-black/5 text-zinc-600 text-[11px]">
-                      Warehouse printed packing slip #KC-894 in 1 click
+                      Warehouse printed packing slip #L9-894 in 1 click
                     </div>
                   </div>
                 )}

@@ -21,7 +21,14 @@ export default function ServiceCaseStudyStrip({
 
   const matchedProjects = projectsData.filter((p: Project) => {
     const normTitle = normalize(p.title)
-    return normalizedSlugs.some((s) => normTitle.includes(s) || s.includes(normTitle))
+    const normSlug = normalize(p.slug)
+    return normalizedSlugs.some(
+      (s) =>
+        normTitle.includes(s) ||
+        s.includes(normTitle) ||
+        normSlug.includes(s) ||
+        s.includes(normSlug)
+    )
   })
 
   const relevantProjects = (matchedProjects.length > 0 ? matchedProjects : projectsData).slice(0, 3)

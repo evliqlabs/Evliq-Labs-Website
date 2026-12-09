@@ -64,7 +64,7 @@ export default function MobileVisualStory() {
                 id: 'camera',
                 title: 'Camera & QR / Barcode Scanner',
                 icon: Camera,
-                desc: 'High-speed hardware camera viewfinder with instant barcode extraction, gem certification verification, and receipt uploads.',
+                desc: 'High-speed hardware camera viewfinder with instant barcode extraction, QR verification, and receipt uploads.',
                 benefit: 'Cuts inventory processing time by 80% compared to typing.',
               },
             ].map((feat) => {
@@ -150,7 +150,7 @@ export default function MobileVisualStory() {
                         </div>
                         <h6 className="text-xs font-bold text-[#1e1e1e]">Flash VIP Access Open</h6>
                         <p className="text-[11px] text-zinc-600">
-                          Your reserved sapphire lot #42 is now ready for inspection.
+                          Your express order #42 is now packed and ready for dispatch.
                         </p>
                       </div>
                       <div className="text-center text-xs text-zinc-400 pt-8">
