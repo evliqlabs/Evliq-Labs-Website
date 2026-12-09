@@ -51,4 +51,15 @@ export const projectsData: Project[] = [
     link: 'https://www.late90s.online',
     technologies: ['Next.js', 'React', 'Tailwind CSS', 'Stripe', 'Node.js'],
   },
+  {
+    slug: 'acm-indoor-turf',
+    title: 'ACM Indoor Turf',
+    description: 'Modern indoor futsal and cricket arena web platform featuring 24/7 online court booking, gallery showcase, and integrated admin management.',
+    category: 'Booking Platform',
+    accent: '#1e1e1e',
+    accentLight: '#f5f5f7',
+    image: '/acm-indoor-turf.jpg',
+    mockupType: 'browser',
+    link: 'https://indoor-turf.vercel.app',
+  },
 ]
